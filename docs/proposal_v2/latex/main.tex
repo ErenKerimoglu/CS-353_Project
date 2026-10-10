@@ -1,0 +1,503 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------- packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{mathptmx}                 % Times New Roman (required: Arial / Times)
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{pdflscape}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{core}{HTML}{CFE9F7}
+\definecolor{extra}{HTML}{FDE2B8}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}
+\setlist{itemsep=0.15em, topsep=0.3em}
+\captionsetup{font=small, labelfont=bf}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small CS 353 -- Database Systems}
+\fancyhead[R]{\small Group 4 -- Proposal Report}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\ent}[1]{\textit{#1}}          % entity / relationship names as in the diagram
+\newcommand{\attr}[1]{\textit{#1}}
+\newcommand{\pk}[1]{\underline{\textit{#1}}}
+\newcommand{\disc}[1]{\tikz[baseline=(t.base)]{\node[inner sep=0pt,outer sep=0pt](t){\textit{#1}};\draw[line width=0.4pt,dash pattern=on 1.6pt off 1.1pt]([yshift=-2pt]t.base west)--([yshift=-2pt]t.base east);}}
+\newcommand{\extra}{\textsuperscript{$\bigstar$}}
+
+% ---------------------------------------------------------------- document
+\begin{document}
+
+% ======================= cover page =======================
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\Large Bilkent University\par}
+{\large Department of Computer Engineering\par}
+\vspace{1.8cm}
+{\LARGE\bfseries CS 353 -- Database Systems\par}
+\vspace{0.3cm}
+{\large Fall 2026 -- Term Project\par}
+\vspace{1.6cm}
+{\Huge\bfseries Multi-modal Travel Ticket\\[0.2cm] Booking and Management System\par}
+\vspace{1.0cm}
+{\LARGE Proposal Report\par}
+\vspace{1.8cm}
+{\Large\bfseries Group 4\par}
+\vspace{0.6cm}
+\begin{tabular}{ll}
+\toprule
+\textbf{Name} & \textbf{Student ID} \\
+\midrule
+İsmet İnan               & 22302836 \\
+Eren Kerimoğlu           & 22302051 \\
+Ege Ural                 & 22302728 \\
+Volkan Toprak Yıldızeli  & 22303329 \\
+Ahmet Fatih Öztürk       & 22203816 \\
+\bottomrule
+\end{tabular}
+\vfill
+{\large Teaching Assistant: Mohammadshayan Shabani\par}
+\vspace{0.3cm}
+{\large October 14, 2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% ======================= 1. Problem Description =======================
+\section{Problem Description}
+
+\subsection{Overview and Purpose}
+Travellers who move between cities can choose between buses, trains and airplanes, but each mode, and often each
+company, is sold on a separate website. Comparing a morning bus with an afternoon train and an evening flight requires
+visiting several platforms, re-entering passenger details, and keeping track of tickets and cancellation rules that are
+spread across different systems.
+
+The \textbf{Multi-modal Travel Ticket Booking and Management System} is a web-based platform that brings bus, train and
+airplane trips into a single marketplace. Customers search all transportation types with one query, compare trips by
+price, duration and company, choose seats on a seat map, and manage every reservation from one account. Transportation
+companies (bus companies, railway operators and airlines) publish their routes, vehicles, schedules, fares, discounts and
+cancellation policies on the platform. Platform administrators approve companies, supervise the content and monitor the
+whole marketplace through analytical reports.
+
+\subsection{Why and How a Database Is Used}
+The system is data-centric: almost every user action is either a search over, or a change to, shared and highly
+interrelated data. A relational database management system is necessary for the following reasons.
+\begin{itemize}
+  \item \textbf{Highly connected data.} A ticket depends on a booking, a fare class of a trip, an optional seat of a
+        vehicle, and indirectly on a route, its stations and the operating company. These links are modelled
+        explicitly and kept consistent with keys and foreign keys instead of being duplicated in application code.
+  \item \textbf{Concurrent updates with strict correctness.} Many customers may try to book the last seat of the same
+        trip at the same moment. Transactions, unique constraints and triggers guarantee that a seat is never sold
+        twice and that a booking, its tickets and its payment are stored atomically.
+  \item \textbf{Rules that must always hold.} Refund amounts depend on the cancellation policy of the trip and on the
+        time left before departure; discounts have validity periods and usage limits; loyalty tiers depend on collected
+        points. Constraints, triggers and views keep these rules in the database itself.
+  \item \textbf{Flexible querying.} Customers filter trips on many attributes at once, and administrators need
+        aggregate reports (most popular routes, transportation types, companies and travel periods). These are expressed
+        with SQL joins, grouping and views over the same data.
+  \item \textbf{Persistent and auditable history.} Bookings, payments, cancellations and point transactions are kept
+        as records so that every refund or point balance can be traced back to the events that produced it.
+\end{itemize}
+The application will be implemented as a web application whose back end communicates with the DBMS only through raw,
+parameterized SQL statements. All data described in Section~\ref{sec:er} is stored in the relational database.
+
+\subsection{Target Users and Their Roles}
+Every account in the system is a \ent{user}; each user has exactly one of the following three roles.
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.4cm}X}
+\toprule
+Role & Responsibilities \\
+\midrule
+Customer & Searches and compares trips, books tickets for one or more passengers, selects seats, pays (simulated),
+cancels tickets, writes reviews, receives notifications, joins loyalty programs, joins waitlists and sets price alerts. \\
+Transportation Company & A bus company, railway operator or airline. After approval it manages its vehicles and seat
+layouts, routes, trips, fares, discounts, cancellation policies and loyalty program, updates trip statuses and follows the
+bookings of its trips. \\
+Platform Administrator & Approves or suspends company and customer accounts, removes trips, moderates reviews, monitors
+reservations and generates platform-wide reports. \\
+\bottomrule
+\end{tabularx}
+
+% ======================= 2. System Requirements =======================
+\section{System Requirements}
+
+\subsection{Functional Requirements}
+\textbf{Customer functionalities}
+\begin{enumerate}[label=FR\arabic*., leftmargin=3.2em]
+  \item Customers can register, log in and manage their profile (name, date of birth, phone numbers, nationality).
+  \item Customers can search trips by origin and destination city and travel date, and filter the results by
+        transportation type, price range, duration, departure time and company. Results can be sorted by price,
+        duration or departure time.
+  \item Customers can view the details of a trip: departure and arrival stations, intermediate stops, vehicle
+        information and amenities, fare classes with prices and baggage allowance, the seat map with available seats,
+        the cancellation policy, and reviews of the company.
+  \item Customers can book tickets for one or more passengers in a single booking (for example an outbound and a
+        return trip). Passenger details are entered for each ticket.
+  \item Customers can select a seat for each ticket when the trip offers seat selection; a seat can be held by only
+        one active ticket of a trip.
+  \item Customers can apply a discount code during booking and complete a simulated payment.
+  \item Customers can view their bookings and tickets (with booking code and status) and cancel individual tickets.
+        The refund is calculated automatically from the cancellation policy of the trip and the time remaining before
+        departure.
+  \item Customers can rate and review trips they have travelled on and read the reviews of other customers.
+  \item Customers receive in-platform notifications about booking confirmations, trip delays and cancellations, and
+        refunds.
+\end{enumerate}
+
+\textbf{Transportation company functionalities}
+\begin{enumerate}[label=FR\arabic*., leftmargin=3.2em, resume]
+  \item Companies can register on the platform and, after administrator approval, manage their company profile.
+  \item Companies can add, update and remove vehicles (buses, trains, aircraft) together with their seat layouts.
+  \item Companies can define routes between stations, including the intermediate stops of each route.
+  \item Companies can create trips on their routes, assign a vehicle, set fares for each fare class, and attach a
+        cancellation policy.
+  \item Companies can define cancellation policies made of time-based refund rules, and create discount campaigns with
+        validity dates, minimum purchase amounts and usage limits.
+  \item Companies can update the status of a trip (scheduled, delayed, cancelled). When a trip is cancelled, all its
+        tickets are cancelled and refunded and the affected customers are notified.
+  \item Companies can view the bookings and occupancy of their trips and reply to reviews about their trips.
+\end{enumerate}
+
+\textbf{Platform administrator functionalities}
+\begin{enumerate}[label=FR\arabic*., leftmargin=3.2em, resume]
+  \item Administrators can approve, suspend and reactivate company and customer accounts.
+  \item Administrators can remove trip listings, moderate (hide) inappropriate reviews, and monitor all reservations.
+  \item Administrators can generate reports such as the most popular routes, transportation types, companies and
+        travel periods, revenue per company and period, and cancellation rates, with filtering and ordering options.
+\end{enumerate}
+
+\textbf{Additional functionalities}
+\begin{enumerate}[label=FR\arabic*., leftmargin=3.2em, resume]
+  \item \extra\ \textbf{Company loyalty program (declared additional functionality).} A company can run a loyalty
+        program with tiers (for example Bronze, Silver, Gold). Customers enroll in programs, earn points on their
+        bookings, move up tiers according to their points, and redeem points as a discount on later bookings with the
+        same company. Every earned, redeemed or expired point is recorded as a point transaction.
+  \item \extra\ \textbf{Seat waitlist.} When a fare class of a trip is sold out, a customer can join its waitlist and
+        is notified when a ticket in that fare class is cancelled.
+  \item \extra\ \textbf{Price alerts.} A customer can create an alert for an origin--destination city pair, a travel
+        window and a maximum price, and is notified when a matching trip is published or discounted.
+\end{enumerate}
+
+\subsection{Non-functional Requirements}
+\begin{enumerate}[label=NFR\arabic*., leftmargin=3.6em]
+  \item \textbf{Performance.} Trip search queries should return results within 2 seconds on a test database containing
+        at least 100{,}000 trips; indexes will be defined on the attributes used for searching and filtering.
+  \item \textbf{Security.} Passwords are stored only as salted hashes. All SQL statements are parameterized to prevent
+        SQL injection, and every page checks the role of the logged-in user before showing or changing data.
+  \item \textbf{Data integrity and consistency.} Booking, payment, cancellation and refund operations run as database
+        transactions; primary keys, foreign keys, check constraints and triggers prevent double-booked seats and
+        invalid states.
+  \item \textbf{Usability.} The interface is consistent across all pages, gives clear error messages, works on desktop
+        and mobile browsers, and lets a customer reach the search results from the home page in a single step.
+  \item \textbf{Reliability.} A failed operation leaves no partial data behind (for example, a booking without
+        tickets). The database can be restored from regular backups.
+  \item \textbf{Maintainability.} The schema, views, triggers and seed data are kept as versioned SQL scripts, so the
+        database can be recreated from scratch on any machine.
+\end{enumerate}
+
+% ======================= 3. System Limitations =======================
+\section{System Limitations}
+The following constraints define the scope of the system and state what it will \emph{not} do.
+\begin{enumerate}[label=L\arabic*., leftmargin=2.6em]
+  \item \textbf{No real payments.} Payment is simulated; no bank or card provider is contacted, and no card data is
+        stored.
+  \item \textbf{No real-time tracking.} Trip statuses and delays are entered manually by companies; the system does
+        not track vehicle locations.
+  \item \textbf{No automatic journey planning.} The system does not combine trips of different modes into a single
+        connected itinerary; customers search and book each trip themselves (several trips may be placed in one
+        booking).
+  \item \textbf{Scheduled trips only.} Only trips on predefined routes with a fixed timetable are supported; on-demand
+        services such as taxis, car rentals or charters are out of scope.
+  \item \textbf{No dynamic pricing.} Fares are set by companies per fare class; prices change only through discounts
+        or manual updates, not automatically with demand.
+  \item \textbf{Limited booking size.} A booking can contain at most 9 tickets; group and corporate bookings are not
+        supported.
+  \item \textbf{No seat changes after booking.} Changing the seat, fare class or date of a ticket is not supported;
+        the customer must cancel and book again.
+  \item \textbf{Single currency and language.} All prices are in Turkish lira (TRY), and the interface is in English.
+  \item \textbf{No external integrations.} The system is not connected to airline, railway or bus reservation systems;
+        all trip data is entered by companies through the platform. Boarding and check-in are not handled.
+  \item \textbf{Loyalty points are company-specific.} Points can be used only within the program in which they were
+        earned; they cannot be transferred between programs or customers.
+\end{enumerate}
+
+% ======================= 4. E/R Diagram =======================
+\section{E/R Diagram}\label{sec:er}
+
+\subsection{Diagram}
+The conceptual design of the database is given in Figure~\ref{fig:er}; the notation is explained in Section~\ref{sec:notation}. Because the diagram is large, it is also shown in four enlarged
+parts in Figures~\ref{fig:q1}--\ref{fig:q4}; it is included as a vector graphic, so it can also be zoomed in the PDF.
+
+\begin{landscape}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth,height=0.92\textheight,keepaspectratio]{er_diagram.pdf}
+  \caption{E/R diagram of the Multi-modal Travel Ticket Booking and Management System.}
+  \label{fig:er}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio,trim=0 595 940 0,clip]{er_diagram.pdf}
+  \caption{E/R diagram, part 1 (upper left): bookings, tickets, payments, notifications, fares and reviews.}
+  \label{fig:q1}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio,trim=940 595 0 0,clip]{er_diagram.pdf}
+  \caption{E/R diagram, part 2 (upper right): users, cancellations, cancellation policies, discounts and seats.}
+  \label{fig:q2}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio,trim=0 0 940 590,clip]{er_diagram.pdf}
+  \caption{E/R diagram, part 3 (lower left): customers, loyalty program, trips, routes and stations.}
+  \label{fig:q3}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio,trim=940 0 0 590,clip]{er_diagram.pdf}
+  \caption{E/R diagram, part 4 (lower right): companies, administrators and vehicles.}
+  \label{fig:q4}
+\end{figure}
+\end{landscape}
+
+\subsection{Notation}\label{sec:notation}
+The diagram uses the E/R notation taught in class (Silberschatz, Korth and Sudarshan, \emph{Database System Concepts},
+7th ed., Chapter 6):
+\begin{itemize}
+  \item Entity sets are rectangles whose attributes are listed inside; primary key attributes are underlined.
+        Indented attributes are components of a composite attribute, \{\,\} marks a multivalued attribute and
+        ``()'' marks a derived attribute.
+  \item Relationship sets are diamonds; descriptive attributes of a relationship set are written in a box connected
+        to the diamond with a dashed line.
+  \item A directed line (arrow) means ``one'' and an undirected line means ``many''; a double line shows total
+        participation. Cardinality limits \textit{l..h} are used where a one-to-one constraint is clearer.
+  \item Weak entity sets are double rectangles with their discriminator underlined with a dashed line, and their
+        identifying relationship sets are double diamonds.
+  \item Specialization (ISA) is shown with a hollow arrow head; a single arrow head shared by all subclasses means
+        \emph{disjoint}, and the keyword \emph{total} marks total specialization.
+\end{itemize}
+No foreign-key attributes are written inside entity sets; every association is represented by a relationship set.
+Entity sets and relationship sets that belong to the additional functionalities are shaded orange in the diagram.
+
+\subsection{Entity Sets}
+Table~\ref{tab:entities} lists every entity set with its type and attributes (\pk{underlined}: primary key;
+\disc{dashed underline}: discriminator of a weak entity set). Entity sets marked with \extra\ belong to the additional
+functionalities.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{9.1cm}}
+\caption{Entity sets.}\label{tab:entities}\\
+\toprule
+\textbf{Entity set} & \textbf{Type} & \textbf{Attributes and meaning} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Entity set} & \textbf{Type} & \textbf{Attributes and meaning} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\ent{user} & strong & \pk{user\_id}, email, password\_hash, \{phone\_number\}, registration\_date, account\_status.
+  Every account of the platform. \\
+\ent{customer} & ISA \ent{user} & name (first\_name, last\_name), date\_of\_birth, age(), gender, nationality.
+  A person who books tickets. \\
+\ent{company} & ISA \ent{user} & company\_name, tax\_number, address (street, city, country), website,
+  approval\_status. A bus company, railway operator or airline. \\
+\ent{admin} & ISA \ent{user} & name (first\_name, last\_name), admin\_level. A platform administrator. \\
+\ent{station} & strong & \pk{station\_id}, station\_name, station\_code, station\_type, location (city, country).
+  A bus terminal, train station or airport. \\
+\ent{route} & strong & \pk{route\_id}, route\_name, distance\_km. A path of a company from one station to another,
+  possibly through intermediate stations. \\
+\ent{vehicle} & strong & \pk{vehicle\_id}, model, manufacture\_year, \{amenity\}, capacity(). A vehicle owned by a
+  company; capacity() is derived from its seats. \\
+\ent{bus} & ISA \ent{vehicle} & plate\_number, bus\_class. \\
+\ent{train} & ISA \ent{vehicle} & train\_code, wagon\_count. \\
+\ent{aircraft} & ISA \ent{vehicle} & tail\_number, aircraft\_type. \\
+\ent{seat} & weak (owner \ent{vehicle}) & \disc{seat\_no}, seat\_class, seat\_position. A seat exists only inside its
+  vehicle. \\
+\ent{trip} & strong & \pk{trip\_id}, trip\_code, departure\_time, arrival\_time, duration(), trip\_status. One scheduled
+  run of a route by a vehicle. \\
+\ent{fare} & weak (owner \ent{trip}) & \disc{fare\_class}, price, baggage\_allowance. The price of a fare class
+  (e.g.\ economy, business) on one trip. \\
+\ent{booking} & strong & \pk{booking\_id}, pnr\_code, booking\_time, booking\_status, total\_price(). One purchase of a
+  customer. \\
+\ent{ticket} & weak (owner \ent{booking}) & \disc{ticket\_no}, passenger\_name (first\_name, last\_name),
+  passenger\_birth\_date, passenger\_type, price\_paid, ticket\_status. One passenger on one trip. \\
+\ent{payment} & strong & \pk{payment\_id}, amount, payment\_method, payment\_time, payment\_status, transaction\_ref.
+  A (simulated) payment attempt for a booking. \\
+\ent{cancellation} & strong & \pk{cancellation\_id}, cancel\_time, reason, refund\_amount. The record of a cancelled
+  ticket. \\
+\ent{cancellation\_policy} & strong & \pk{policy\_id}, policy\_name, description. A named refund policy of a company. \\
+\ent{policy\_rule} & weak (owner \ent{cancellation\_policy}) & \disc{rule\_no}, min\_hours\_before,
+  refund\_percentage, cancellation\_fee. One time-based refund rule of a policy. \\
+\ent{discount} & strong & \pk{discount\_id}, code, discount\_type, discount\_value, validity (valid\_from,
+  valid\_until), min\_purchase, usage\_limit. A discount campaign of a company. \\
+\ent{review} & strong & \pk{review\_id}, rating, comment, review\_date, company\_reply. \\
+\ent{notification} & strong & \pk{notification\_id}, title, message, notification\_type, created\_at, is\_read. \\
+\ent{loyalty\_program}\extra & strong & \pk{program\_id}, program\_name, points\_per\_try, point\_value, is\_active. \\
+\ent{loyalty\_tier}\extra & weak (owner \ent{loyalty\_program}) & \disc{tier\_name}, min\_points,
+  bonus\_multiplier, \{perk\}. \\
+\ent{membership}\extra & strong & \pk{membership\_no}, enrollment\_date, points\_balance(). The enrollment of a
+  customer in a loyalty program. \\
+\ent{point\_transaction}\extra & weak (owner \ent{membership}) & \disc{transaction\_no}, points,
+  transaction\_type (earn, redeem, expire), transaction\_time. \\
+\ent{price\_alert}\extra & strong & \pk{alert\_id}, origin\_city, destination\_city, travel\_window (start\_date,
+  end\_date), transport\_type, max\_price, is\_active. \\
+\end{longtable}
+}
+
+\subsection{Relationship Sets}
+Table~\ref{tab:rels} lists all relationship sets. All relationship sets are binary. For many-to-one relationship sets,
+the ``one'' side is the entity set that the arrow points to.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{4.05cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.8cm}}
+\caption{Relationship sets.}\label{tab:rels}\\
+\toprule
+\textbf{Relationship} & \textbf{Entity sets} & \textbf{Cardinality} & \textbf{Total participation} & \textbf{Attributes} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Relationship} & \textbf{Entity sets} & \textbf{Cardinality} & \textbf{Total participation} & \textbf{Attributes} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+ISA & \ent{user} $\leftarrow$ \ent{customer}, \ent{company}, \ent{admin} & disjoint & total & -- \\
+ISA & \ent{vehicle} $\leftarrow$ \ent{bus}, \ent{train}, \ent{aircraft} & disjoint & total & -- \\
+\ent{approves} & \ent{company} -- \ent{admin} & many-to-one & -- & approval\_date \\
+\ent{receives} & \ent{notification} -- \ent{user} & many-to-one & \ent{notification} & -- \\
+\ent{about} & \ent{notification} -- \ent{booking} & many-to-one & -- & -- \\
+\ent{defines} & \ent{route} -- \ent{company} & many-to-one & \ent{route} & -- \\
+\ent{departs\_from} & \ent{route} -- \ent{station} & many-to-one & \ent{route} & -- \\
+\ent{arrives\_at} & \ent{route} -- \ent{station} & many-to-one & \ent{route} & -- \\
+\ent{stops\_at} & \ent{route} -- \ent{station} & many-to-many & -- & stop\_order, minutes\_from\_origin \\
+\ent{owns} & \ent{vehicle} -- \ent{company} & many-to-one & \ent{vehicle} & -- \\
+\ent{has\_seat} (identifying) & \ent{seat} -- \ent{vehicle} & many-to-one & \ent{seat} & -- \\
+\ent{follows} & \ent{trip} -- \ent{route} & many-to-one & \ent{trip} & -- \\
+\ent{operated\_with} & \ent{trip} -- \ent{vehicle} & many-to-one & \ent{trip} & -- \\
+\ent{governed\_by} & \ent{trip} -- \ent{cancellation\_policy} & many-to-one & \ent{trip} & -- \\
+\ent{trip\_fare} (identifying) & \ent{fare} -- \ent{trip} & many-to-one & \ent{fare} & -- \\
+\ent{makes} & \ent{booking} -- \ent{customer} & many-to-one & \ent{booking} & -- \\
+\ent{contains} (identifying) & \ent{ticket} -- \ent{booking} & many-to-one & \ent{ticket} & -- \\
+\ent{priced\_at} & \ent{ticket} -- \ent{fare} & many-to-one & \ent{ticket} & -- \\
+\ent{seated\_in} & \ent{ticket} -- \ent{seat} & many-to-one & -- & -- \\
+\ent{pays} & \ent{payment} -- \ent{booking} & many-to-one & \ent{payment} & -- \\
+\ent{cancels} & \ent{cancellation} -- \ent{ticket} & one-to-one (1..1 / 0..1) & \ent{cancellation} & -- \\
+\ent{requested\_by} & \ent{cancellation} -- \ent{user} & many-to-one & \ent{cancellation} & -- \\
+\ent{refund\_rule} & \ent{cancellation} -- \ent{policy\_rule} & many-to-one & -- & -- \\
+\ent{sets\_policy} & \ent{cancellation\_policy} -- \ent{company} & many-to-one & \ent{cancellation\_policy} & -- \\
+\ent{policy\_rule} (identifying) & \ent{policy\_rule} -- \ent{cancellation\_policy} & many-to-one & \ent{policy\_rule} & -- \\
+\ent{offers} & \ent{discount} -- \ent{company} & many-to-one & \ent{discount} & -- \\
+\ent{uses\_discount} & \ent{booking} -- \ent{discount} & many-to-one & -- & discount\_amount \\
+\ent{writes} & \ent{review} -- \ent{customer} & many-to-one & \ent{review} & -- \\
+\ent{rates} & \ent{review} -- \ent{trip} & many-to-one & \ent{review} & -- \\
+\ent{moderates} & \ent{review} -- \ent{admin} & many-to-one & -- & action, moderated\_at \\
+\ent{runs}\extra & \ent{loyalty\_program} -- \ent{company} & many-to-one & \ent{loyalty\_program} & -- \\
+\ent{has\_tier}\extra\ (identifying) & \ent{loyalty\_tier} -- \ent{loyalty\_program} & many-to-one & \ent{loyalty\_tier} & -- \\
+\ent{member\_of}\extra & \ent{membership} -- \ent{customer} & many-to-one & \ent{membership} & -- \\
+\ent{in\_program}\extra & \ent{membership} -- \ent{loyalty\_program} & many-to-one & \ent{membership} & -- \\
+\ent{at\_tier}\extra & \ent{membership} -- \ent{loyalty\_tier} & many-to-one & \ent{membership} & -- \\
+\ent{records}\extra\ (identifying) & \ent{point\_transaction} -- \ent{membership} & many-to-one & \ent{point\_transaction} & -- \\
+\ent{earned\_from}\extra & \ent{point\_transaction} -- \ent{booking} & many-to-one & -- & -- \\
+\ent{waitlists}\extra & \ent{customer} -- \ent{fare} & many-to-many & -- & joined\_at, requested\_seats, waitlist\_status \\
+\ent{sets\_alert}\extra & \ent{price\_alert} -- \ent{customer} & many-to-one & \ent{price\_alert} & -- \\
+\end{longtable}
+}
+
+\subsection{Design Decisions}
+\begin{itemize}
+  \item \textbf{Users.} Customers, companies and administrators share login information, so they are modelled as a
+        disjoint and total specialization of \ent{user}. Relationships that apply to every account
+        (\ent{receives}, \ent{requested\_by}) are attached to \ent{user}; role-specific ones are attached to the
+        subclasses.
+  \item \textbf{Vehicles and seats.} The vehicle types have different identifying information, so \ent{vehicle} is
+        specialized into \ent{bus}, \ent{train} and \ent{aircraft}. A seat has no meaning without its vehicle, so
+        \ent{seat} is a weak entity set identified by \ent{vehicle} and its seat number.
+  \item \textbf{Fares and tickets.} A fare class only exists for a specific trip, so \ent{fare} is weak with owner
+        \ent{trip}. A ticket belongs to exactly one booking and is numbered within it, so \ent{ticket} is weak with
+        owner \ent{booking}. Because each ticket points to its own fare, one booking can contain tickets for
+        different trips (for example, a return journey).
+  \item \textbf{Stations and routes.} Origin and destination are two different relationship sets between \ent{route}
+        and \ent{station}; intermediate stops are a many-to-many relationship set with the stop order as a
+        relationship attribute.
+  \item \textbf{Cancellations and refunds.} Each cancellation is recorded as an entity and is linked to the policy rule
+        that determined its refund, so every refund can be explained. A ticket can be cancelled at most once, which is
+        shown with the cardinality limits 1..1 and 0..1.
+  \item \textbf{Reviews.} A review relates a customer and a trip. Instead of a ternary relationship, \ent{review} is an
+        entity set connected to \ent{customer} (\ent{writes}) and \ent{trip} (\ent{rates}) with two binary
+        relationship sets, which is the binary representation of a non-binary relationship shown in Chapter 6. This
+        also allows administrators to moderate a review through \ent{moderates}.
+\end{itemize}
+
+\subsection{Additional Functionality}\label{sec:additional}
+\paragraph{Declared additional functionality: Company Loyalty Program.}
+This functionality is not part of the project description and will be implemented in the later stages.
+\begin{itemize}
+  \item \textbf{Added entity sets:} \ent{loyalty\_program}, \ent{loyalty\_tier} (weak, owner
+        \ent{loyalty\_program}), \ent{membership}, and \ent{point\_transaction} (weak, owner \ent{membership}).
+  \item \textbf{Added relationship sets:} \ent{runs} (a company runs a program), \ent{has\_tier}, \ent{member\_of},
+        \ent{in\_program}, \ent{at\_tier} (the current tier of a membership), \ent{records}, and \ent{earned\_from}
+        (the booking that produced a point transaction).
+  \item \textbf{Why \ent{membership} is an entity set.} A customer's enrollment in a program has its own data: a
+        membership number, an enrollment date, a current tier and a history of point transactions. Following the
+        ``entities vs.\ relationship sets'' guideline of Chapter 6 (the \emph{registration} example), the enrollment
+        is modelled as the entity set \ent{membership} with binary relationship sets to \ent{customer},
+        \ent{loyalty\_program} and \ent{loyalty\_tier}. Point transactions depend on the membership, so they form a
+        weak entity set. The balance points\_balance() is a derived attribute computed from the point transactions.
+  \item \textbf{How it works.} When a booking is paid, points are earned according to points\_per\_try of the program
+        and the bonus multiplier of the member's tier, and an \emph{earn} transaction is recorded. When the balance
+        reaches the minimum points of a higher tier, the membership moves to that tier. Points can be redeemed as a
+        discount on a booking with the same company, which records a \emph{redeem} transaction.
+\end{itemize}
+
+\paragraph{Further additions.}
+\begin{itemize}
+  \item \textbf{Seat waitlist:} the many-to-many relationship set \ent{waitlists} between \ent{customer} and
+        \ent{fare} with the attributes joined\_at, requested\_seats and waitlist\_status.
+  \item \textbf{Price alerts:} the entity set \ent{price\_alert} and the relationship set \ent{sets\_alert}.
+        Matching alerts produce notifications.
+\end{itemize}
+
+\subsection{Constraints to Be Enforced in Later Stages}
+Some rules of the system cannot be expressed in the E/R notation. They will be enforced with constraints, triggers and
+transactions in the design and implementation stages:
+\begin{itemize}
+  \item A seat can be held by at most one active ticket of the same trip, and the seat must belong to the vehicle of
+        that trip.
+  \item The route and the vehicle of a trip must belong to the same company.
+  \item A customer can review a trip only after travelling on it, and can write at most one review per trip.
+  \item A booking may contain at most 9 tickets, and a discount can be used only within its validity period and usage
+        limit.
+  \item A customer has at most one membership in each loyalty program, and the tier of a membership must belong to the
+        same program.
+  \item A customer can have at most one active waitlist entry for the same fare.
+\end{itemize}
+
+\end{document}
