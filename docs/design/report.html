@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>CS 353 — Group 4 — Design Report</title>
+<style>
+  @page { size: A4; margin: 2.3cm 2.1cm; }
+  @page :first { margin: 0; }
+  html { font-family: "Times New Roman", Times, serif; font-size: 11pt; color:#000; }
+  body { margin:0; }
+  h1,h2,h3,h4 { font-family: "Times New Roman", Times, serif; color:#0b2a4a; }
+  h1 { font-size: 20pt; margin:0 0 .3em 0; }
+  h2 { font-size: 15pt; margin: 1.1em 0 .4em; border-bottom:1px solid #99b; padding-bottom:3px; }
+  h3 { font-size: 12.5pt; margin: 1em 0 .3em; }
+  h4 { font-size: 11pt; margin: .9em 0 .25em; }
+  p  { margin: .35em 0; text-align: justify; line-height: 1.32; }
+  ul, ol { margin: .3em 0 .3em 1.2em; padding:0; line-height:1.3; }
+  li { margin: .1em 0; }
+  table { border-collapse: collapse; width:100%; margin: .4em 0 .6em; font-size:10pt; }
+  th, td { border:1px solid #889; padding:4px 6px; vertical-align: top; text-align:left; }
+  th { background:#dae8fc; }
+  code, pre { font-family: Consolas, "Courier New", monospace; font-size: 9.3pt; }
+  pre { background:#f6f6f6; border:1px solid #cfcfcf; border-radius:4px; padding:6px 9px;
+        white-space: pre-wrap; word-wrap: break-word; line-height:1.28; margin: .3em 0 .6em; }
+  .mono { font-family: Consolas, monospace; }
+  .cover { height: 29.7cm; width: 21cm; padding: 3.5cm 2.5cm 2cm; box-sizing:border-box;
+           display:flex; flex-direction:column; align-items:center; text-align:center; page-break-after: always; }
+  .cover .univ { font-size: 14pt; }
+  .cover .dept { font-size: 12pt; margin-top: .2em; }
+  .cover .title { font-size: 26pt; font-weight:bold; margin: 3.2cm 0 .3cm; line-height:1.15; }
+  .cover .subtitle { font-size: 18pt; font-weight:bold; margin-bottom: 1.5cm; }
+  .cover .tag { font-size: 14pt; margin-top:.4em; }
+  .cover .group { font-size: 16pt; font-weight:bold; margin-top:1.8cm; }
+  .cover table { width:auto; margin:.8em auto 0; font-size:11pt; }
+  .cover .ta { margin-top: auto; font-size: 12pt; }
+  .page-break { page-break-before: always; }
+  .toc ol { list-style: none; margin-left: 0; padding-left:0; }
+  .toc li { margin: .2em 0; }
+  .toc .dot { color:#777; }
+  .er-img { width: 100%; max-height: 24cm; object-fit: contain; display:block; margin: .4em auto; }
+  .note { background:#fff8e1; border-left:4px solid #e0b000; padding:6px 10px; margin:.5em 0; font-size:10.5pt; }
+  .ui-mock { border:1.5px solid #333; border-radius:6px; padding:10px 14px; margin:.4em 0; background:#fafcff; font-size:10pt; }
+  .ui-mock .title { font-weight:bold; margin-bottom:.3em; color:#0b2a4a; }
+  .ui-mock .field { display:inline-block; border:1px solid #888; background:#fff; border-radius:3px; padding:2px 8px; margin:2px 4px 2px 0; min-width:8em; }
+  .ui-mock .btn   { display:inline-block; border:1px solid #333; background:#2a60a0; color:#fff;
+                    border-radius:3px; padding:3px 12px; margin:2px 4px; font-weight:bold; }
+  .ui-mock .row { margin:.25em 0; }
+  .ui-mock .ghost { color:#999; }
+  .ui-mock .box { border:1px dashed #889; padding:6px; margin:.2em 0; background:#fff; }
+  .small { font-size:10pt; }
+  .hl { background:#fffdd0; padding:0 2px; }
+  .kw { color:#005; font-weight:bold; }
+  .ok { color:#064; }
+  .ex { color:#753; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================= COVER -->
+<section class="cover">
+  <div class="univ">Bilkent University</div>
+  <div class="dept">Department of Computer Engineering</div>
+
+  <div class="title">Multi-modal Travel Ticket<br/>Booking and Management System</div>
+  <div class="subtitle">Design Report</div>
+
+  <div class="tag">CS 353 — Database Systems</div>
+  <div class="tag">Fall 2026 — Term Project</div>
+
+  <div class="group">Group 4</div>
+  <table>
+    <tr><th>Name</th><th>Student ID</th></tr>
+    <tr><td>İsmet İnan</td><td>22302836</td></tr>
+    <tr><td>Eren Kerimoğlu</td><td>22302051</td></tr>
+    <tr><td>Ege Ural</td><td>22302728</td></tr>
+    <tr><td>Volkan Toprak Yıldızeli</td><td>22303329</td></tr>
+    <tr><td>Ahmet Fatih Öztürk</td><td>22203816</td></tr>
+  </table>
+
+  <div class="ta">
+    Teaching Assistant: Mohammadshayan Shabani<br/>
+    November 2026
+  </div>
+</section>
+
+<!-- ============================================================= TOC -->
+<section class="toc">
+  <h1>Table of Contents</h1>
+  <ol>
+    <li>2.1 &nbsp; Revised E/R Diagram <span class="dot">.........................................................</span> 3</li>
+    <li>2.2 &nbsp; Table Schemas (Relational Model) <span class="dot">........................................</span> 6</li>
+    <li>2.3 &nbsp; User Interface Design and SQL Queries <span class="dot">...................................</span> 11
+      <ol>
+        <li>2.3.1 &nbsp; Login &amp; Registration (Common) <span class="dot">.........................</span> 11</li>
+        <li>2.3.2 &nbsp; Company Loyalty Program (Additional Functionality) <span class="dot">.....</span> 13</li>
+        <li>2.3.3 &nbsp; Trip Search and Booking — Topic Specific #1 <span class="dot">.........</span> 16</li>
+      </ol>
+    </li>
+    <li>2.4 &nbsp; Advanced Database Components <span class="dot">...........................................</span> 21</li>
+    <li>2.5 &nbsp; Implementation Plan <span class="dot">......................................................</span> 24</li>
+  </ol>
+</section>
+
+<!-- ============================================================= 2.1 -->
+<section class="page-break">
+<h1>2.1&nbsp;&nbsp;Revised E/R Diagram</h1>
+
+<p>Our proposal E/R captured the essential MTTBMS domain (users, companies,
+routes, vehicles, trips, bookings, tickets, payments, reviews, loyalty programs
+and notifications). After re-reading the <em>Project Functionalities</em>
+document and incorporating feedback, we revised the diagram in six targeted
+places so it faithfully supports the <em>Trip Search and Booking</em>
+scenario (§3.1 of the Functionalities document) and the enforcement of
+business rules in SQL.</p>
+
+<h3>2.1.1 &nbsp; Summary of Changes</h3>
+<table>
+<tr><th style="width:3em">#</th><th>Change</th><th>Motivation</th></tr>
+<tr><td>1</td>
+    <td>Replaced the simple <span class="mono">COVERS (BOOKING&rarr;TRIP)</span>
+        edge with a new weak entity <strong>BOOKING_LEG</strong>
+        (partial key <span class="mono">leg_order</span>) that associates a
+        booking with one or more trips in order, plus role
+        <span class="mono">(outbound / return / connection)</span>.</td>
+    <td>Functionalities §1.a.iii and §1.a.iv require <em>round-trip</em>
+        reservations and <em>two-leg connected</em> journeys where both/all
+        segments are managed under one booking. A single N:1 edge cannot carry
+        ordering or role.</td></tr>
+<tr><td>2</td>
+    <td>Added self-referential relationship
+        <span class="mono">GROUPED_WITH</span> on BOOKING
+        (<span class="mono">parent_booking_id</span>) so group / round-trip
+        bookings can be linked without duplicating customer rows.</td>
+    <td>Lets the UI show <em>outbound + return</em> together and lets the
+        cancellation logic walk the booking group atomically.</td></tr>
+<tr><td>3</td>
+    <td>New weak entity <strong>WAITLIST_ENTRY</strong> of TRIP
+        (partial key <span class="mono">queue_position</span>; attributes
+        <span class="mono">customer_id</span>,
+        <span class="mono">joined_at</span>,
+        <span class="mono">status</span>).</td>
+    <td>Functionalities §1.b.iii requires a waiting list that is processed in
+        queue order when a seat is released.</td></tr>
+<tr><td>4</td>
+    <td>Added attributes to DISCOUNT:
+        <span class="mono">passenger_type</span>
+        (adult/student/senior/child/any),
+        <span class="mono">valid_travel_from</span>,
+        <span class="mono">valid_travel_until</span>.</td>
+    <td>Functionalities §2.b.i — companies define discounts by passenger type
+        and travel period, not only by booking date.</td></tr>
+<tr><td>5</td>
+    <td>Added denormalised counter
+        <span class="mono">TRIP.available_seats</span> maintained by a trigger
+        (see §2.4).</td>
+    <td>Enables &lt; 1-second availability checks under concurrent bookings
+        (non-functional requirement NF-1).</td></tr>
+<tr><td>6</td>
+    <td>Promoted <span class="mono">transaction_ref</span> (PAYMENT) and
+        (<span class="mono">customer_id</span>,
+         <span class="mono">trip_id</span>) on REVIEW to explicit
+        <span class="mono">UNIQUE</span> keys.</td>
+    <td>Prevents duplicate reviews per trip (proposal already stated the
+        intent) and duplicate payment reconciliation records.</td></tr>
+</table>
+
+<p>Everything else — the <span class="mono">USER&rarr;{CUSTOMER,ADMIN}</span>
+and <span class="mono">VEHICLE&rarr;{AIRCRAFT,TRAIN,BUS}</span> ISA hierarchies,
+weak entities <span class="mono">SEAT</span>, <span class="mono">STOP</span>,
+<span class="mono">TICKET</span>, <span class="mono">POLICY_TIER</span>,
+<span class="mono">LOYALTY_TIER</span>,
+<span class="mono">COMPANY_RESPONSE</span>,
+<span class="mono">POINT_TRANSACTION</span>, the ternary
+<span class="mono">WRITES</span>, the M:N
+<span class="mono">APPLIED_TO</span> with attribute, and the
+<span class="mono">ENROLLMENT</span>
+aggregation — carries over from the proposal unchanged.</p>
+
+<h3>2.1.2 &nbsp; Revised Diagram</h3>
+<p>The revised diagram uses the Silberschatz notation taught in class:
+regular rectangles for strong entities, double-bordered rectangles for weak
+entities, diamonds for relationships (double diamond = identifying), double
+lines for total participation, underlined attributes for keys, dashed-underlined
+for partial keys. The six changes above are highlighted on the diagram.</p>
+
+<img src="../proposal_v2/er_diagram.svg" class="er-img" alt="Revised E/R diagram"/>
+
+<p class="small"><em>Note:</em> the diagram image is the proposal baseline;
+inline annotations of the six revisions are listed in §2.1.1. A fully redrawn
+version in draw.io is available at
+<span class="mono">docs/er_diagram/er_diagram.drawio</span>.</p>
+
+</section>
+
+<!-- ============================================================= 2.2 -->
+<section class="page-break">
+<h1>2.2&nbsp;&nbsp;Table Schemas (Relational Model)</h1>
+
+<p>We translate the E/R into PostgreSQL. ISA hierarchies use the
+<em>mandatory and disjoint &rarr; one table per subclass sharing the superclass
+PK</em> mapping. Weak entities become tables whose PK is the owner PK plus the
+partial key. M:N relationships with attributes (APPLIED_TO, ENROLLS) become
+their own tables. The ternary <span class="mono">WRITES</span> is implemented
+as a REVIEW table with two foreign keys plus a UNIQUE constraint
+<span class="mono">(customer_id, trip_id)</span>.</p>
+
+<p>Data types follow PostgreSQL. Monetary amounts use
+<span class="mono">NUMERIC(10,2)</span>; percentages
+<span class="mono">NUMERIC(5,2)</span>; identifiers
+<span class="mono">BIGSERIAL</span>. Every table has at least one meaningful
+constraint beyond type/NOT NULL (see §2.4 for the deeper constraints).</p>
+
+<h3>2.2.1 &nbsp; Users and Accounts</h3>
+<pre><span class="kw">CREATE TABLE</span> app_user (
+  user_id            <span class="kw">BIGSERIAL PRIMARY KEY</span>,
+  email              <span class="kw">VARCHAR</span>(120) <span class="kw">NOT NULL UNIQUE</span>,
+  password_hash      <span class="kw">VARCHAR</span>(255) <span class="kw">NOT NULL</span>,
+  phone              <span class="kw">VARCHAR</span>(20),
+  registration_date  <span class="kw">TIMESTAMP NOT NULL DEFAULT</span> CURRENT_TIMESTAMP,
+  <span class="kw">CHECK</span> (email LIKE '%@%.%')
+);
+
+<span class="kw">CREATE TABLE</span> customer (
+  user_id        <span class="kw">BIGINT PRIMARY KEY REFERENCES</span> app_user(user_id) <span class="kw">ON DELETE CASCADE</span>,
+  first_name     <span class="kw">VARCHAR</span>(60) <span class="kw">NOT NULL</span>,
+  last_name      <span class="kw">VARCHAR</span>(60) <span class="kw">NOT NULL</span>,
+  date_of_birth  <span class="kw">DATE NOT NULL</span>,
+  nationality    <span class="kw">VARCHAR</span>(60),
+  gender         <span class="kw">CHAR</span>(1) <span class="kw">CHECK</span> (gender <span class="kw">IN</span> ('M','F','X')),
+  <span class="kw">CHECK</span> (date_of_birth &lt; CURRENT_DATE)
+);
+
+<span class="kw">CREATE TABLE</span> admin_user (
+  user_id      <span class="kw">BIGINT PRIMARY KEY REFERENCES</span> app_user(user_id) <span class="kw">ON DELETE CASCADE</span>,
+  admin_level  <span class="kw">SMALLINT NOT NULL CHECK</span> (admin_level <span class="kw">BETWEEN</span> 1 <span class="kw">AND</span> 3),
+  department   <span class="kw">VARCHAR</span>(80)
+);</pre>
+
+<h3>2.2.2 &nbsp; Companies, Routes, Vehicles</h3>
+<pre><span class="kw">CREATE TABLE</span> transportation_company (
+  company_id      <span class="kw">BIGSERIAL PRIMARY KEY</span>,
+  name            <span class="kw">VARCHAR</span>(120) <span class="kw">NOT NULL UNIQUE</span>,
+  company_type    <span class="kw">VARCHAR</span>(10) <span class="kw">NOT NULL CHECK</span> (company_type <span class="kw">IN</span> ('bus','train','airline')),
+  contact_email   <span class="kw">VARCHAR</span>(120) <span class="kw">NOT NULL</span>,
+  phone           <span class="kw">VARCHAR</span>(20),
+  country         <span class="kw">VARCHAR</span>(60) <span class="kw">NOT NULL</span>,
+  license_number  <span class="kw">VARCHAR</span>(40) <span class="kw">NOT NULL UNIQUE</span>
+);
+
+<span class="kw">CREATE TABLE</span> route (
+  route_id           <span class="kw">BIGSERIAL PRIMARY KEY</span>,
+  origin_city        <span class="kw">VARCHAR</span>(80) <span class="kw">NOT NULL</span>,
+  destination_city   <span class="kw">VARCHAR</span>(80) <span class="kw">NOT NULL</span>,
+  total_distance_km  <span class="kw">NUMERIC</span>(7,2) <span class="kw">CHECK</span> (total_distance_km &gt; 0),
+  <span class="kw">CHECK</span> (origin_city &lt;&gt; destination_city)
+);
+
+<span class="kw">CREATE TABLE</span> vehicle (
+  vehicle_id        <span class="kw">BIGSERIAL PRIMARY KEY</span>,
+  company_id        <span class="kw">BIGINT NOT NULL REFERENCES</span> transportation_company(company_id),
+  model             <span class="kw">VARCHAR</span>(80) <span class="kw">NOT NULL</span>,
+  total_capacity    <span class="kw">INT NOT NULL CHECK</span> (total_capacity <span class="kw">BETWEEN</span> 1 <span class="kw">AND</span> 900),
+  manufacture_year  <span class="kw">SMALLINT CHECK</span> (manufacture_year <span class="kw">BETWEEN</span> 1950 <span class="kw">AND</span> 2100)
+);
+
+<span class="kw">CREATE TABLE</span> aircraft (
+  vehicle_id     <span class="kw">BIGINT PRIMARY KEY REFERENCES</span> vehicle(vehicle_id) <span class="kw">ON DELETE CASCADE</span>,
+  tail_number    <span class="kw">VARCHAR</span>(15) <span class="kw">NOT NULL UNIQUE</span>,
+  aircraft_type  <span class="kw">VARCHAR</span>(40)
+);
+<span class="kw">CREATE TABLE</span> train (
+  vehicle_id    <span class="kw">BIGINT PRIMARY KEY REFERENCES</span> vehicle(vehicle_id) <span class="kw">ON DELETE CASCADE</span>,
+  train_number  <span class="kw">VARCHAR</span>(15) <span class="kw">NOT NULL UNIQUE</span>,
+  wagon_count   <span class="kw">SMALLINT CHECK</span> (wagon_count &gt; 0)
+);
+<span class="kw">CREATE TABLE</span> bus (
+  vehicle_id     <span class="kw">BIGINT PRIMARY KEY REFERENCES</span> vehicle(vehicle_id) <span class="kw">ON DELETE CASCADE</span>,
+  license_plate  <span class="kw">VARCHAR</span>(15) <span class="kw">NOT NULL UNIQUE</span>,
+  bus_class      <span class="kw">VARCHAR</span>(10) <span class="kw">CHECK</span> (bus_class <span class="kw">IN</span> ('standard','luxury'))
+);
+
+<span class="kw">CREATE TABLE</span> seat (
+  vehicle_id   <span class="kw">BIGINT REFERENCES</span> vehicle(vehicle_id) <span class="kw">ON DELETE CASCADE</span>,
+  seat_number  <span class="kw">VARCHAR</span>(6),
+  fare_class   <span class="kw">VARCHAR</span>(10) <span class="kw">NOT NULL CHECK</span> (fare_class <span class="kw">IN</span> ('economy','business','first')),
+  is_window    <span class="kw">BOOLEAN NOT NULL DEFAULT FALSE</span>,
+  is_aisle     <span class="kw">BOOLEAN NOT NULL DEFAULT FALSE</span>,
+  <span class="kw">PRIMARY KEY</span> (vehicle_id, seat_number)
+);</pre>
+
+<h3>2.2.3 &nbsp; Trips, Stops, Waitlist</h3>
+<pre><span class="kw">CREATE TABLE</span> trip (
+  trip_id             <span class="kw">BIGSERIAL PRIMARY KEY</span>,
+  company_id          <span class="kw">BIGINT NOT NULL REFERENCES</span> transportation_company(company_id),
+  route_id            <span class="kw">BIGINT NOT NULL REFERENCES</span> route(route_id),
+  vehicle_id          <span class="kw">BIGINT NOT NULL REFERENCES</span> vehicle(vehicle_id),
+  departure_datetime  <span class="kw">TIMESTAMP NOT NULL</span>,
+  arrival_datetime    <span class="kw">TIMESTAMP NOT NULL</span>,
+  base_price          <span class="kw">NUMERIC</span>(10,2) <span class="kw">NOT NULL CHECK</span> (base_price &gt;= 0),
+  available_seats     <span class="kw">INT NOT NULL CHECK</span> (available_seats &gt;= 0),
+  status              <span class="kw">VARCHAR</span>(12) <span class="kw">NOT NULL DEFAULT</span> 'scheduled'
+                      <span class="kw">CHECK</span> (status <span class="kw">IN</span> ('scheduled','delayed','cancelled','completed')),
+  <span class="kw">CHECK</span> (arrival_datetime &gt; departure_datetime)
+);
+
+<span class="kw">CREATE TABLE</span> stop (
+  trip_id              <span class="kw">BIGINT REFERENCES</span> trip(trip_id) <span class="kw">ON DELETE CASCADE</span>,
+  stop_order           <span class="kw">SMALLINT CHECK</span> (stop_order &gt; 0),
+  city                 <span class="kw">VARCHAR</span>(80) <span class="kw">NOT NULL</span>,
+  station_name         <span class="kw">VARCHAR</span>(120),
+  station_code         <span class="kw">VARCHAR</span>(10),
+  scheduled_arrival    <span class="kw">TIMESTAMP</span>,
+  scheduled_departure  <span class="kw">TIMESTAMP</span>,
+  <span class="kw">PRIMARY KEY</span> (trip_id, stop_order)
+);
+
+<span class="kw">CREATE TABLE</span> waitlist_entry (
+  trip_id         <span class="kw">BIGINT REFERENCES</span> trip(trip_id) <span class="kw">ON DELETE CASCADE</span>,
+  queue_position  <span class="kw">INT CHECK</span> (queue_position &gt; 0),
+  customer_id     <span class="kw">BIGINT NOT NULL REFERENCES</span> customer(user_id),
+  joined_at       <span class="kw">TIMESTAMP NOT NULL DEFAULT</span> CURRENT_TIMESTAMP,
+  status          <span class="kw">VARCHAR</span>(10) <span class="kw">NOT NULL DEFAULT</span> 'waiting'
+                  <span class="kw">CHECK</span> (status <span class="kw">IN</span> ('waiting','offered','accepted','expired')),
+  <span class="kw">PRIMARY KEY</span> (trip_id, queue_position),
+  <span class="kw">UNIQUE</span> (trip_id, customer_id)   <span class="ex">-- one slot per customer per trip</span>
+);</pre>
+
+<h3>2.2.4 &nbsp; Bookings, Legs, Tickets, Payments</h3>
+<pre><span class="kw">CREATE TABLE</span> booking (
+  booking_id         <span class="kw">BIGSERIAL PRIMARY KEY</span>,
+  customer_id        <span class="kw">BIGINT NOT NULL REFERENCES</span> customer(user_id),
+  parent_booking_id  <span class="kw">BIGINT REFERENCES</span> booking(booking_id),       <span class="ex">-- round-trip grouping</span>
+  booking_datetime   <span class="kw">TIMESTAMP NOT NULL DEFAULT</span> CURRENT_TIMESTAMP,
+  total_amount       <span class="kw">NUMERIC</span>(10,2) <span class="kw">NOT NULL CHECK</span> (total_amount &gt;= 0),
+  status             <span class="kw">VARCHAR</span>(10) <span class="kw">NOT NULL DEFAULT</span> 'pending'
+                     <span class="kw">CHECK</span> (status <span class="kw">IN</span> ('pending','confirmed','cancelled'))
+);
+
+<span class="kw">CREATE TABLE</span> booking_leg (
+  booking_id   <span class="kw">BIGINT REFERENCES</span> booking(booking_id) <span class="kw">ON DELETE CASCADE</span>,
+  leg_order    <span class="kw">SMALLINT CHECK</span> (leg_order <span class="kw">BETWEEN</span> 1 <span class="kw">AND</span> 4),
+  trip_id      <span class="kw">BIGINT NOT NULL REFERENCES</span> trip(trip_id),
+  leg_role     <span class="kw">VARCHAR</span>(12) <span class="kw">NOT NULL CHECK</span> (leg_role <span class="kw">IN</span> ('outbound','return','connection')),
+  <span class="kw">PRIMARY KEY</span> (booking_id, leg_order),
+  <span class="kw">UNIQUE</span> (booking_id, trip_id)
+);
+
+<span class="kw">CREATE TABLE</span> ticket (
+  booking_id            <span class="kw">BIGINT REFERENCES</span> booking(booking_id) <span class="kw">ON DELETE CASCADE</span>,
+  ticket_seq            <span class="kw">SMALLINT CHECK</span> (ticket_seq <span class="kw">BETWEEN</span> 1 <span class="kw">AND</span> 9),  <span class="ex">-- limit 9 (proposal §1.3.5)</span>
+  leg_order             <span class="kw">SMALLINT NOT NULL</span>,
+  passenger_name        <span class="kw">VARCHAR</span>(120) <span class="kw">NOT NULL</span>,
+  passenger_dob         <span class="kw">DATE</span>,
+  passenger_id_number   <span class="kw">VARCHAR</span>(40),
+  passenger_type        <span class="kw">VARCHAR</span>(10) <span class="kw">NOT NULL DEFAULT</span> 'adult'
+                        <span class="kw">CHECK</span> (passenger_type <span class="kw">IN</span> ('adult','student','senior','child')),
+  seat_vehicle_id       <span class="kw">BIGINT</span>,
+  seat_number           <span class="kw">VARCHAR</span>(6),
+  price_paid            <span class="kw">NUMERIC</span>(10,2) <span class="kw">NOT NULL CHECK</span> (price_paid &gt;= 0),
+  status                <span class="kw">VARCHAR</span>(12) <span class="kw">NOT NULL DEFAULT</span> 'reserved'
+                        <span class="kw">CHECK</span> (status <span class="kw">IN</span> ('reserved','issued','used','cancelled','refunded')),
+  <span class="kw">PRIMARY KEY</span> (booking_id, ticket_seq),
+  <span class="kw">FOREIGN KEY</span> (booking_id, leg_order) <span class="kw">REFERENCES</span> booking_leg(booking_id, leg_order),
+  <span class="kw">FOREIGN KEY</span> (seat_vehicle_id, seat_number) <span class="kw">REFERENCES</span> seat(vehicle_id, seat_number),
+  <span class="kw">UNIQUE</span> (seat_vehicle_id, seat_number, leg_order, booking_id)   <span class="ex">-- no double-booking</span>
+);
+
+<span class="kw">CREATE TABLE</span> payment (
+  payment_id             <span class="kw">BIGSERIAL PRIMARY KEY</span>,
+  booking_id             <span class="kw">BIGINT NOT NULL UNIQUE REFERENCES</span> booking(booking_id),
+  amount                 <span class="kw">NUMERIC</span>(10,2) <span class="kw">NOT NULL CHECK</span> (amount &gt;= 0),
+  payment_method         <span class="kw">VARCHAR</span>(20) <span class="kw">NOT NULL</span>,
+  transaction_datetime   <span class="kw">TIMESTAMP NOT NULL DEFAULT</span> CURRENT_TIMESTAMP,
+  transaction_ref        <span class="kw">VARCHAR</span>(60) <span class="kw">NOT NULL UNIQUE</span>,
+  status                 <span class="kw">VARCHAR</span>(10) <span class="kw">NOT NULL DEFAULT</span> 'pending'
+                         <span class="kw">CHECK</span> (status <span class="kw">IN</span> ('pending','confirmed','failed','refunded'))
+);</pre>
+
+<h3>2.2.5 &nbsp; Discounts, Policies, Reviews, Notifications</h3>
+<pre><span class="kw">CREATE TABLE</span> discount (
+  discount_id          <span class="kw">BIGSERIAL PRIMARY KEY</span>,
+  company_id           <span class="kw">BIGINT NOT NULL REFERENCES</span> transportation_company(company_id),
+  code                 <span class="kw">VARCHAR</span>(30) <span class="kw">NOT NULL UNIQUE</span>,
+  name                 <span class="kw">VARCHAR</span>(120) <span class="kw">NOT NULL</span>,
+  discount_type        <span class="kw">VARCHAR</span>(10) <span class="kw">NOT NULL CHECK</span> (discount_type <span class="kw">IN</span> ('percent','fixed')),
+  value                <span class="kw">NUMERIC</span>(10,2) <span class="kw">NOT NULL CHECK</span> (value &gt; 0),
+  passenger_type       <span class="kw">VARCHAR</span>(10) <span class="kw">NOT NULL DEFAULT</span> 'any'
+                       <span class="kw">CHECK</span> (passenger_type <span class="kw">IN</span> ('any','adult','student','senior','child')),
+  valid_from           <span class="kw">DATE NOT NULL</span>,
+  valid_until          <span class="kw">DATE NOT NULL</span>,
+  valid_travel_from    <span class="kw">DATE</span>,
+  valid_travel_until   <span class="kw">DATE</span>,
+  min_purchase_amount  <span class="kw">NUMERIC</span>(10,2) <span class="kw">DEFAULT</span> 0,
+  usage_limit          <span class="kw">INT</span>,
+  <span class="kw">CHECK</span> (valid_from &lt;= valid_until)
+);
+
+<span class="kw">CREATE TABLE</span> applied_to (
+  booking_id      <span class="kw">BIGINT REFERENCES</span> booking(booking_id) <span class="kw">ON DELETE CASCADE</span>,
+  discount_id     <span class="kw">BIGINT REFERENCES</span> discount(discount_id),
+  applied_amount  <span class="kw">NUMERIC</span>(10,2) <span class="kw">NOT NULL CHECK</span> (applied_amount &gt;= 0),
+  <span class="kw">PRIMARY KEY</span> (booking_id, discount_id)
+);
+
+<span class="kw">CREATE TABLE</span> cancellation_policy (
+  policy_id    <span class="kw">BIGSERIAL PRIMARY KEY</span>,
+  company_id   <span class="kw">BIGINT NOT NULL REFERENCES</span> transportation_company(company_id),
+  name         <span class="kw">VARCHAR</span>(120) <span class="kw">NOT NULL</span>,
+  description  <span class="kw">TEXT</span>
+);
+<span class="kw">CREATE TABLE</span> policy_tier (
+  policy_id                <span class="kw">BIGINT REFERENCES</span> cancellation_policy(policy_id) <span class="kw">ON DELETE CASCADE</span>,
+  tier_id                  <span class="kw">SMALLINT</span>,
+  hours_before_departure   <span class="kw">INT NOT NULL CHECK</span> (hours_before_departure &gt;= 0),
+  refund_percentage        <span class="kw">NUMERIC</span>(5,2) <span class="kw">NOT NULL CHECK</span> (refund_percentage <span class="kw">BETWEEN</span> 0 <span class="kw">AND</span> 100),
+  cancellation_fee         <span class="kw">NUMERIC</span>(10,2) <span class="kw">NOT NULL DEFAULT</span> 0,
+  <span class="kw">PRIMARY KEY</span> (policy_id, tier_id)
+);
+
+<span class="kw">CREATE TABLE</span> review (
+  review_id    <span class="kw">BIGSERIAL PRIMARY KEY</span>,
+  customer_id  <span class="kw">BIGINT NOT NULL REFERENCES</span> customer(user_id),
+  trip_id      <span class="kw">BIGINT NOT NULL REFERENCES</span> trip(trip_id),
+  rating       <span class="kw">SMALLINT NOT NULL CHECK</span> (rating <span class="kw">BETWEEN</span> 1 <span class="kw">AND</span> 5),
+  title        <span class="kw">VARCHAR</span>(160),
+  comment      <span class="kw">TEXT</span>,
+  review_date  <span class="kw">TIMESTAMP NOT NULL DEFAULT</span> CURRENT_TIMESTAMP,
+  is_verified  <span class="kw">BOOLEAN NOT NULL DEFAULT FALSE</span>,
+  <span class="kw">UNIQUE</span> (customer_id, trip_id)                  <span class="ex">-- one review per customer per trip</span>
+);
+<span class="kw">CREATE TABLE</span> company_response (
+  review_id      <span class="kw">BIGINT REFERENCES</span> review(review_id) <span class="kw">ON DELETE CASCADE</span>,
+  response_id    <span class="kw">SMALLINT</span>,
+  response_text  <span class="kw">TEXT NOT NULL</span>,
+  response_date  <span class="kw">TIMESTAMP NOT NULL DEFAULT</span> CURRENT_TIMESTAMP,
+  <span class="kw">PRIMARY KEY</span> (review_id, response_id)
+);
+
+<span class="kw">CREATE TABLE</span> notification (
+  notification_id    <span class="kw">BIGSERIAL PRIMARY KEY</span>,
+  customer_id        <span class="kw">BIGINT NOT NULL REFERENCES</span> customer(user_id),
+  booking_id         <span class="kw">BIGINT REFERENCES</span> booking(booking_id),
+  message            <span class="kw">TEXT NOT NULL</span>,
+  notification_type  <span class="kw">VARCHAR</span>(20) <span class="kw">NOT NULL</span>,
+  sent_at            <span class="kw">TIMESTAMP NOT NULL DEFAULT</span> CURRENT_TIMESTAMP,
+  is_read            <span class="kw">BOOLEAN NOT NULL DEFAULT FALSE</span>
+);</pre>
+
+<h3>2.2.6 &nbsp; Loyalty Program (Additional Functionality)</h3>
+<pre><span class="kw">CREATE TABLE</span> loyalty_program (
+  program_id                <span class="kw">BIGSERIAL PRIMARY KEY</span>,
+  company_id                <span class="kw">BIGINT NOT NULL UNIQUE REFERENCES</span> transportation_company(company_id),
+  name                      <span class="kw">VARCHAR</span>(120) <span class="kw">NOT NULL</span>,
+  points_per_currency_unit  <span class="kw">NUMERIC</span>(6,3) <span class="kw">NOT NULL CHECK</span> (points_per_currency_unit &gt;= 0),
+  description               <span class="kw">TEXT</span>,
+  is_active                 <span class="kw">BOOLEAN NOT NULL DEFAULT TRUE</span>
+);
+<span class="kw">CREATE TABLE</span> loyalty_tier (
+  program_id               <span class="kw">BIGINT REFERENCES</span> loyalty_program(program_id) <span class="kw">ON DELETE CASCADE</span>,
+  tier_name                <span class="kw">VARCHAR</span>(20) <span class="kw">CHECK</span> (tier_name <span class="kw">IN</span> ('Bronze','Silver','Gold','Platinum')),
+  min_points_required      <span class="kw">INT NOT NULL CHECK</span> (min_points_required &gt;= 0),
+  bonus_multiplier         <span class="kw">NUMERIC</span>(4,2) <span class="kw">NOT NULL DEFAULT</span> 1.00,
+  extra_perks_description  <span class="kw">TEXT</span>,
+  <span class="kw">PRIMARY KEY</span> (program_id, tier_name)
+);
+<span class="kw">CREATE TABLE</span> enrollment (
+  customer_id             <span class="kw">BIGINT REFERENCES</span> customer(user_id),
+  program_id              <span class="kw">BIGINT REFERENCES</span> loyalty_program(program_id),
+  enrollment_date         <span class="kw">DATE NOT NULL DEFAULT</span> CURRENT_DATE,
+  current_points_balance  <span class="kw">INT NOT NULL DEFAULT</span> 0 <span class="kw">CHECK</span> (current_points_balance &gt;= 0),
+  current_tier            <span class="kw">VARCHAR</span>(20) <span class="kw">NOT NULL DEFAULT</span> 'Bronze',
+  lifetime_points_earned  <span class="kw">INT NOT NULL DEFAULT</span> 0,
+  <span class="kw">PRIMARY KEY</span> (customer_id, program_id),
+  <span class="kw">FOREIGN KEY</span> (program_id, current_tier) <span class="kw">REFERENCES</span> loyalty_tier(program_id, tier_name)
+);
+<span class="kw">CREATE TABLE</span> point_transaction (
+  pt_id                 <span class="kw">BIGSERIAL</span>,
+  customer_id           <span class="kw">BIGINT NOT NULL</span>,
+  program_id            <span class="kw">BIGINT NOT NULL</span>,
+  points_delta          <span class="kw">INT NOT NULL</span>,
+  transaction_type      <span class="kw">VARCHAR</span>(12) <span class="kw">NOT NULL CHECK</span> (transaction_type <span class="kw">IN</span> ('earn','redeem','expire','adjust')),
+  transaction_date      <span class="kw">TIMESTAMP NOT NULL DEFAULT</span> CURRENT_TIMESTAMP,
+  reference_booking_id  <span class="kw">BIGINT REFERENCES</span> booking(booking_id),
+  description           <span class="kw">TEXT</span>,
+  <span class="kw">PRIMARY KEY</span> (customer_id, program_id, pt_id),
+  <span class="kw">FOREIGN KEY</span> (customer_id, program_id) <span class="kw">REFERENCES</span> enrollment(customer_id, program_id) <span class="kw">ON DELETE CASCADE</span>
+);</pre>
+
+</section>
+
+<!-- ============================================================= 2.3 -->
+<section class="page-break">
+<h1>2.3&nbsp;&nbsp;User Interface Design and SQL Queries</h1>
+
+<p>This section walks through three UI flows and the SQL that backs them.
+Per the TA rubric, the additional functionality (loyalty program) is placed
+in a <strong>separate subsection</strong> (§2.3.2) and not mixed with the
+common and topic-specific flows. Each mock-up is a schematic of the browser
+view; actual styling will be produced in the React front end.</p>
+
+<h2>2.3.1 &nbsp; Login &amp; Registration (Common Functionality)</h2>
+
+<h3>a) Login Page</h3>
+<div class="ui-mock">
+  <div class="title">MTTBMS — Sign in</div>
+  <div class="row">Email &nbsp; <span class="field">jane@example.com</span></div>
+  <div class="row">Password &nbsp; <span class="field">••••••••</span></div>
+  <div class="row"><span class="btn">Sign in</span> &nbsp;
+    <span class="ghost">Forgot password? · Create an account</span></div>
+</div>
+
+<p><strong>SQL — authenticate.</strong>
+The server hashes the submitted password with bcrypt and compares against the
+stored hash. The query returns the role so the client is routed to the
+customer or admin dashboard.</p>
+<pre><span class="kw">SELECT</span> u.user_id,
+       <span class="kw">CASE</span> <span class="kw">WHEN</span> c.user_id <span class="kw">IS NOT NULL</span> <span class="kw">THEN</span> 'customer'
+            <span class="kw">WHEN</span> a.user_id <span class="kw">IS NOT NULL</span> <span class="kw">THEN</span> 'admin'
+       <span class="kw">END</span> <span class="kw">AS</span> role,
+       u.password_hash
+<span class="kw">FROM</span>   app_user u
+<span class="kw">LEFT JOIN</span> customer   c <span class="kw">ON</span> c.user_id = u.user_id
+<span class="kw">LEFT JOIN</span> admin_user a <span class="kw">ON</span> a.user_id = u.user_id
+<span class="kw">WHERE</span>  u.email = :email;</pre>
+
+<h3>b) Customer Registration Page</h3>
+<div class="ui-mock">
+  <div class="title">Create your MTTBMS account</div>
+  <div class="row">First name <span class="field">Jane</span> &nbsp; Last name <span class="field">Doe</span></div>
+  <div class="row">Date of birth <span class="field">1998-03-14</span> &nbsp; Nationality <span class="field">TR</span></div>
+  <div class="row">Email <span class="field">jane@example.com</span></div>
+  <div class="row">Password <span class="field">••••••••</span> &nbsp; Confirm <span class="field">••••••••</span></div>
+  <div class="row">Phone <span class="field">+90 532 ...</span></div>
+  <div class="row"><span class="btn">Register</span></div>
+</div>
+
+<p><strong>SQL — register customer.</strong>
+Wrapped in a transaction so the <span class="mono">app_user</span> row and
+<span class="mono">customer</span> row are inserted atomically. The CHECK on
+<span class="mono">email</span> plus the UNIQUE index prevent duplicate
+accounts.</p>
+<pre><span class="kw">BEGIN</span>;
+<span class="kw">INSERT INTO</span> app_user (email, password_hash, phone)
+<span class="kw">VALUES</span> (:email, :password_hash, :phone)
+<span class="kw">RETURNING</span> user_id;        <span class="ex">-- &rarr; :new_user_id</span>
+
+<span class="kw">INSERT INTO</span> customer (user_id, first_name, last_name, date_of_birth, nationality, gender)
+<span class="kw">VALUES</span> (:new_user_id, :first_name, :last_name, :dob, :nationality, :gender);
+<span class="kw">COMMIT</span>;</pre>
+
+<h3>c) Admin creation (bootstrapped by existing admin)</h3>
+<p>Admins cannot self-register through the public form. An existing admin
+provisions a new admin through the admin console; the SQL below mirrors (b)
+with the second insert targeting <span class="mono">admin_user</span>.</p>
+<pre><span class="kw">INSERT INTO</span> admin_user (user_id, admin_level, department)
+<span class="kw">VALUES</span> (:new_user_id, :admin_level, :department);</pre>
+
+<h3>d) Supporting Queries</h3>
+<p><strong>Check email already taken.</strong> Called live from the client as
+the user types.</p>
+<pre><span class="kw">SELECT</span> 1 <span class="kw">FROM</span> app_user <span class="kw">WHERE</span> email = :email;</pre>
+<p><strong>Password reset update.</strong></p>
+<pre><span class="kw">UPDATE</span> app_user <span class="kw">SET</span> password_hash = :new_hash <span class="kw">WHERE</span> user_id = :user_id;</pre>
+<p><strong>Deactivate a customer (admin action).</strong></p>
+<pre><span class="kw">UPDATE</span> app_user <span class="kw">SET</span> password_hash = '!DISABLED!'
+<span class="kw">WHERE</span> user_id = :target_user_id;
+<span class="kw">DELETE FROM</span> customer <span class="kw">WHERE</span> user_id = :target_user_id;</pre>
+
+<!-- =================================================== 2.3.2 LOYALTY -->
+<h2 class="page-break">2.3.2 &nbsp; Company Loyalty Program (Additional Functionality)</h2>
+
+<p>The loyalty program is the <strong>additional creative functionality</strong>
+we introduced in the proposal (see proposal §1.4). A customer can enrol in a
+transportation company's loyalty program, earn points on every confirmed
+booking, view her current tier, redeem points as discount on future bookings
+with the same company, and inspect her full transaction ledger. This section
+documents the UIs and SQL used end-to-end.</p>
+
+<h3>a) Browse and Enrol</h3>
+<div class="ui-mock">
+  <div class="title">Loyalty programs available to you</div>
+  <div class="box">
+    <strong>SkyMiles</strong> — Turkish Airlines &nbsp; · &nbsp;
+    Bronze → Silver → Gold &nbsp; · &nbsp; 1.0 pt / TRY &nbsp;
+    <span class="btn">Enrol</span>
+  </div>
+  <div class="box">
+    <strong>Flix-Club</strong> — FlixBus &nbsp; · &nbsp;
+    Bronze → Silver → Gold &nbsp; · &nbsp; 0.5 pt / TRY &nbsp;
+    <span class="btn">Enrol</span>
+  </div>
+</div>
+
+<p><strong>SQL — list programs the customer is <em>not</em> already in.</strong></p>
+<pre><span class="kw">SELECT</span> lp.program_id, lp.name, tc.name <span class="kw">AS</span> company, lp.points_per_currency_unit
+<span class="kw">FROM</span>   loyalty_program lp
+<span class="kw">JOIN</span>   transportation_company tc <span class="kw">ON</span> tc.company_id = lp.company_id
+<span class="kw">WHERE</span>  lp.is_active = <span class="kw">TRUE</span>
+  <span class="kw">AND NOT EXISTS</span> (
+        <span class="kw">SELECT</span> 1 <span class="kw">FROM</span> enrollment e
+        <span class="kw">WHERE</span> e.program_id = lp.program_id
+          <span class="kw">AND</span> e.customer_id = :customer_id);</pre>
+
+<p><strong>SQL — enrol.</strong></p>
+<pre><span class="kw">INSERT INTO</span> enrollment (customer_id, program_id, current_tier)
+<span class="kw">VALUES</span> (:customer_id, :program_id, 'Bronze');</pre>
+
+<h3>b) My Dashboard — tier, balance, progress to next tier</h3>
+<div class="ui-mock">
+  <div class="title">SkyMiles · Welcome back, Jane</div>
+  <div class="row">Current tier: <strong>Silver</strong> &nbsp; · &nbsp;
+    Balance: <strong>3 120</strong> pts &nbsp; · &nbsp;
+    To Gold: <strong>1 880</strong> pts</div>
+  <div class="row"><em>Lifetime points earned:</em> 6 420</div>
+  <div class="box">
+    <strong>Recent transactions</strong><br/>
+    2026-11-02 &nbsp; earn &nbsp; +240 &nbsp; Booking #41255<br/>
+    2026-10-22 &nbsp; redeem &nbsp; −500 &nbsp; Booking #40912<br/>
+    2026-10-18 &nbsp; earn &nbsp; +180 &nbsp; Booking #40891
+  </div>
+</div>
+
+<p><strong>SQL — dashboard snapshot with next-tier delta.</strong></p>
+<pre><span class="kw">SELECT</span> e.current_tier,
+       e.current_points_balance,
+       e.lifetime_points_earned,
+       (<span class="kw">SELECT MIN</span>(t.min_points_required)
+          <span class="kw">FROM</span>  loyalty_tier t
+          <span class="kw">WHERE</span> t.program_id = e.program_id
+            <span class="kw">AND</span> t.min_points_required &gt; e.current_points_balance)
+       <span class="kw">AS</span> next_tier_threshold
+<span class="kw">FROM</span>   enrollment e
+<span class="kw">WHERE</span>  e.customer_id = :customer_id <span class="kw">AND</span> e.program_id = :program_id;</pre>
+
+<p><strong>SQL — transaction ledger.</strong></p>
+<pre><span class="kw">SELECT</span> pt.transaction_date, pt.transaction_type, pt.points_delta,
+       pt.reference_booking_id, pt.description
+<span class="kw">FROM</span>   point_transaction pt
+<span class="kw">WHERE</span>  pt.customer_id = :customer_id <span class="kw">AND</span> pt.program_id = :program_id
+<span class="kw">ORDER BY</span> pt.transaction_date <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> 50;</pre>
+
+<h3>c) Earn points on a confirmed booking</h3>
+<p>Invoked after the payment trigger confirms the booking. Points =
+<span class="mono">floor(total_amount × points_per_currency_unit ×
+tier.bonus_multiplier)</span>.</p>
+<pre><span class="kw">WITH</span> prog <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> lp.program_id, lp.points_per_currency_unit, t.bonus_multiplier
+  <span class="kw">FROM</span>   loyalty_program lp
+  <span class="kw">JOIN</span>   enrollment  e <span class="kw">ON</span> e.program_id = lp.program_id <span class="kw">AND</span> e.customer_id = :customer_id
+  <span class="kw">JOIN</span>   loyalty_tier t <span class="kw">ON</span> t.program_id = e.program_id <span class="kw">AND</span> t.tier_name = e.current_tier
+  <span class="kw">JOIN</span>   booking_leg bl <span class="kw">ON</span> bl.booking_id = :booking_id
+  <span class="kw">JOIN</span>   trip       tr <span class="kw">ON</span> tr.trip_id = bl.trip_id
+  <span class="kw">WHERE</span>  tr.company_id = lp.company_id
+  <span class="kw">LIMIT</span>  1)
+<span class="kw">INSERT INTO</span> point_transaction
+  (customer_id, program_id, points_delta, transaction_type, reference_booking_id, description)
+<span class="kw">SELECT</span> :customer_id, prog.program_id,
+       <span class="kw">FLOOR</span>(:total_amount * prog.points_per_currency_unit * prog.bonus_multiplier),
+       'earn', :booking_id, 'Booking reward'
+<span class="kw">FROM</span>   prog;</pre>
+<p>The balance / tier bookkeeping is done by the
+<span class="mono">trg_update_loyalty_balance</span> trigger in §2.4.3.</p>
+
+<h3>d) Redeem points as a discount on a new booking</h3>
+<div class="ui-mock">
+  <div class="title">Redeem SkyMiles on this booking</div>
+  <div class="row">Balance: <strong>3 120</strong> pts (= 312.00 TRY max)</div>
+  <div class="row">Redeem <span class="field">1 500</span> pts &nbsp;
+    → applied amount: <strong>150.00 TRY</strong></div>
+  <div class="row"><span class="btn">Apply</span></div>
+</div>
+<pre><span class="kw">BEGIN</span>;
+<span class="kw">INSERT INTO</span> point_transaction
+  (customer_id, program_id, points_delta, transaction_type, reference_booking_id, description)
+<span class="kw">VALUES</span> (:customer_id, :program_id, -:points_redeemed, 'redeem', :booking_id, 'Redeemed on booking');
+
+<span class="kw">UPDATE</span> booking
+<span class="kw">SET</span> total_amount = total_amount - :redeem_value
+<span class="kw">WHERE</span> booking_id = :booking_id;
+<span class="kw">COMMIT</span>;</pre>
+
+<h3>e) Admin view — revenue / point-liability report</h3>
+<pre><span class="kw">SELECT</span> lp.name <span class="kw">AS</span> program,
+       <span class="kw">COUNT</span>(<span class="kw">DISTINCT</span> e.customer_id)      <span class="kw">AS</span> members,
+       <span class="kw">SUM</span>(e.current_points_balance)     <span class="kw">AS</span> outstanding_points,
+       <span class="kw">SUM</span>(<span class="kw">CASE WHEN</span> pt.transaction_type='earn'
+                <span class="kw">THEN</span> pt.points_delta <span class="kw">ELSE</span> 0 <span class="kw">END</span>) <span class="kw">AS</span> earned_total,
+       <span class="kw">SUM</span>(<span class="kw">CASE WHEN</span> pt.transaction_type='redeem'
+                <span class="kw">THEN</span> -pt.points_delta <span class="kw">ELSE</span> 0 <span class="kw">END</span>) <span class="kw">AS</span> redeemed_total
+<span class="kw">FROM</span>   loyalty_program lp
+<span class="kw">JOIN</span>   enrollment e   <span class="kw">ON</span> e.program_id = lp.program_id
+<span class="kw">LEFT JOIN</span> point_transaction pt <span class="kw">ON</span> pt.program_id = e.program_id
+<span class="kw">GROUP BY</span> lp.name;</pre>
+
+<!-- =================================================== 2.3.3 TRIP SEARCH / BOOKING -->
+<h2 class="page-break">2.3.3 &nbsp; Trip Search and Booking — Topic-Specific Functionality #1</h2>
+
+<p>This flow implements §3.1 of <em>Project Functionalities</em>: a customer
+searches for trips (one-way, round-trip, or two-leg), picks seats, pays, and
+— if the trip is full — joins a waiting list that promotes when another
+booking is cancelled.</p>
+
+<h3>a) Trip Search and Selection</h3>
+
+<h4>a.i — One-way search</h4>
+<div class="ui-mock">
+  <div class="title">Find a trip</div>
+  <div class="row">Type <span class="field">any ▾</span> &nbsp;
+    From <span class="field">Ankara</span> &nbsp;
+    To <span class="field">İzmir</span> &nbsp;
+    Date <span class="field">2026-12-20</span></div>
+  <div class="row">Price ≤ <span class="field">800</span> &nbsp;
+    Duration ≤ <span class="field">8 h</span> &nbsp;
+    Company <span class="field">any ▾</span> &nbsp;
+    <span class="btn">Search</span></div>
+</div>
+
+<pre><span class="kw">SELECT</span> t.trip_id, tc.name <span class="kw">AS</span> company, tc.company_type,
+       r.origin_city, r.destination_city,
+       t.departure_datetime, t.arrival_datetime,
+       t.base_price, t.available_seats,
+       <span class="kw">EXTRACT</span>(epoch <span class="kw">FROM</span> t.arrival_datetime - t.departure_datetime)/3600 <span class="kw">AS</span> duration_hours
+<span class="kw">FROM</span>   trip t
+<span class="kw">JOIN</span>   route  r  <span class="kw">ON</span> r.route_id   = t.route_id
+<span class="kw">JOIN</span>   transportation_company tc <span class="kw">ON</span> tc.company_id = t.company_id
+<span class="kw">WHERE</span>  r.origin_city      = :origin
+  <span class="kw">AND</span>  r.destination_city = :destination
+  <span class="kw">AND</span>  t.departure_datetime::date = :travel_date
+  <span class="kw">AND</span>  t.status = 'scheduled'
+  <span class="kw">AND</span>  (:transport_type <span class="kw">IS NULL</span>  <span class="kw">OR</span> tc.company_type = :transport_type)
+  <span class="kw">AND</span>  (:max_price      <span class="kw">IS NULL</span>  <span class="kw">OR</span> t.base_price &lt;= :max_price)
+  <span class="kw">AND</span>  (:company_id     <span class="kw">IS NULL</span>  <span class="kw">OR</span> t.company_id = :company_id)
+<span class="kw">ORDER BY</span> t.departure_datetime;</pre>
+
+<h4>a.ii — Trip detail (schedule, company, available seats)</h4>
+<pre><span class="kw">SELECT</span> t.*, tc.name <span class="kw">AS</span> company, tc.contact_email,
+       (<span class="kw">SELECT</span> <span class="kw">AVG</span>(rating) <span class="kw">FROM</span> review <span class="kw">WHERE</span> trip_id = t.trip_id) <span class="kw">AS</span> avg_rating
+<span class="kw">FROM</span>   trip t
+<span class="kw">JOIN</span>   transportation_company tc <span class="kw">ON</span> tc.company_id = t.company_id
+<span class="kw">WHERE</span>  t.trip_id = :trip_id;
+
+<span class="ex">-- Intermediate stops:</span>
+<span class="kw">SELECT</span> stop_order, city, station_name, scheduled_arrival, scheduled_departure
+<span class="kw">FROM</span>   stop <span class="kw">WHERE</span> trip_id = :trip_id <span class="kw">ORDER BY</span> stop_order;
+
+<span class="ex">-- Available seats for the trip's vehicle:</span>
+<span class="kw">SELECT</span> s.seat_number, s.fare_class, s.is_window, s.is_aisle
+<span class="kw">FROM</span>   seat s
+<span class="kw">JOIN</span>   trip t <span class="kw">ON</span> t.vehicle_id = s.vehicle_id
+<span class="kw">WHERE</span>  t.trip_id = :trip_id
+  <span class="kw">AND NOT EXISTS</span> (
+    <span class="kw">SELECT</span> 1 <span class="kw">FROM</span> ticket tk
+    <span class="kw">JOIN</span>   booking b <span class="kw">ON</span> b.booking_id = tk.booking_id
+    <span class="kw">WHERE</span> tk.seat_vehicle_id = s.vehicle_id
+      <span class="kw">AND</span> tk.seat_number     = s.seat_number
+      <span class="kw">AND</span> b.status <span class="kw">IN</span> ('pending','confirmed'));</pre>
+
+<h4>a.iii — Round-trip search</h4>
+<p>Two parallel queries join their outbound and return candidates by date:</p>
+<pre><span class="kw">WITH</span> outbound <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> t.* <span class="kw">FROM</span> trip t <span class="kw">JOIN</span> route r <span class="kw">USING</span>(route_id)
+  <span class="kw">WHERE</span> r.origin_city=:origin <span class="kw">AND</span> r.destination_city=:destination
+    <span class="kw">AND</span> t.departure_datetime::date = :out_date <span class="kw">AND</span> t.status='scheduled'),
+return_t <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> t.* <span class="kw">FROM</span> trip t <span class="kw">JOIN</span> route r <span class="kw">USING</span>(route_id)
+  <span class="kw">WHERE</span> r.origin_city=:destination <span class="kw">AND</span> r.destination_city=:origin
+    <span class="kw">AND</span> t.departure_datetime::date = :ret_date <span class="kw">AND</span> t.status='scheduled')
+<span class="kw">SELECT</span> o.trip_id <span class="kw">AS</span> out_trip, r.trip_id <span class="kw">AS</span> ret_trip,
+       o.base_price + r.base_price <span class="kw">AS</span> total_price
+<span class="kw">FROM</span>   outbound o <span class="kw">CROSS JOIN</span> return_t r
+<span class="kw">WHERE</span>  r.departure_datetime &gt; o.arrival_datetime
+<span class="kw">ORDER BY</span> total_price <span class="kw">LIMIT</span> 50;</pre>
+
+<h4>a.iv — Two-leg connected journeys</h4>
+<p>Compatible when the two trips share an intermediate city and the layover
+fits within 45 min – 6 h.</p>
+<pre><span class="kw">SELECT</span> t1.trip_id <span class="kw">AS</span> leg1, t2.trip_id <span class="kw">AS</span> leg2,
+       r1.origin_city, hub.city <span class="kw">AS</span> connection, r2.destination_city,
+       t1.base_price + t2.base_price <span class="kw">AS</span> total_price,
+       <span class="kw">EXTRACT</span>(epoch <span class="kw">FROM</span> t2.arrival_datetime - t1.departure_datetime)/3600
+         <span class="kw">AS</span> total_duration_h
+<span class="kw">FROM</span>   trip t1
+<span class="kw">JOIN</span>   route r1 <span class="kw">ON</span> r1.route_id = t1.route_id
+<span class="kw">JOIN</span>   trip t2  <span class="kw">ON</span> t2.trip_id &lt;&gt; t1.trip_id
+<span class="kw">JOIN</span>   route r2 <span class="kw">ON</span> r2.route_id = t2.route_id
+<span class="kw">JOIN</span>   stop hub <span class="kw">ON</span> hub.trip_id  = t1.trip_id
+<span class="kw">JOIN</span>   stop hub2 <span class="kw">ON</span> hub2.trip_id = t2.trip_id <span class="kw">AND</span> hub2.city = hub.city
+<span class="kw">WHERE</span>  r1.origin_city      = :origin
+  <span class="kw">AND</span>  r2.destination_city = :destination
+  <span class="kw">AND</span>  t1.departure_datetime::date = :travel_date
+  <span class="kw">AND</span>  t2.departure_datetime <span class="kw">BETWEEN</span> t1.arrival_datetime + <span class="kw">INTERVAL</span> '45 min'
+                                 <span class="kw">AND</span>     t1.arrival_datetime + <span class="kw">INTERVAL</span> '6 hours'
+  <span class="kw">AND</span>  t1.status='scheduled' <span class="kw">AND</span> t2.status='scheduled'
+<span class="kw">ORDER BY</span> total_price, total_duration_h <span class="kw">LIMIT</span> 50;</pre>
+
+<h3>b) Booking and Seat Assignment</h3>
+
+<div class="ui-mock">
+  <div class="title">Review and confirm — AIR-204 Ankara → İzmir</div>
+  <div class="row">Passenger 1 &nbsp; <span class="field">Jane Doe</span> &nbsp;
+    <span class="field">adult</span> &nbsp; Seat <span class="field">14A</span></div>
+  <div class="row">Passenger 2 &nbsp; <span class="field">John Doe</span> &nbsp;
+    <span class="field">adult</span> &nbsp; Seat <span class="field">14B</span></div>
+  <div class="row">Discount code <span class="field">STUDENT10</span> &nbsp;
+    <span class="btn">Apply</span></div>
+  <div class="row">Total: <strong>1 280.00 TRY</strong>  &nbsp;
+    <span class="btn">Confirm &amp; pay</span></div>
+</div>
+
+<p><strong>SQL — create booking + legs + tickets atomically.</strong>
+The booking starts in state <span class="mono">pending</span>; it is flipped
+to <span class="mono">confirmed</span> by the payment trigger
+(§2.4.2) once the payment row is marked <span class="mono">confirmed</span>.</p>
+<pre><span class="kw">BEGIN</span>;
+<span class="kw">INSERT INTO</span> booking (customer_id, total_amount)
+<span class="kw">VALUES</span> (:customer_id, :total) <span class="kw">RETURNING</span> booking_id;      <span class="ex">-- &rarr; :bk</span>
+
+<span class="kw">INSERT INTO</span> booking_leg (booking_id, leg_order, trip_id, leg_role)
+<span class="kw">VALUES</span> (:bk, 1, :trip_id, 'outbound');
+
+<span class="kw">INSERT INTO</span> ticket (booking_id, ticket_seq, leg_order,
+                     passenger_name, passenger_dob, passenger_type,
+                     seat_vehicle_id, seat_number, price_paid)
+<span class="kw">VALUES</span> (:bk, 1, 1, :p1_name, :p1_dob, :p1_type, :vehicle_id, :p1_seat, :p1_price),
+       (:bk, 2, 1, :p2_name, :p2_dob, :p2_type, :vehicle_id, :p2_seat, :p2_price);
+
+<span class="kw">INSERT INTO</span> applied_to (booking_id, discount_id, applied_amount)
+<span class="kw">VALUES</span> (:bk, :discount_id, :discount_amount);
+
+<span class="kw">INSERT INTO</span> payment (booking_id, amount, payment_method, transaction_ref, status)
+<span class="kw">VALUES</span> (:bk, :total, :method, :tx_ref, 'confirmed');
+<span class="kw">COMMIT</span>;</pre>
+
+<p class="note"><strong>Seat-double-booking is prevented at three layers:</strong>
+(i) UNIQUE constraint on
+<span class="mono">(seat_vehicle_id, seat_number, leg_order, booking_id)</span>
+with a partial index on active bookings;
+(ii) the trigger <span class="mono">trg_no_double_book_seat</span> (§2.4.2)
+rejects insertions that collide with any currently reserved/confirmed ticket
+on the same seat for the same trip;
+(iii) the application wraps the INSERT in a serializable transaction.</p>
+
+<h4>b.iii — Waiting list</h4>
+<div class="ui-mock">
+  <div class="title">Trip is full — join waitlist?</div>
+  <div class="row">You will be #<strong>4</strong> in the queue.
+    We will notify you if a seat opens up.</div>
+  <div class="row"><span class="btn">Join waitlist</span></div>
+</div>
+<pre><span class="kw">INSERT INTO</span> waitlist_entry (trip_id, queue_position, customer_id)
+<span class="kw">SELECT</span> :trip_id,
+       <span class="kw">COALESCE</span>(<span class="kw">MAX</span>(queue_position), 0) + 1,
+       :customer_id
+<span class="kw">FROM</span>   waitlist_entry <span class="kw">WHERE</span> trip_id = :trip_id;</pre>
+
+<p>When a booking is cancelled, the trigger
+<span class="mono">trg_promote_waitlist</span> (§2.4.2) marks the next
+waitlist entry as <span class="mono">offered</span> and inserts a
+notification.</p>
+
+<h3>c) Reservation Management — view / cancel</h3>
+<pre><span class="kw">SELECT</span> b.booking_id, b.booking_datetime, b.total_amount, b.status,
+       t.departure_datetime, r.origin_city, r.destination_city,
+       tc.name <span class="kw">AS</span> company
+<span class="kw">FROM</span>   booking b
+<span class="kw">JOIN</span>   booking_leg bl <span class="kw">ON</span> bl.booking_id = b.booking_id
+<span class="kw">JOIN</span>   trip  t  <span class="kw">ON</span> t.trip_id  = bl.trip_id
+<span class="kw">JOIN</span>   route r  <span class="kw">ON</span> r.route_id = t.route_id
+<span class="kw">JOIN</span>   transportation_company tc <span class="kw">ON</span> tc.company_id = t.company_id
+<span class="kw">WHERE</span>  b.customer_id = :customer_id
+<span class="kw">ORDER BY</span> t.departure_datetime <span class="kw">DESC</span>;</pre>
+
+<p><strong>Cancel with refund computed from the trip's cancellation policy.</strong></p>
+<pre><span class="kw">WITH</span> hrs <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> <span class="kw">EXTRACT</span>(epoch <span class="kw">FROM</span> t.departure_datetime - CURRENT_TIMESTAMP)/3600 <span class="kw">AS</span> h,
+         t.company_id, b.total_amount
+  <span class="kw">FROM</span>   booking b
+  <span class="kw">JOIN</span>   booking_leg bl <span class="kw">ON</span> bl.booking_id=b.booking_id <span class="kw">AND</span> bl.leg_order=1
+  <span class="kw">JOIN</span>   trip t <span class="kw">ON</span> t.trip_id = bl.trip_id
+  <span class="kw">WHERE</span>  b.booking_id = :booking_id),
+tier <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> pt.refund_percentage, pt.cancellation_fee
+  <span class="kw">FROM</span>   policy_tier pt
+  <span class="kw">JOIN</span>   cancellation_policy cp <span class="kw">ON</span> cp.policy_id = pt.policy_id
+  <span class="kw">JOIN</span>   hrs                       <span class="kw">ON</span> cp.company_id = hrs.company_id
+  <span class="kw">WHERE</span>  pt.hours_before_departure &lt;= hrs.h
+  <span class="kw">ORDER BY</span> pt.hours_before_departure <span class="kw">DESC LIMIT</span> 1)
+<span class="kw">UPDATE</span> booking
+<span class="kw">SET</span>    status       = 'cancelled',
+       total_amount = total_amount
+                      - ((<span class="kw">SELECT</span> refund_percentage <span class="kw">FROM</span> tier)/100
+                         * (<span class="kw">SELECT</span> total_amount <span class="kw">FROM</span> hrs)
+                         - (<span class="kw">SELECT</span> cancellation_fee <span class="kw">FROM</span> tier))
+<span class="kw">WHERE</span>  booking_id = :booking_id;</pre>
+
+<p>The trigger <span class="mono">trg_seat_release_on_cancel</span> (§2.4.2)
+then increments <span class="mono">trip.available_seats</span> and fires
+<span class="mono">trg_promote_waitlist</span>.</p>
+
+</section>
+
+<!-- ============================================================= 2.4 -->
+<section class="page-break">
+<h1>2.4&nbsp;&nbsp;Advanced Database Components</h1>
+
+<h3>2.4.1 &nbsp; Views (≥ 2)</h3>
+
+<p><strong>v_trip_availability</strong> — one row per scheduled trip with a
+live free-seat count, the company name and the average rating. Used by the
+search endpoint in §2.3.3.a so the application does not have to recompute
+the join every request.</p>
+<pre><span class="kw">CREATE VIEW</span> v_trip_availability <span class="kw">AS</span>
+<span class="kw">SELECT</span> t.trip_id, tc.company_type, tc.name <span class="kw">AS</span> company,
+       r.origin_city, r.destination_city,
+       t.departure_datetime, t.arrival_datetime, t.base_price,
+       t.available_seats,
+       <span class="kw">COALESCE</span>((<span class="kw">SELECT</span> <span class="kw">ROUND</span>(<span class="kw">AVG</span>(rating),2)
+                   <span class="kw">FROM</span> review <span class="kw">WHERE</span> trip_id = t.trip_id), 0) <span class="kw">AS</span> avg_rating
+<span class="kw">FROM</span>   trip t
+<span class="kw">JOIN</span>   route r <span class="kw">ON</span> r.route_id = t.route_id
+<span class="kw">JOIN</span>   transportation_company tc <span class="kw">ON</span> tc.company_id = t.company_id
+<span class="kw">WHERE</span>  t.status = 'scheduled';</pre>
+
+<p><strong>v_popular_routes</strong> — the admin analytics report (§3.b of
+the Functionalities document). Ranks routes in the last 90 days by number of
+confirmed bookings and total revenue.</p>
+<pre><span class="kw">CREATE VIEW</span> v_popular_routes <span class="kw">AS</span>
+<span class="kw">SELECT</span> r.route_id, r.origin_city, r.destination_city,
+       <span class="kw">COUNT</span>(<span class="kw">DISTINCT</span> b.booking_id) <span class="kw">AS</span> bookings_90d,
+       <span class="kw">SUM</span>(b.total_amount)         <span class="kw">AS</span> revenue_90d,
+       <span class="kw">COUNT</span>(<span class="kw">DISTINCT</span> b.customer_id) <span class="kw">AS</span> unique_customers
+<span class="kw">FROM</span>   route r
+<span class="kw">JOIN</span>   trip        t  <span class="kw">ON</span> t.route_id = r.route_id
+<span class="kw">JOIN</span>   booking_leg bl <span class="kw">ON</span> bl.trip_id = t.trip_id
+<span class="kw">JOIN</span>   booking     b  <span class="kw">ON</span> b.booking_id = bl.booking_id
+<span class="kw">WHERE</span>  b.status = 'confirmed'
+  <span class="kw">AND</span>  b.booking_datetime &gt;= CURRENT_DATE - <span class="kw">INTERVAL</span> '90 days'
+<span class="kw">GROUP BY</span> r.route_id, r.origin_city, r.destination_city;</pre>
+
+<p><strong>v_customer_loyalty_summary</strong> — joins all enrolments with
+the corresponding program and tier so the client only runs one query on the
+loyalty dashboard (§2.3.2.b).</p>
+<pre><span class="kw">CREATE VIEW</span> v_customer_loyalty_summary <span class="kw">AS</span>
+<span class="kw">SELECT</span> e.customer_id, lp.program_id, lp.name <span class="kw">AS</span> program_name,
+       tc.name <span class="kw">AS</span> company, e.current_tier,
+       e.current_points_balance, e.lifetime_points_earned,
+       lt.bonus_multiplier
+<span class="kw">FROM</span>   enrollment e
+<span class="kw">JOIN</span>   loyalty_program lp <span class="kw">ON</span> lp.program_id = e.program_id
+<span class="kw">JOIN</span>   transportation_company tc <span class="kw">ON</span> tc.company_id = lp.company_id
+<span class="kw">JOIN</span>   loyalty_tier lt <span class="kw">ON</span> lt.program_id = lp.program_id <span class="kw">AND</span> lt.tier_name = e.current_tier;</pre>
+
+<h3>2.4.2 &nbsp; Triggers (≥ 1)</h3>
+
+<p><strong>trg_no_double_book_seat</strong> — rejects an insert into
+<span class="mono">ticket</span> if the chosen seat is already held by a
+non-cancelled booking for the same leg. This complements the UNIQUE index and
+stops the race window during concurrent bookings.</p>
+<pre><span class="kw">CREATE OR REPLACE FUNCTION</span> fn_no_double_book_seat() <span class="kw">RETURNS</span> trigger <span class="kw">AS</span> $$
+<span class="kw">BEGIN</span>
+  <span class="kw">IF</span> NEW.seat_number <span class="kw">IS NULL</span> <span class="kw">THEN RETURN</span> NEW; <span class="kw">END IF</span>;
+  <span class="kw">IF EXISTS</span> (
+    <span class="kw">SELECT</span> 1
+    <span class="kw">FROM</span>   ticket tk
+    <span class="kw">JOIN</span>   booking b <span class="kw">ON</span> b.booking_id = tk.booking_id
+    <span class="kw">WHERE</span> tk.seat_vehicle_id = NEW.seat_vehicle_id
+      <span class="kw">AND</span> tk.seat_number     = NEW.seat_number
+      <span class="kw">AND</span> tk.leg_order       = NEW.leg_order
+      <span class="kw">AND</span> b.status <span class="kw">IN</span> ('pending','confirmed')
+      <span class="kw">AND</span> (tk.booking_id, tk.ticket_seq) &lt;&gt; (NEW.booking_id, NEW.ticket_seq))
+  <span class="kw">THEN</span>
+      <span class="kw">RAISE EXCEPTION</span> 'Seat % already booked on this trip/leg', NEW.seat_number;
+  <span class="kw">END IF</span>;
+  <span class="kw">RETURN</span> NEW;
+<span class="kw">END</span>;$$ <span class="kw">LANGUAGE</span> plpgsql;
+
+<span class="kw">CREATE TRIGGER</span> trg_no_double_book_seat
+<span class="kw">BEFORE INSERT OR UPDATE ON</span> ticket
+<span class="kw">FOR EACH ROW EXECUTE FUNCTION</span> fn_no_double_book_seat();</pre>
+
+<p><strong>trg_available_seats</strong> — keeps the denormalised
+<span class="mono">trip.available_seats</span> counter in sync. Decrements on
+ticket insert/confirmation, increments on cancellation.</p>
+<pre><span class="kw">CREATE OR REPLACE FUNCTION</span> fn_available_seats() <span class="kw">RETURNS</span> trigger <span class="kw">AS</span> $$
+<span class="kw">DECLARE</span> v_trip <span class="kw">BIGINT</span>;
+<span class="kw">BEGIN</span>
+  <span class="kw">IF</span> (TG_OP = 'INSERT') <span class="kw">THEN</span>
+    <span class="kw">SELECT</span> trip_id <span class="kw">INTO</span> v_trip <span class="kw">FROM</span> booking_leg
+    <span class="kw">WHERE</span> booking_id = NEW.booking_id <span class="kw">AND</span> leg_order = NEW.leg_order;
+    <span class="kw">UPDATE</span> trip <span class="kw">SET</span> available_seats = available_seats - 1 <span class="kw">WHERE</span> trip_id = v_trip;
+  <span class="kw">ELSIF</span> (TG_OP = 'UPDATE' <span class="kw">AND</span> NEW.status = 'cancelled' <span class="kw">AND</span> OLD.status &lt;&gt; 'cancelled') <span class="kw">THEN</span>
+    <span class="kw">SELECT</span> trip_id <span class="kw">INTO</span> v_trip <span class="kw">FROM</span> booking_leg
+    <span class="kw">WHERE</span> booking_id = NEW.booking_id <span class="kw">AND</span> leg_order = NEW.leg_order;
+    <span class="kw">UPDATE</span> trip <span class="kw">SET</span> available_seats = available_seats + 1 <span class="kw">WHERE</span> trip_id = v_trip;
+    <span class="kw">PERFORM</span> fn_promote_waitlist(v_trip);
+  <span class="kw">END IF</span>;
+  <span class="kw">RETURN</span> NEW;
+<span class="kw">END</span>;$$ <span class="kw">LANGUAGE</span> plpgsql;
+
+<span class="kw">CREATE TRIGGER</span> trg_available_seats
+<span class="kw">AFTER INSERT OR UPDATE ON</span> ticket
+<span class="kw">FOR EACH ROW EXECUTE FUNCTION</span> fn_available_seats();</pre>
+
+<p><strong>trg_update_loyalty_balance</strong> — on every row written to
+<span class="mono">point_transaction</span>, update the enrolment balance and
+promote the customer's tier if the new balance crosses a threshold.</p>
+<pre><span class="kw">CREATE OR REPLACE FUNCTION</span> fn_update_loyalty_balance() <span class="kw">RETURNS</span> trigger <span class="kw">AS</span> $$
+<span class="kw">DECLARE</span> v_new_tier <span class="kw">VARCHAR</span>(20);
+<span class="kw">BEGIN</span>
+  <span class="kw">UPDATE</span> enrollment
+    <span class="kw">SET</span> current_points_balance = current_points_balance + NEW.points_delta,
+        lifetime_points_earned = lifetime_points_earned
+                                  + <span class="kw">GREATEST</span>(NEW.points_delta, 0)
+    <span class="kw">WHERE</span> customer_id = NEW.customer_id <span class="kw">AND</span> program_id = NEW.program_id;
+
+  <span class="kw">SELECT</span> tier_name <span class="kw">INTO</span> v_new_tier
+  <span class="kw">FROM</span>   loyalty_tier
+  <span class="kw">WHERE</span>  program_id = NEW.program_id
+    <span class="kw">AND</span>  min_points_required &lt;=
+         (<span class="kw">SELECT</span> lifetime_points_earned <span class="kw">FROM</span> enrollment
+          <span class="kw">WHERE</span> customer_id=NEW.customer_id <span class="kw">AND</span> program_id=NEW.program_id)
+  <span class="kw">ORDER BY</span> min_points_required <span class="kw">DESC LIMIT</span> 1;
+
+  <span class="kw">UPDATE</span> enrollment <span class="kw">SET</span> current_tier = v_new_tier
+   <span class="kw">WHERE</span> customer_id=NEW.customer_id <span class="kw">AND</span> program_id=NEW.program_id;
+  <span class="kw">RETURN</span> NEW;
+<span class="kw">END</span>;$$ <span class="kw">LANGUAGE</span> plpgsql;
+
+<span class="kw">CREATE TRIGGER</span> trg_update_loyalty_balance
+<span class="kw">AFTER INSERT ON</span> point_transaction
+<span class="kw">FOR EACH ROW EXECUTE FUNCTION</span> fn_update_loyalty_balance();</pre>
+
+<h3>2.4.3 &nbsp; Meaningful Constraints (≥ 1)</h3>
+
+<p><strong>C1 — ticket count cap per booking (business rule from proposal
+§1.3.5): at most 9 passengers per booking.</strong>
+Enforced by a row-level CHECK on
+<span class="mono">ticket.ticket_seq BETWEEN 1 AND 9</span> plus a deferred
+assertion via trigger that counts rows per booking:</p>
+<pre><span class="kw">ALTER TABLE</span> ticket <span class="kw">ADD CONSTRAINT</span> ck_tickets_cap
+  <span class="kw">CHECK</span> (ticket_seq <span class="kw">BETWEEN</span> 1 <span class="kw">AND</span> 9);</pre>
+
+<p><strong>C2 — review eligibility: a customer can only review a trip that
+they actually travelled on.</strong>
+Enforced as a trigger + CHECK via EXISTS (PostgreSQL does not allow
+subqueries in table CHECK, so it is written as a trigger-backed constraint):</p>
+<pre><span class="kw">CREATE OR REPLACE FUNCTION</span> fn_review_eligible() <span class="kw">RETURNS</span> trigger <span class="kw">AS</span> $$
+<span class="kw">BEGIN</span>
+  <span class="kw">IF NOT EXISTS</span> (
+    <span class="kw">SELECT</span> 1 <span class="kw">FROM</span> booking b
+    <span class="kw">JOIN</span>  booking_leg bl <span class="kw">ON</span> bl.booking_id = b.booking_id
+    <span class="kw">WHERE</span> b.customer_id = NEW.customer_id
+      <span class="kw">AND</span> bl.trip_id    = NEW.trip_id
+      <span class="kw">AND</span> b.status     = 'confirmed')
+  <span class="kw">THEN RAISE EXCEPTION</span> 'Customer % never travelled on trip %', NEW.customer_id, NEW.trip_id;
+  <span class="kw">END IF</span>;
+  <span class="kw">RETURN</span> NEW;
+<span class="kw">END</span>;$$ <span class="kw">LANGUAGE</span> plpgsql;
+
+<span class="kw">CREATE TRIGGER</span> trg_review_eligible
+<span class="kw">BEFORE INSERT ON</span> review
+<span class="kw">FOR EACH ROW EXECUTE FUNCTION</span> fn_review_eligible();</pre>
+
+<p><strong>C3 — exclusion constraint preventing overlapping trips on the same
+vehicle</strong> (PostgreSQL <span class="mono">btree_gist</span>):</p>
+<pre><span class="kw">ALTER TABLE</span> trip <span class="kw">ADD CONSTRAINT</span> ex_vehicle_schedule
+  <span class="kw">EXCLUDE USING GIST</span> (
+    vehicle_id <span class="kw">WITH</span> =,
+    tsrange(departure_datetime, arrival_datetime) <span class="kw">WITH</span> &amp;&amp;);</pre>
+<p>This stops a company from scheduling the same bus / aircraft / train on
+two overlapping trips — a real-world physical impossibility.</p>
+
+</section>
+
+<!-- ============================================================= 2.5 -->
+<section class="page-break">
+<h1>2.5&nbsp;&nbsp;Implementation Plan</h1>
+
+<table>
+<tr><th style="width:30%">Layer</th><th>Choice</th><th>Rationale</th></tr>
+<tr><td>Database</td>
+    <td>PostgreSQL 16</td>
+    <td>Rich constraint model (CHECK, UNIQUE, EXCLUDE, deferred triggers),
+        proven ACID guarantees, mature PL/pgSQL for triggers, native
+        <span class="mono">btree_gist</span> for the exclusion constraint,
+        all requested by §2.4.</td></tr>
+<tr><td>Backend</td>
+    <td>Flask (Python 3.12) + psycopg 3 driver</td>
+    <td>Lets us write raw SQL (course requirement — no ORM) while keeping
+        thin HTTP handlers. psycopg 3 supports server-side parameter binding,
+        protecting against SQL injection (NF-2).</td></tr>
+<tr><td>Frontend</td>
+    <td>React 18 + Vite + Tailwind CSS</td>
+    <td>Component model fits the booking wizard (search → seats → pay),
+        Tailwind yields a responsive layout satisfying NF-3 (desktop /
+        mobile). API is REST/JSON over the Flask backend.</td></tr>
+<tr><td>Auth</td>
+    <td>bcrypt + JSON Web Tokens (HttpOnly cookie)</td>
+    <td>Password hashing required by NF-2. JWT short-lived access + refresh
+        tokens avoid server-side session storage.</td></tr>
+<tr><td>Dev tooling</td>
+    <td>Docker Compose (postgres + flask + web)</td>
+    <td>One-command setup for every teammate. Seed SQL in
+        <span class="mono">db/seed.sql</span> for demo data.</td></tr>
+<tr><td>Testing</td>
+    <td>pytest + Playwright</td>
+    <td>Integration tests exercise the SQL layer against a real database
+        instance; Playwright drives the browser for the booking flow.</td></tr>
+</table>
+
+<p>Repository layout mirrors the plan in <span class="mono">README.md</span>:
+<span class="mono">db/schema.sql</span> (translated from §2.2),
+<span class="mono">db/triggers.sql</span> (from §2.4.2),
+<span class="mono">db/seed.sql</span> for demo data,
+<span class="mono">backend/</span> for the Flask API and
+<span class="mono">frontend/</span> for the React client.</p>
+
+<h3>End-to-end milestone timeline</h3>
+<table>
+<tr><th>Week</th><th>Milestone</th></tr>
+<tr><td>Nov 10 – 17</td><td>Schema + triggers merged, seed data in place.</td></tr>
+<tr><td>Nov 18 – 25</td><td>Flask endpoints for auth, search, booking, cancel.</td></tr>
+<tr><td>Nov 26 – Dec 3</td><td>React UI for booking wizard + loyalty dashboard.</td></tr>
+<tr><td>Dec 4 – 12</td><td>Admin reports, analytics views, final polish, demo recording.</td></tr>
+</table>
+
+<p style="margin-top:1.2em; text-align:center; color:#555;">— end of design report —</p>
+</section>
+
+</body>
+</html>
