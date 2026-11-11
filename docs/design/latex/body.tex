@@ -1,0 +1,473 @@
+\emergencystretch=3em
+\begin{document}
+
+% ======================= cover page =======================
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\Large Bilkent University\par}
+{\large Department of Computer Engineering\par}
+\vspace{1.8cm}
+{\LARGE\bfseries CS 353 -- Database Systems\par}
+\vspace{0.3cm}
+{\large Fall 2026 -- Term Project\par}
+\vspace{1.6cm}
+{\Huge\bfseries Multi-modal Travel Ticket\\[0.2cm] Booking and Management System\par}
+\vspace{1.0cm}
+{\LARGE Design Report\par}
+\vspace{1.8cm}
+{\Large\bfseries Group 4\par}
+\vspace{0.6cm}
+\begin{tabular}{ll}
+\toprule
+\textbf{Name} & \textbf{Student ID} \\
+\midrule
+İsmet İnan               & 22302836 \\
+Eren Kerimoğlu           & 22302051 \\
+Ege Ural                 & 22302728 \\
+Volkan Toprak Yıldızeli  & 22303329 \\
+Ahmet Fatih Öztürk       & 22203816 \\
+\bottomrule
+\end{tabular}
+\vfill
+{\large Teaching Assistant: Mohammadshayan Shabani\par}
+\vspace{0.3cm}
+{\large November 2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% ======================= 1. Revised E/R =======================
+\section{Revised E/R Diagram}
+
+\subsection{Changes Made After the Proposal}
+No TA feedback was received for the proposal report, so the E/R diagram of the proposal is kept as the basis of the
+design. We revised it only where the \emph{Project Functionalities} document requires something the proposal could not
+express, and where a requirement of the proposal was removed. All changes are listed in Table~\ref{tab:changes}; in the
+revised diagram the new attributes are written in \textcolor[HTML]{C0001A}{\textbf{red}}.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.6cm} >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}p{9.4cm}}
+\caption{Changes to the E/R diagram and to the scope of the proposal.}\label{tab:changes}\\
+\toprule
+\textbf{\#} & \textbf{Change} & \textbf{Reason} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Change} & \textbf{Reason} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & New attribute \attr{trip\_type} of \ent{booking} (\emph{one\_way}, \emph{round\_trip}, \emph{two\_leg}). &
+  Functionality 1.a.iii--iv asks for round-trip reservations and two-leg journeys that are managed as a single
+  reservation. A booking could already hold tickets of several trips (each ticket points to its own fare); the new
+  attribute states what kind of journey the booking is, so the application can show and validate it as one unit. \\
+2 & New attribute \attr{segment\_no} of \ent{ticket} (1 or 2). &
+  Inside a round-trip or two-leg booking, segment 1 is the outbound trip or the first leg and segment 2 is the return
+  trip or the second leg. The tickets of a booking can then be listed in travel order and cancelled together. \\
+3 & Attribute \attr{company\_reply} removed from \ent{review}. &
+  The proposal requirement for companies to reply to reviews was removed before submission, so no functionality uses
+  this attribute any more. \\
+4 & Scope change: two-leg journeys are supported. &
+  Limitation L3 of the proposal (``no automatic journey planning'') conflicts with functionality 1.a.iv. The system now
+  finds journeys made of exactly \emph{two} connected trips (no E/R change is needed, see Section~\ref{sec:twoleg});
+  journeys with three or more trips remain out of scope. \\
+5 & Clarification: waiting-list order. &
+  Functionality 1.b.iii requires processing the waiting list by queue position. The position is \emph{derived} from
+  \attr{joined\_at} of \ent{waitlist\_entry} instead of being stored, so no renumbering is needed when someone leaves
+  the queue. \\
+\end{longtable}
+}
+
+All other parts of the diagram are unchanged: 33 entity sets (six of them weak), three disjoint and total
+specializations (\ent{user}, \ent{vehicle}, \ent{notification}) and 45 binary relationship sets.
+
+\subsection{Revised Diagram}
+The revised diagram is given in Figure~\ref{fig:er}, in the notation taught in class (Silberschatz, Korth and Sudarshan,
+Chapter 6). Because it is large, it is also shown in four enlarged parts in Figures~\ref{fig:q1}--\ref{fig:q4}; it is
+included as a vector graphic and can be zoomed in the PDF.
+
+\begin{landscape}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth,height=0.92\textheight,keepaspectratio]{er_diagram.pdf}
+  \caption{Revised E/R diagram (new attributes in red).}
+  \label{fig:er}
+\end{figure}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio,trim=0 665 1070 0,clip]{er_diagram.pdf}
+  \caption{Revised E/R diagram, part 1 (upper left): notifications, bookings, tickets, fares, reviews and the waitlist.}
+  \label{fig:q1}
+\end{figure}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio,trim=1070 665 0 0,clip]{er_diagram.pdf}
+  \caption{Revised E/R diagram, part 2 (upper right): cancellations, trip cancellations, payments, discounts, users and
+  cancellation policy rules.}
+  \label{fig:q2}
+\end{figure}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio,trim=0 0 1070 665,clip]{er_diagram.pdf}
+  \caption{Revised E/R diagram, part 3 (lower left): price alerts, customers, the loyalty program, trips, routes and
+  stations.}
+  \label{fig:q3}
+\end{figure}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio,trim=1070 0 0 665,clip]{er_diagram.pdf}
+  \caption{Revised E/R diagram, part 4 (lower right): companies, administrators, cancellation policies, seats and
+  vehicles.}
+  \label{fig:q4}
+\end{figure}
+\end{landscape}
+
+% ======================= 2. Table schemas =======================
+\section{Table Schemas}
+
+\subsection{Reduction Rules}
+The E/R diagram is reduced to relation schemas with the rules of Chapter 6. The schemas are given as PostgreSQL
+\texttt{CREATE TABLE} statements with data types, primary keys, foreign keys and constraints.
+\begin{itemize}
+  \item \textbf{Strong entity sets} become tables with the same attributes. Composite attributes are flattened
+        (e.g.\ \attr{name} becomes \attr{first\_name}, \attr{last\_name}); derived attributes (\attr{age()},
+        \attr{duration()}, \attr{capacity()}, \attr{total\_price()}, \attr{points\_balance()}) are not stored but
+        computed in queries and views (Section~\ref{sec:views}).
+  \item \textbf{Weak entity sets} (\ent{seat}, \ent{fare}, \ent{ticket}, \ent{policy\_rule}, \ent{loyalty\_tier},
+        \ent{point\_transaction}) get the primary key of their owner plus their discriminator as primary key; the
+        identifying relationship set is represented by this foreign key, with \texttt{ON DELETE CASCADE}.
+  \item \textbf{Specializations} use one table per entity set: each subclass table holds the primary key of the
+        superclass (also its foreign key) and the local attributes. \ent{user} is named \texttt{app\_user} because
+        \texttt{user} is a reserved word.
+  \item \textbf{Multivalued attributes} (\{phone\_number\}, \{amenity\}, \{perk\}) become separate tables.
+  \item \textbf{Many-to-one and one-to-one relationship sets} are represented by a foreign key on the ``many'' side
+        (\texttt{NOT NULL} when participation is total), together with their descriptive attributes. For the one-to-one
+        sets \ent{cancels}, \ent{cancels\_trip} and \ent{refunded\_with} the foreign key is also \texttt{UNIQUE}.
+  \item \textbf{Many-to-many relationship sets} (\ent{stops\_at}) become their own table whose key is the union of the
+        participants' keys.
+\end{itemize}
+The resulting database has 37 tables. Each foreign-key column is commented with the relationship set it represents.
+
+\subsection{Users}
+\sql{s_users}
+\subsection{Stations and Routes}
+\sql{s_network}
+\subsection{Vehicles and Seats}
+\sql{s_fleet}
+\subsection{Cancellation Policies}
+\sql{s_policies}
+\subsection{Trips and Fares}
+\sql{s_trips}
+\subsection{Discounts, Bookings, Tickets and Payments}
+\sql{s_bookings}
+\subsection{Cancellations}
+\sql{s_cancellations}
+\subsection{Reviews}
+\sql{s_reviews}
+\subsection{Price Alerts and Waiting List (Additional)}
+\sql{s_additional_price_alerts_waitlist}
+\subsection{Notifications}
+\sql{s_notifications_ISA}
+\subsection{Loyalty Program (Additional Functionality)}
+\sql{s_additional_loyalty_program}
+
+% ======================= 3. UI & SQL =======================
+\section{User Interface Design and SQL Queries}
+This section presents the planned user interfaces together with the SQL statements behind them. Parameters supplied by
+the back end are written as \texttt{:name}; they are always bound by the database driver and never concatenated into
+the SQL text. Statements that must succeed or fail together are run in one transaction (\texttt{BEGIN} \ldots\
+\texttt{COMMIT}). All statements were executed on a PostgreSQL 16 database loaded with sample data.
+
+% ------------------------------------------------------------- 3.1
+\subsection{Login and Registration (Common Functionality)}
+
+\subsubsection{Login}
+All three user types sign in on the same page. The query returns the stored password hash, which the back end compares
+with the entered password using bcrypt, the account status, and the role, which decides the start page. Accounts that
+are \emph{suspended} or still \emph{pending} are refused.
+\ui[0.72]{login}
+\sql{q_login}
+After a successful login, the name shown in the navigation bar is read from the subclass table of the user:
+\sql{q_login_display_name}
+
+\subsubsection{Customer Registration}
+\ui{register_customer}
+While the user types, the form checks that the e-mail address is not used yet:
+\sql{q_email_taken}
+The account and the customer rows are inserted in one transaction, so a half-created account cannot remain:
+\sql{q_register_customer}
+
+\subsubsection{Company Registration}
+A transportation company registers itself, but its account stays \emph{pending} until an administrator approves it.
+\ui{register_company}
+\sql{q_register_company}
+
+\subsubsection{Administrator Accounts}
+Administrators cannot register through a public form; an existing administrator creates them. The same page lists the
+companies waiting for approval and allows suspending or reactivating accounts.
+\ui{admin_accounts}
+Pending companies:
+\sql{q_pending_companies}
+Approving a company (this fills the relationship set \ent{approves}):
+\sql{q_approve_company}
+Creating an administrator:
+\sql{q_create_admin}
+Suspending and reactivating an account:
+\sql{q_suspend_account}
+\sql{q_reactivate_account}
+
+% ------------------------------------------------------------- 3.2
+\subsection{Trip Search and Booking (Topic-Specific Functionality 1)}
+This subsection follows the scenario of the Project Functionalities document step by step:
+(a) trip search and selection, (b) booking and seat assignment, and (c) reservation management.
+
+\subsubsection{(a.i) Searching Trips with Filters}
+The customer chooses origin, destination and date, and can filter by transportation type, maximum price, maximum
+duration and company, and sort by price or duration. The query uses the view \texttt{v\_trip\_search}
+(Section~\ref{sec:views}), which already joins trips with their route, stations, company, transportation type, lowest
+fare and free seats; an empty filter is passed as \texttt{NULL} and then has no effect.
+\ui{search}
+\sql{q_search_trips}
+
+\subsubsection{(a.ii) Trip Details: Schedule, Prices, Company and Available Seats}
+\ui{trip_detail}
+Trip header with company information, vehicle, amenities, cancellation policy and the company's average rating:
+\sql{q_trip_header}
+Schedule, including the intermediate stops of the route:
+\sql{q_trip_schedule}
+Prices and free capacity of each fare class (view \texttt{v\_fare\_availability}):
+\sql{q_trip_fares}
+Seat map with taken seats:
+\sql{q_seat_map}
+
+\subsubsection{(a.iii) Round-Trip Search}
+The customer enters a departure and a return date. Every outbound trip is paired with every return trip that goes in the
+opposite direction and leaves after the outbound trip arrives; both must have enough free seats for all passengers.
+The chosen pair is booked as one reservation with \attr{trip\_type} = \emph{round\_trip} (see (b)).
+\ui{round_trip}
+\sql{q_search_round_trip}
+
+\subsubsection{(a.iv) Two-Leg Journeys}\label{sec:twoleg}
+For a city pair without a direct trip, the system combines two trips: the second trip must leave from the city where the
+first trip arrives, at least the minimum connection time after the arrival (2 hours if the station changes, e.g.\ from
+the bus terminal to the airport) and at most the maximum connection time. The query returns the total price and the
+total duration of each combination. No new entity set is needed, because the connection is found from the trips'
+stations and times.
+\ui{two_leg}
+\sql{q_search_two_leg}
+
+\subsubsection{(b.i, b.ii) Booking, Passengers and Seat Assignment}
+On the booking page the customer enters the passengers, chooses a seat for each ticket when the trip offers seat
+selection, and can enter a discount code.
+\ui{booking}
+The discount code is checked against its company, validity period, minimum amount and usage limit:
+\sql{q_check_discount}
+Confirming the booking runs one transaction that creates the reservation (\ent{booking}), one ticket per passenger and
+segment, the payment and the confirmation notification. Availability is checked inside the transaction by the trigger
+\texttt{trg\_check\_ticket} (free capacity of the fare class, seat belongs to the trip's vehicle and fare class) and by the
+unique index \texttt{ux\_active\_seat\_per\_trip} (the same seat cannot be sold twice). If any check fails, the whole
+transaction is rolled back and the page reports which seat or fare is no longer available. The example is a round trip
+for two passengers:
+\sql{q_create_booking}
+
+\subsubsection{(b.iii) Waiting List}
+When a fare class is fully booked, \texttt{trg\_check\_ticket} rejects the ticket and the page offers to join the
+waiting list. The customer's position is derived from the joining time.
+\ui{waitlist}
+\sql{q_join_waitlist}
+\sql{q_waitlist_position}
+When a ticket of the same fare is cancelled, the trigger \texttt{trg\_after\_cancellation}
+(Section~\ref{sec:triggers}) offers the seat to the first waiting customer and creates a waitlist notification with a
+2-hour response deadline. The customer sees open offers with:
+\sql{q_waitlist_offers}
+If the customer books the seat, the entry is closed; offers that are not answered in time expire, and the next
+cancellation is offered to the next customer in the queue:
+\sql{q_accept_offer}
+\sql{q_expire_offers}
+
+\subsubsection{(c.i) Viewing Active and Past Reservations}
+\ui{reservations}
+Reservations are read from the view \texttt{v\_booking\_overview}, which computes the total price and whether a
+reservation is active or past:
+\sql{q_my_reservations}
+Tickets of a reservation, in travel order:
+\sql{q_reservation_tickets}
+
+\subsubsection{(c.ii) Cancelling a Reservation with Refunds}
+Before cancelling, the page shows the refund of each ticket. The applicable rule of the trip's cancellation policy is
+the one with the largest \attr{min\_hours\_before} that is not more than the time left before departure; the refund is
+the paid price times the refund percentage minus the cancellation fee (never negative).
+\ui{cancel}
+\sql{q_refund_preview}
+The cancellation is a single statement: it computes the refunds, inserts the refund payments and inserts one
+\ent{cancellation} row per ticket, linked to its rule and refund payment. The trigger \texttt{trg\_after\_cancellation}
+then marks the tickets as cancelled, which makes their seats available again, closes the booking when no active ticket
+is left, notifies the customer and processes the waiting list.
+\sql{q_cancel_booking}
+
+% ------------------------------------------------------------- 3.3
+\subsection{Additional Functionality: Company Loyalty Program}
+The loyalty program is the additional functionality declared in the proposal. A company runs a program with tiers;
+customers join it, earn points for their paid bookings, move to higher tiers according to their lifetime points and
+redeem points as payment on later bookings with the same company. The added tables are \texttt{loyalty\_program},
+\texttt{loyalty\_tier}, \texttt{tier\_perk}, \texttt{membership} and \texttt{point\_transaction}.
+
+\subsubsection{Company: Creating a Program}
+\ui{loyalty_company}
+\sql{q_company_create_program}
+Members and outstanding points per tier for the company:
+\sql{q_program_report}
+
+\subsubsection{Customer: Browsing and Joining Programs}
+\ui{loyalty_browse}
+\sql{q_list_programs}
+A new member starts at the lowest tier of the program:
+\sql{q_enroll}
+
+\subsubsection{Customer: Membership Dashboard}
+The dashboard shows the tier, the points balance (view \texttt{v\_membership\_status}), the points needed for the next
+tier, the perks and the point history.
+\ui{loyalty_dashboard}
+\sql{q_loyalty_dashboard}
+\sql{q_tier_perks}
+\sql{q_point_history}
+
+\subsubsection{Earning Points}
+After a booking is paid, every membership of the customer in a program of a company that operates one of the booked
+trips earns points: the paid ticket prices times \attr{points\_per\_try} times the tier's bonus multiplier. The trigger
+\texttt{trg\_update\_tier} then moves the membership to the highest tier its lifetime points reach.
+\sql{q_earn_points}
+
+\subsubsection{Redeeming Points}
+\ui{loyalty_redeem}
+Redeeming adds a negative point transaction (rejected by \texttt{trg\_check\_redeem} if the balance is too low) and a
+payment with method \emph{points} for the value of the redeemed points:
+\sql{q_redeem_points}
+
+% ======================= 4. Advanced =======================
+\section{Advanced Database Components}
+
+\subsection{Views}\label{sec:views}
+\paragraph{\texttt{v\_fare\_availability}.} Number of seats, sold seats and free seats of every fare class of every
+trip. It is used wherever availability is needed: trip details (a.ii), the search view, and the capacity check of
+\texttt{trg\_check\_ticket}. Keeping this calculation in one view avoids storing a seat counter that could become
+inconsistent with the tickets.
+\sql{v_v_fare_availability}
+
+\paragraph{\texttt{v\_trip\_search}.} One row per bookable trip (scheduled or delayed, in the future, of an approved
+company) with its route, stations, cities, company, transportation type (from the vehicle subclass tables), duration,
+lowest price and free seats. All search queries of Section~3.2 (a.i, a.iii, a.iv) read from this view.
+\sql{v_v_trip_search}
+
+\paragraph{\texttt{v\_booking\_overview}.} The derived total price of each booking and whether it is active or past;
+used by the reservations page (c.i).
+\sql{v_v_booking_overview}
+
+\paragraph{\texttt{v\_membership\_status}.} The derived points balance and lifetime points of each loyalty membership;
+used by the loyalty dashboard and the company's program report.
+\sql{v_v_membership_status}
+
+\paragraph{\texttt{v\_popular\_routes}.} Administrator report of sold tickets, bookings and revenue per route. Counting
+tickets instead of bookings keeps a booking with several trips from being counted twice for one route.
+\sql{v_v_popular_routes}
+\sql{q_report_popular_routes}
+
+\subsection{Triggers}\label{sec:triggers}
+\paragraph{\texttt{trg\_check\_ticket}.} Runs before a ticket is inserted or its trip, fare or seat changes. It rejects
+tickets for trips that are not open for booking, seats that do not belong to the trip's vehicle or to the ticket's fare
+class, tickets for a fully booked fare class (the application then offers the waiting list), and more than 9 passengers
+per segment of a booking.
+\sql{t_trg_check_ticket}
+
+\paragraph{\texttt{trg\_after\_cancellation}.} Runs after a ticket cancellation is recorded. It marks the ticket as
+cancelled, which releases its seat, closes the booking if no active ticket is left, creates a cancellation notification,
+and offers the released seat to the first customer in the waiting list of the same fare (functionality 1.b.iii).
+\sql{t_trg_after_cancellation}
+
+\paragraph{\texttt{trg\_after\_trip\_cancellation}.} Runs when a company cancels a trip. Every active ticket of the trip
+is cancelled with a full refund payment, linked to the trip cancellation (\ent{caused\_by}); the customers receive a
+booking notification and the waiting list of the trip is closed. A company may only cancel its own trips:
+\sql{q_company_cancels_trip}
+\sql{t_trg_after_trip_cancellation}
+
+\paragraph{\texttt{trg\_check\_redeem} and \texttt{trg\_update\_tier}.} Loyalty rules: a redemption may not exceed the
+points balance, and after every point transaction the membership is moved to the highest tier whose minimum is reached by
+its lifetime points.
+\sql{t_trg_check_redeem}
+\sql{t_trg_update_tier}
+
+\subsection{Constraints}
+Besides primary keys, foreign keys and \texttt{NOT NULL}, the schema contains the following meaningful constraints.
+\begin{itemize}
+  \item \textbf{No seat is sold twice.} The partial unique index \texttt{ux\_active\_seat\_per\_trip}\allowbreak{} on
+        (\attr{trip\_id}, \attr{seat\_vehicle\_id}, \attr{seat\_no}) only covers \emph{reserved} or \emph{confirmed}
+        tickets. Two active tickets cannot hold the same seat of a trip, but a cancelled ticket does not block its seat,
+        so the seat becomes available again right after cancellation (functionality 1.c.ii). It is defined in
+        Section~2.6.
+  \item \textbf{A vehicle cannot run two trips at the same time.} An exclusion constraint rejects trips of the same
+        vehicle whose time ranges overlap (cancelled trips are ignored):
+        \sql{c_overlap}
+  \item \textbf{A refund cannot exceed the price paid.} The trigger \texttt{trg\_check\_refund} compares the refund
+        with the ticket's price, which a table \texttt{CHECK} cannot do because the price is in another table:
+        \sql{t_trg_check_refund}
+  \item \textbf{One cancellation per ticket and per trip.} \texttt{UNIQUE (booking\_id, ticket\_no)} in
+        \texttt{cancellation} and \texttt{UNIQUE (trip\_id)} in \texttt{trip\_cancellation} implement the cardinality
+        limits 0..1 of the relationship sets \ent{cancels} and \ent{cancels\_trip}.
+  \item \textbf{Consistent cancellations.} In \texttt{cancellation}, \texttt{CHECK (trip\_cancel\_id IS NULL OR
+        policy\_id IS NULL)} states that a refund is either computed from a policy rule (customer cancellation) or
+        caused by a trip cancellation, and \texttt{CHECK ((refund\_amount > 0) = (refund\_payment\_id IS NOT NULL))}
+        requires a refund payment exactly when there is something to refund.
+  \item \textbf{Approval and moderation are recorded completely.} \texttt{CHECK ((approval\_status = 'pending') =
+        (approved\_by IS NULL))} in \texttt{company} and the similar check for \attr{moderated\_by} in \texttt{review}.
+  \item \textbf{Other domain rules.} Arrival after departure; refund percentages between 0 and 100; percentage discounts
+        at most 100; ratings between 1 and 5; one review per customer and trip; one active waiting-list entry per
+        customer and fare (partial unique index \texttt{ux\_active\_waitlist\_entry}); earn transactions positive and
+        redeem/expire transactions negative.
+\end{itemize}
+
+% ======================= 5. Implementation plan =======================
+\section{Implementation Plan}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.6cm} >{\raggedright\arraybackslash}p{3.6cm} X}
+\toprule
+Layer & Choice & Reason \\
+\midrule
+DBMS & PostgreSQL 16 & Supports everything used in this design: views, PL/pgSQL triggers, \texttt{CHECK}
+  constraints, partial unique indexes and exclusion constraints (\texttt{btree\_gist}), with full transaction support. \\
+Back end & Python 3.12, Flask, psycopg 3 & A thin REST/JSON API. All database access is written as raw SQL and executed
+  through psycopg with bound parameters (no ORM), which also prevents SQL injection. \\
+Front end & React 18 (Vite) & The pages of Section~3 become React components that call the Flask API; the layout is
+  responsive for desktop and mobile browsers. \\
+Authentication & bcrypt, session cookie & Passwords are stored only as bcrypt hashes; the role returned by the login
+  query decides which pages a user may open. \\
+Tooling & Git, GitHub, Docker Compose & One command starts the database, back end and front end with the same versions
+  on every member's computer. \\
+\bottomrule
+\end{tabularx}
+
+\paragraph{Database scripts.} The repository keeps the database as versioned SQL scripts: \texttt{db/schema.sql}
+(Section~2), \texttt{db/advanced.sql} (views, triggers and constraints of Section~4) and \texttt{db/seed.sql} (sample
+data). The statements of Section~3 are kept in \texttt{docs/design/sql/queries.sql} together with a test script that runs
+all of them against the sample data.
+
+\paragraph{Schedule.}\mbox{}\par\noindent
+\begin{tabularx}{\textwidth}{p{3.4cm} X}
+\toprule
+\textbf{Period} & \textbf{Milestone} \\
+\midrule
+Nov 12 -- Nov 22 & Database scripts finalized, sample data, Flask project with login and registration. \\
+Nov 23 -- Dec 6  & Trip search, booking, waiting list and reservation management (API and pages). \\
+Dec 7 -- Dec 15  & Company pages (routes, trips, discounts, trip cancellation), loyalty program, notifications. \\
+Dec 16 -- Dec 24 & Administrator pages and reports, testing, final report and user manual. \\
+Dec 26           & Demonstration. \\
+\bottomrule
+\end{tabularx}
+
+\vfill
+{\small\textit{Note: AI tools assisted this report.}\par}
+
+\end{document}

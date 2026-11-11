@@ -1,0 +1,564 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2960" height="1900" viewBox="0 0 2960 1900" xmlns:c2pa="http://c2pa.org/manifest">
+<rect x="0" y="0" width="2960" height="1900" fill="#fff"/>
+<path d="M 1252.6,226.1 L 1296.0,232.3" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1252.6,226.1 L 1296.0,232.3" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1158.3,221.6 L 1120.0,222.8" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1120.0,222.8 1132.2,227.5 1131.8,217.5" fill="#000"/>
+<path d="M 1685.8,217.7 L 1740.0,215.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1726.4" y="209.7" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="13" font-style="italic">1..1</text>
+<path d="M 1600.1,225.4 L 1544.0,233.1" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1558.0" y="225.2" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="13" font-style="italic">0..1</text>
+<path d="M 1990.0,210.0 L 1940.0,210.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1940.0,210.0 1952.0,215.0 1952.0,205.0" fill="#000"/>
+<path d="M 2098.1,215.4 L 2160.0,222.3" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="2160.0,222.3 2148.6,216.0 2147.5,225.9" fill="#000"/>
+<path d="M 2023.0,380.6 L 1917.5,260.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M 2063.7,416.3 L 2156.0,479.8" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="2156.0,479.8 2148.9,468.8 2143.3,477.1" fill="#000"/>
+<path d="M 1610.0,90.0 L 970.0,90.0 L 970.0,160.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="970.0,160.0 975.0,148.0 965.0,148.0" fill="#000"/>
+<path d="M 1690.0,90.0 L 2265.0,90.0 L 2265.0,160.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1690.0,90.0 L 2265.0,90.0 L 2265.0,160.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 2280.0,62.0 L 1030.0,62.0 L 1030.0,160.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M 2420.0,62.0 L 2655.0,62.0 L 2655.0,160.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="2655.0,160.0 2660.0,148.0 2650.0,148.0" fill="#000"/>
+<path d="M 2396.1,55.2 L 2440.0,48.6" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6,4"/>
+<path d="M 2745.0,120.0 L 1460.0,120.0 L 1460.0,156.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M 2855.0,120.0 L 2950.0,120.0 L 2950.0,1050.0 L 2754.0,1050.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="2754.0,1050.0 2766.0,1055.0 2766.0,1045.0" fill="#000"/>
+<path d="M 1295.0,365.3 L 1311.2,344.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1295.0,365.3 L 1311.2,344.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1263.9,404.1 L 1237.1,436.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1237.1,436.0 1248.6,430.0 1241.0,423.6" fill="#000"/>
+<path d="M 1780.0,668.0 L 1780.0,700.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1780.0,668.0 L 1780.0,700.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1780.0,624.0 L 1780.0,592.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1780.0,592.0 1775.0,604.0 1785.0,604.0" fill="#000"/>
+<path d="M 1680.0,875.0 L 1680.0,784.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1680.0" y="800.8" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="13" font-style="italic">1..1</text>
+<path d="M 1666.4,919.3 L 1590.0,1027.5" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1609.1" y="994.5" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="13" font-style="italic">0..1</text>
+<path d="M 1670.0,467.0 L 1670.0,320.0 L 1755.0,320.0 L 1755.0,260.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M 1670.0,513.0 L 1670.0,700.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1670.0,700.0 1675.0,688.0 1665.0,688.0" fill="#000"/>
+<path d="M 1845.0,363.0 L 1845.0,260.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1845.0,363.0 L 1845.0,260.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1845.0,417.0 L 1845.0,460.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1845.0,460.0 1850.0,448.0 1840.0,448.0" fill="#000"/>
+<path d="M 1300.0,580.0 L 625.0,580.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1300.0,580.0 L 625.0,580.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1400.0,580.0 L 1740.0,580.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1740.0,580.0 1728.0,575.0 1728.0,585.0" fill="#000"/>
+<path d="M 905.0,445.0 L 905.0,716.0 L 860.0,716.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 905.0,445.0 L 905.0,716.0 L 860.0,716.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 905.0,395.0 L 905.0,240.0 L 920.0,240.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="920.0,240.0 908.0,235.0 908.0,245.0" fill="#000"/>
+<path d="M 430.0,350.0 L 125.0,350.0 L 125.0,710.0 L 170.0,710.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 430.0,350.0 L 125.0,350.0 L 125.0,710.0 L 170.0,710.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 570.0,350.0 L 1800.0,350.0 L 1800.0,260.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1800.0,260.0 1795.0,272.0 1805.0,272.0" fill="#000"/>
+<path d="M 428.0,855.0 L 428.0,742.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 428.0,855.0 L 428.0,742.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 428.0,905.0 L 428.0,1010.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="428.0,1010.0 433.0,998.0 423.0,998.0" fill="#000"/>
+<path d="M 755.0,840.0 L 602.0,840.0 L 602.0,742.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 755.0,840.0 L 602.0,840.0 L 602.0,742.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 845.0,840.0 L 1100.0,840.0 L 1100.0,790.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1100.0,790.0 1095.0,802.0 1105.0,802.0" fill="#000"/>
+<path d="M 1150.0,662.0 L 1150.0,690.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1150.0,662.0 L 1150.0,690.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1150.0,618.0 L 1150.0,528.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1150.0,528.0 1145.0,540.0 1155.0,540.0" fill="#000"/>
+<path d="M 1200.0,885.0 L 1200.0,790.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1200.0,885.0 L 1200.0,790.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1189.2,928.3 L 1120.0,1046.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1120.0,1046.0 1130.4,1038.2 1121.8,1033.1" fill="#000"/>
+<path d="M 970.0,883.0 L 970.0,292.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 970.0,883.0 L 970.0,292.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 970.0,937.0 L 970.0,1010.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="970.0,1010.0 975.0,998.0 965.0,998.0" fill="#000"/>
+<path d="M 1325.3,886.2 L 1413.3,490.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1325.3,886.2 L 1413.3,490.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1298.5,924.1 L 1120.0,1040.8" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1120.0,1040.8 1132.8,1038.4 1127.3,1030.0" fill="#000"/>
+<path d="M 1540.0,773.0 L 1540.0,490.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1540.0,773.0 L 1540.0,490.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1540.0,827.0 L 1540.0,1010.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1540.0,1010.0 1545.0,998.0 1535.0,998.0" fill="#000"/>
+<path d="M 1419.6,848.6 L 1263.4,528.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1419.6,848.6 L 1263.4,528.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1433.6,895.1 L 1450.0,1010.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1450.0,1010.0 1453.3,997.4 1443.4,998.8" fill="#000"/>
+<path d="M 690.0,1080.0 L 530.0,1080.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 690.0,1080.0 L 530.0,1080.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 790.0,1080.0 L 920.0,1080.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="920.0,1080.0 908.0,1075.0 908.0,1085.0" fill="#000"/>
+<path d="M 1940.0,840.0 L 1595.0,840.0 L 1595.0,440.0 L 1570.0,440.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M 2008.9,861.3 L 2080.0,1032.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="2080.0,1032.0 2080.0,1019.0 2070.8,1022.8" fill="#000"/>
+<path d="M 2018.1,822.6 L 2070.7,772.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6,4"/>
+<path d="M 2265.0,803.0 L 2265.0,564.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 2265.0,803.0 L 2265.0,564.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 2238.6,845.1 L 1920.0,1027.1" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1920.0,1027.1 1932.9,1025.5 1927.9,1016.8" fill="#000"/>
+<path d="M 1612.9,1064.0 L 1590.0,1066.1" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1612.9,1064.0 L 1590.0,1066.1" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1700.6,1057.8 L 1720.0,1056.8" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1720.0,1056.8 1707.8,1052.4 1708.3,1062.4" fill="#000"/>
+<path d="M 1820.0,1193.0 L 1820.0,1094.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1820.0,1193.0 L 1820.0,1094.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1820.0,1247.0 L 1820.0,1340.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1820.0,1340.0 1825.0,1328.0 1815.0,1328.0" fill="#000"/>
+<path d="M 2175.0,1203.0 L 2175.0,1110.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="2175.0,1110.0 2170.0,1122.0 2180.0,1122.0" fill="#000"/>
+<path d="M 2152.0,1245.7 L 1980.0,1362.8" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M 2206.1,1241.8 L 2280.7,1270.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6,4"/>
+<path d="M 2430.0,715.0 L 2430.0,380.0 L 2550.0,316.5" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 2430.0,715.0 L 2430.0,380.0 L 2550.0,316.5" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 2430.0,765.0 L 2430.0,1480.0 L 1980.0,1480.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1980.0,1480.0 1992.0,1485.0 1992.0,1475.0" fill="#000"/>
+<path d="M 1020.0,1267.0 L 1020.0,1340.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1020.0,1267.0 L 1020.0,1340.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1020.0,1213.0 L 1020.0,1158.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1020.0,1158.0 1015.0,1170.0 1025.0,1170.0" fill="#000"/>
+<path d="M 770.0,1390.0 L 724.0,1390.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 770.0,1390.0 L 724.0,1390.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 870.0,1390.0 L 920.0,1390.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="920.0,1390.0 908.0,1385.0 908.0,1395.0" fill="#000"/>
+<path d="M 1020.0,1533.0 L 1020.0,1424.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1020.0,1533.0 L 1020.0,1424.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1020.0,1587.0 L 1020.0,1670.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1020.0,1670.0 1025.0,1658.0 1015.0,1658.0" fill="#000"/>
+<path d="M 779.4,1544.7 L 932.3,1424.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 779.4,1544.7 L 932.3,1424.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 746.2,1578.8 L 682.3,1666.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="682.3,1666.0 693.4,1659.3 685.3,1653.4" fill="#000"/>
+<path d="M 765.0,1720.0 L 724.0,1720.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 765.0,1720.0 L 724.0,1720.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 865.0,1720.0 L 920.0,1720.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="920.0,1720.0 908.0,1715.0 908.0,1725.0" fill="#000"/>
+<path d="M 1455.0,1870.0 L 1200.0,1870.0 L 1200.0,1730.0 L 1120.0,1730.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1455.0,1870.0 L 1200.0,1870.0 L 1200.0,1730.0 L 1120.0,1730.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1545.0,1870.0 L 1900.0,1870.0 L 1900.0,1504.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1900.0,1504.0 1895.0,1516.0 1905.0,1516.0" fill="#000"/>
+<path d="M 80.0,1167.0 L 80.0,1390.0 L 506.0,1390.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M 80.0,1113.0 L 80.0,190.0 L 920.0,190.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="920.0,190.0 908.0,185.0 908.0,195.0" fill="#000"/>
+<path d="M 1485.0,1213.0 L 1485.0,1142.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1485.0,1213.0 L 1485.0,1142.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1485.0,1267.0 L 1485.0,1340.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1485.0,1340.0 1490.0,1328.0 1480.0,1328.0" fill="#000"/>
+<path d="M 1630.8,1380.5 L 1590.0,1380.9" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1630.8,1380.5 L 1590.0,1380.9" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1708.1,1387.1 L 1760.0,1398.3" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1760.0,1398.3 1749.3,1390.9 1747.2,1400.7" fill="#000"/>
+<path d="M 1305.0,1539.2 L 1388.2,1424.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1305.0,1539.2 L 1388.2,1424.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1307.2,1579.9 L 1380.0,1663.8" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1380.0,1663.8 1375.9,1651.5 1368.4,1658.1" fill="#000"/>
+<path d="M 1485.0,1533.0 L 1485.0,1424.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 1485.0,1533.0 L 1485.0,1424.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 1485.0,1587.0 L 1485.0,1650.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="1485.0,1650.0 1490.0,1638.0 1480.0,1638.0" fill="#000"/>
+<path d="M 1685.1,1551.1 L 1584.7,1424.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M 1681.7,1587.1 L 1590.0,1672.7" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M 1700.0,1597.0 L 1700.0,1620.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6,4"/>
+<path d="M 2225.0,1430.0 L 1980.0,1430.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M 2315.0,1430.0 L 2560.0,1430.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="2560.0,1430.0 2548.0,1425.0 2548.0,1435.0" fill="#000"/>
+<path d="M 2655.0,1193.0 L 2655.0,1098.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 2655.0,1193.0 L 2655.0,1098.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 2655.0,1247.0 L 2655.0,1340.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="2655.0,1340.0 2660.0,1328.0 2650.0,1328.0" fill="#000"/>
+<path d="M 2200.0,1548.0 L 2200.0,1528.0 L 1630.0,1528.0 L 1630.0,1130.0 L 1590.0,1130.0" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M 2200.0,1548.0 L 2200.0,1528.0 L 1630.0,1528.0 L 1630.0,1130.0 L 1590.0,1130.0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M 2270.0,1575.0 L 2580.0,1575.0 L 2580.0,1456.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="2580.0,1456.0 2575.0,1468.0 2585.0,1468.0" fill="#000"/>
+<line x1="1845.0" y1="608" x2="1845.0" y2="970" stroke="#000" stroke-width="1.2"/>
+<line x1="1020.0" y1="970" x2="2175.0" y2="970" stroke="#000" stroke-width="1.2"/>
+<line x1="1020.0" y1="970" x2="1020.0" y2="1010" stroke="#000" stroke-width="1.2"/>
+<line x1="2175.0" y1="970" x2="2175.0" y2="1010" stroke="#000" stroke-width="1.2"/>
+<line x1="1950" y1="970" x2="1950" y2="1340" stroke="#000" stroke-width="1.2"/>
+<polygon points="1845.0,592 1854.0,608 1836.0,608" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<line x1="1850.0" y1="601" x2="1881.0" y2="601" stroke="#000" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="1885.0" y="605" font-family="Liberation Serif, Times New Roman, serif" font-size="13" font-style="italic">total</text>
+<line x1="2660.0" y1="1472" x2="2660.0" y2="1610" stroke="#000" stroke-width="1.2"/>
+<line x1="2465.0" y1="1610" x2="2855.0" y2="1610" stroke="#000" stroke-width="1.2"/>
+<line x1="2465.0" y1="1610" x2="2465.0" y2="1650" stroke="#000" stroke-width="1.2"/>
+<line x1="2660.0" y1="1610" x2="2660.0" y2="1650" stroke="#000" stroke-width="1.2"/>
+<line x1="2855.0" y1="1610" x2="2855.0" y2="1650" stroke="#000" stroke-width="1.2"/>
+<polygon points="2660.0,1456 2669.0,1472 2651.0,1472" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<line x1="2665.0" y1="1465" x2="2696.0" y2="1465" stroke="#000" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="2700.0" y="1469" font-family="Liberation Serif, Times New Roman, serif" font-size="13" font-style="italic">total</text>
+<line x1="515.0" y1="612" x2="515.0" y2="660" stroke="#000" stroke-width="1.2"/>
+<line x1="252.5" y1="660" x2="777.5" y2="660" stroke="#000" stroke-width="1.2"/>
+<line x1="252.5" y1="660" x2="252.5" y2="690" stroke="#000" stroke-width="1.2"/>
+<line x1="427.5" y1="660" x2="427.5" y2="690" stroke="#000" stroke-width="1.2"/>
+<line x1="602.5" y1="660" x2="602.5" y2="690" stroke="#000" stroke-width="1.2"/>
+<line x1="777.5" y1="660" x2="777.5" y2="690" stroke="#000" stroke-width="1.2"/>
+<polygon points="515.0,596 524.0,612 506.0,612" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<line x1="520.0" y1="605" x2="551.0" y2="605" stroke="#000" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="555.0" y="609" font-family="Liberation Serif, Times New Roman, serif" font-size="13" font-style="italic">total</text>
+<polygon points="1210,193.0 1265.0,220 1210,247.0 1155.0,220" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<polygon points="1210,198.0 1254.8148148148148,220 1210,242.0 1165.1851851851852,220" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1210" y="225" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">contains</text>
+<polygon points="1640,193.0 1690.0,220 1640,247.0 1590.0,220" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1640" y="225" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">cancels</text>
+<polygon points="2050,183.0 2110.0,210 2050,237.0 1990.0,210" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="2050" y="215" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">refunded_with</text>
+<polygon points="2040,373.0 2100.0,400 2040,427.0 1980.0,400" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="2040" y="405" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">refund_rule</text>
+<polygon points="2350,42.0 2420.0,62 2350,82.0 2280.0,62" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="2350" y="67" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">uses_discount</text>
+<polygon points="1650,70.0 1690.0,90 1650,110.0 1610.0,90" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1650" y="95" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">pays</text>
+<polygon points="2800,100.0 2855.0,120 2800,140.0 2745.0,120" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="2800" y="125" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">seated_in</text>
+<polygon points="1280,358.0 1335.0,385 1280,412.0 1225.0,385" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1280" y="390" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">priced_at</text>
+<polygon points="1845,363.0 1910.0,390 1845,417.0 1780.0,390" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1845" y="395" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">requested_by</text>
+<polygon points="2265,803.0 2325.0,830 2265,857.0 2205.0,830" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<polygon points="2265,808.0 2313.8888888888887,830 2265,852.0 2216.1111111111113,830" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="2265" y="835" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">policy_rule</text>
+<polygon points="1350,557.0 1400.0,580 1350,603.0 1300.0,580" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1350" y="585" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">receives</text>
+<polygon points="1780,624.0 1830.0,646 1780,668.0 1730.0,646" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1780" y="651" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">issued_by</text>
+<polygon points="1680,875.0 1740.0,900 1680,925.0 1620.0,900" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1680" y="905" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">cancels_trip</text>
+<polygon points="1670,467.0 1720.0,490 1670,513.0 1620.0,490" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1670" y="495" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">caused_by</text>
+<polygon points="905,395.0 955.0,420 905,445.0 855.0,420" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="905" y="425" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">on_booking</text>
+<polygon points="500,327.0 570.0,350 500,373.0 430.0,350" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="500" y="355" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">on_cancellation</text>
+<polygon points="428,855.0 473.0,880 428,905.0 383.0,880" fill="#fff1dc" stroke="#000" stroke-width="1.2"/>
+<text x="428" y="885" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">on_alert</text>
+<polygon points="800,817.0 845.0,840 800,863.0 755.0,840" fill="#fff1dc" stroke="#000" stroke-width="1.2"/>
+<text x="800" y="845" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">on_entry</text>
+<polygon points="1150,618.0 1200.0,640 1150,662.0 1100.0,640" fill="#fff1dc" stroke="#000" stroke-width="1.2"/>
+<text x="1150" y="645" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">waits_for</text>
+<polygon points="1200,885.0 1240.0,910 1200,935.0 1160.0,910" fill="#fff1dc" stroke="#000" stroke-width="1.2"/>
+<text x="1200" y="915" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">joins</text>
+<polygon points="1320,883.0 1365.0,910 1320,937.0 1275.0,910" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1320" y="915" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">writes</text>
+<polygon points="1430,843.0 1480.0,870 1430,897.0 1380.0,870" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<polygon points="1430,848.0 1470.7407407407406,870 1430,892.0 1389.2592592592594,870" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1430" y="875" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">trip_fare</text>
+<polygon points="1540,773.0 1585.0,800 1540,827.0 1495.0,800" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1540" y="805" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">rates</text>
+<polygon points="970,883.0 1015.0,910 970,937.0 925.0,910" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="970" y="915" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">makes</text>
+<polygon points="2000,815.0 2060.0,840 2000,865.0 1940.0,840" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="2000" y="845" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">moderates</text>
+<polygon points="2430,715.0 2475.0,740 2430,765.0 2385.0,740" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="2430" y="745" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">offers</text>
+<polygon points="740,1053.0 790.0,1080 740,1107.0 690.0,1080" fill="#fff1dc" stroke="#000" stroke-width="1.2"/>
+<text x="740" y="1085" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">sets_alert</text>
+<polygon points="1655,1035.0 1705.0,1060 1655,1085.0 1605.0,1060" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1655" y="1065" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">governed_by</text>
+<polygon points="1020,1213.0 1075.0,1240 1020,1267.0 965.0,1240" fill="#fff1dc" stroke="#000" stroke-width="1.2"/>
+<text x="1020" y="1245" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">member_of</text>
+<polygon points="820,1363.0 870.0,1390 820,1417.0 770.0,1390" fill="#fff1dc" stroke="#000" stroke-width="1.2"/>
+<polygon points="820,1368.0 860.7407407407408,1390 820,1412.0 779.2592592592592,1390" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="820" y="1395" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">records</text>
+<polygon points="1020,1533.0 1075.0,1560 1020,1587.0 965.0,1560" fill="#fff1dc" stroke="#000" stroke-width="1.2"/>
+<text x="1020" y="1565" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">in_program</text>
+<polygon points="760,1533.0 805.0,1560 760,1587.0 715.0,1560" fill="#fff1dc" stroke="#000" stroke-width="1.2"/>
+<text x="760" y="1565" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">at_tier</text>
+<polygon points="815,1693.0 865.0,1720 815,1747.0 765.0,1720" fill="#fff1dc" stroke="#000" stroke-width="1.2"/>
+<polygon points="815,1698.0 855.7407407407408,1720 815,1742.0 774.2592592592592,1720" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="815" y="1725" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">has_tier</text>
+<polygon points="1485,1213.0 1535.0,1240 1485,1267.0 1435.0,1240" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1485" y="1245" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">follows</text>
+<polygon points="1820,1193.0 1880.0,1220 1820,1247.0 1760.0,1220" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1820" y="1225" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">sets_policy</text>
+<polygon points="2175,1203.0 2230.0,1230 2175,1257.0 2120.0,1230" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="2175" y="1235" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">approves</text>
+<polygon points="2655,1193.0 2710.0,1220 2655,1247.0 2600.0,1220" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<polygon points="2655,1198.0 2699.814814814815,1220 2655,1242.0 2610.185185185185,1220" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="2655" y="1225" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">has_seat</text>
+<polygon points="1675,1353.0 1720.0,1380 1675,1407.0 1630.0,1380" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1675" y="1385" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">defines</text>
+<polygon points="2270,1403.0 2315.0,1430 2270,1457.0 2225.0,1430" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="2270" y="1435" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">owns</text>
+<polygon points="2200,1548.0 2270.0,1575 2200,1602.0 2130.0,1575" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="2200" y="1580" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">operated_with</text>
+<polygon points="1290,1533.0 1355.0,1560 1290,1587.0 1225.0,1560" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1290" y="1565" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">departs_from</text>
+<polygon points="1485,1533.0 1540.0,1560 1485,1587.0 1430.0,1560" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1485" y="1565" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">arrives_at</text>
+<polygon points="1700,1543.0 1750.0,1570 1700,1597.0 1650.0,1570" fill="#eaf5fb" stroke="#000" stroke-width="1.2"/>
+<text x="1700" y="1575" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">stops_at</text>
+<polygon points="1500,1845.0 1545.0,1870 1500,1895.0 1455.0,1870" fill="#fff1dc" stroke="#000" stroke-width="1.2"/>
+<text x="1500" y="1875" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">runs</text>
+<polygon points="80,1113.0 138.0,1140 80,1167.0 22.0,1140" fill="#fff1dc" stroke="#000" stroke-width="1.2"/>
+<text x="80" y="1145" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">earned_from</text>
+<rect x="920" y="160" width="200" height="132" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="920" y="160" width="200" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="1020.0" y="178" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">booking</text>
+<text x="930" y="202" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">booking_id</text><line x1="930" y1="205" x2="995.8" y2="205" stroke="#000" stroke-width="1"/>
+<text x="930" y="218" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">pnr_code</text>
+<text x="930" y="234" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">booking_time</text>
+<text x="930" y="250" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">booking_status</text>
+<text x="930" y="266" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic" fill="#c0001a" font-weight="bold">trip_type</text>
+<text x="930" y="282" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">total_price()</text>
+<rect x="1296" y="156" width="248" height="188" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="1300" y="160" width="240" height="180" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="1300" y="160" width="240" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="1420.0" y="178" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">ticket</text>
+<text x="1310" y="202" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">ticket_no</text><line x1="1310" y1="205" x2="1369.2" y2="205" stroke="#000" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="1310" y="218" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic" fill="#c0001a" font-weight="bold">segment_no</text>
+<text x="1310" y="234" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">passenger_name</text>
+<text x="1326" y="250" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">first_name</text>
+<text x="1326" y="266" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">last_name</text>
+<text x="1310" y="282" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">passenger_birth_date</text>
+<text x="1310" y="298" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">passenger_type</text>
+<text x="1310" y="314" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">price_paid</text>
+<text x="1310" y="330" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">ticket_status</text>
+<rect x="1740" y="160" width="200" height="100" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="1740" y="160" width="200" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="1840.0" y="178" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">cancellation</text>
+<text x="1750" y="202" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">cancellation_id</text><line x1="1750" y1="205" x2="1848.7" y2="205" stroke="#000" stroke-width="1"/>
+<text x="1750" y="218" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">cancel_time</text>
+<text x="1750" y="234" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">reason</text>
+<text x="1750" y="250" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">refund_amount</text>
+<rect x="2160" y="160" width="210" height="148" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="2160" y="160" width="210" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="2265.0" y="178" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">payment</text>
+<text x="2170" y="202" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">payment_id</text><line x1="2170" y1="205" x2="2235.8" y2="205" stroke="#000" stroke-width="1"/>
+<text x="2170" y="218" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">amount</text>
+<text x="2170" y="234" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">payment_type</text>
+<text x="2170" y="250" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">payment_method</text>
+<text x="2170" y="266" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">payment_time</text>
+<text x="2170" y="282" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">payment_status</text>
+<text x="2170" y="298" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">transaction_ref</text>
+<rect x="2550" y="160" width="210" height="180" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="2550" y="160" width="210" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="2655.0" y="178" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">discount</text>
+<text x="2560" y="202" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">discount_id</text><line x1="2560" y1="205" x2="2632.4" y2="205" stroke="#000" stroke-width="1"/>
+<text x="2560" y="218" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">code</text>
+<text x="2560" y="234" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">discount_type</text>
+<text x="2560" y="250" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">discount_value</text>
+<text x="2560" y="266" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">validity</text>
+<text x="2576" y="282" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">valid_from</text>
+<text x="2576" y="298" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">valid_until</text>
+<text x="2560" y="314" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">min_purchase</text>
+<text x="2560" y="330" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">usage_limit</text>
+<rect x="405" y="480" width="220" height="116" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="405" y="480" width="220" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="515.0" y="498" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">notification</text>
+<text x="415" y="522" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">notification_id</text><line x1="415" y1="525" x2="513.7" y2="525" stroke="#000" stroke-width="1"/>
+<text x="415" y="538" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">title</text>
+<text x="415" y="554" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">message</text>
+<text x="415" y="570" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">created_at</text>
+<text x="415" y="586" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">is_read</text>
+<rect x="1056" y="436" width="208" height="92" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="1060" y="440" width="200" height="84" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="1060" y="440" width="200" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="1160.0" y="458" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">fare</text>
+<text x="1070" y="482" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">fare_class</text><line x1="1070" y1="485" x2="1135.8" y2="485" stroke="#000" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="1070" y="498" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">price</text>
+<text x="1070" y="514" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">baggage_allowance</text>
+<rect x="1380" y="390" width="190" height="100" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="1380" y="390" width="190" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="1475.0" y="408" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">review</text>
+<text x="1390" y="432" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">review_id</text><line x1="1390" y1="435" x2="1449.2" y2="435" stroke="#000" stroke-width="1"/>
+<text x="1390" y="448" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">rating</text>
+<text x="1390" y="464" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">comment</text>
+<text x="1390" y="480" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">review_date</text>
+<rect x="1740" y="460" width="210" height="132" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="1740" y="460" width="210" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="1845.0" y="478" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">user</text>
+<text x="1750" y="502" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">user_id</text><line x1="1750" y1="505" x2="1796.1" y2="505" stroke="#000" stroke-width="1"/>
+<text x="1750" y="518" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">email</text>
+<text x="1750" y="534" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">password_hash</text>
+<text x="1750" y="550" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">{phone_number}</text>
+<text x="1750" y="566" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">registration_date</text>
+<text x="1750" y="582" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">account_status</text>
+<rect x="2156" y="456" width="218" height="108" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="2160" y="460" width="210" height="100" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="2160" y="460" width="210" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="2265.0" y="478" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">policy_rule</text>
+<text x="2170" y="502" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">rule_no</text><line x1="2170" y1="505" x2="2216.1" y2="505" stroke="#000" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="2170" y="518" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">min_hours_before</text>
+<text x="2170" y="534" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">refund_percentage</text>
+<text x="2170" y="550" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">cancellation_fee</text>
+<rect x="170" y="690" width="165" height="36" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="170" y="690" width="165" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="252.5" y="708" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">cancellation_notification</text>
+<rect x="345" y="690" width="165" height="52" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="345" y="690" width="165" height="26" fill="#fde2b8" stroke="#000" stroke-width="1.2"/>
+<text x="427.5" y="708" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">alert_notification</text>
+<text x="355" y="732" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">matched_price</text>
+<rect x="520" y="690" width="165" height="52" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="520" y="690" width="165" height="26" fill="#fde2b8" stroke="#000" stroke-width="1.2"/>
+<text x="602.5" y="708" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">waitlist_notification</text>
+<text x="530" y="732" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">response_deadline</text>
+<rect x="695" y="690" width="165" height="52" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="695" y="690" width="165" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="777.5" y="708" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">booking_notification</text>
+<text x="705" y="732" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">event_type</text>
+<rect x="1620" y="700" width="200" height="84" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="1620" y="700" width="200" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="1720.0" y="718" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">trip_cancellation</text>
+<text x="1630" y="742" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">trip_cancel_id</text><line x1="1630" y1="745" x2="1722.1" y2="745" stroke="#000" stroke-width="1"/>
+<text x="1630" y="758" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">cancel_time</text>
+<text x="1630" y="774" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">reason</text>
+<rect x="1060" y="690" width="180" height="100" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="1060" y="690" width="180" height="26" fill="#fde2b8" stroke="#000" stroke-width="1.2"/>
+<text x="1150.0" y="708" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">waitlist_entry</text>
+<text x="1070" y="732" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">entry_id</text><line x1="1070" y1="735" x2="1122.6" y2="735" stroke="#000" stroke-width="1"/>
+<text x="1070" y="748" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">joined_at</text>
+<text x="1070" y="764" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">requested_seats</text>
+<text x="1070" y="780" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">entry_status</text>
+<rect x="320" y="1010" width="210" height="180" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="320" y="1010" width="210" height="26" fill="#fde2b8" stroke="#000" stroke-width="1.2"/>
+<text x="425.0" y="1028" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">price_alert</text>
+<text x="330" y="1052" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">alert_id</text><line x1="330" y1="1055" x2="382.6" y2="1055" stroke="#000" stroke-width="1"/>
+<text x="330" y="1068" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">origin_city</text>
+<text x="330" y="1084" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">destination_city</text>
+<text x="330" y="1100" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">travel_window</text>
+<text x="346" y="1116" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">start_date</text>
+<text x="346" y="1132" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">end_date</text>
+<text x="330" y="1148" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">transport_type</text>
+<text x="330" y="1164" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">max_price</text>
+<text x="330" y="1180" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">is_active</text>
+<rect x="920" y="1010" width="200" height="148" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="920" y="1010" width="200" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="1020.0" y="1028" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">customer</text>
+<text x="930" y="1052" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">name</text>
+<text x="946" y="1068" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">first_name</text>
+<text x="946" y="1084" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">last_name</text>
+<text x="930" y="1100" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">date_of_birth</text>
+<text x="930" y="1116" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">age()</text>
+<text x="930" y="1132" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">gender</text>
+<text x="930" y="1148" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">nationality</text>
+<rect x="1380" y="1010" width="210" height="132" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="1380" y="1010" width="210" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="1485.0" y="1028" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">trip</text>
+<text x="1390" y="1052" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">trip_id</text><line x1="1390" y1="1055" x2="1436.1" y2="1055" stroke="#000" stroke-width="1"/>
+<text x="1390" y="1068" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">trip_code</text>
+<text x="1390" y="1084" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">departure_time</text>
+<text x="1390" y="1100" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">arrival_time</text>
+<text x="1390" y="1116" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">duration()</text>
+<text x="1390" y="1132" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">trip_status</text>
+<rect x="1720" y="1010" width="200" height="84" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="1720" y="1010" width="200" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="1820.0" y="1028" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">cancellation_policy</text>
+<text x="1730" y="1052" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">policy_id</text><line x1="1730" y1="1055" x2="1789.2" y2="1055" stroke="#000" stroke-width="1"/>
+<text x="1730" y="1068" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">policy_name</text>
+<text x="1730" y="1084" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">description</text>
+<rect x="2080" y="1010" width="190" height="100" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="2080" y="1010" width="190" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="2175.0" y="1028" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">admin</text>
+<text x="2090" y="1052" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">name</text>
+<text x="2106" y="1068" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">first_name</text>
+<text x="2106" y="1084" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">last_name</text>
+<text x="2090" y="1100" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">admin_level</text>
+<rect x="2556" y="1006" width="198" height="92" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="2560" y="1010" width="190" height="84" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="2560" y="1010" width="190" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="2655.0" y="1028" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">seat</text>
+<text x="2570" y="1052" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">seat_no</text><line x1="2570" y1="1055" x2="2616.1" y2="1055" stroke="#000" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="2570" y="1068" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">seat_class</text>
+<text x="2570" y="1084" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">seat_position</text>
+<rect x="506" y="1336" width="218" height="108" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="510" y="1340" width="210" height="100" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="510" y="1340" width="210" height="26" fill="#fde2b8" stroke="#000" stroke-width="1.2"/>
+<text x="615.0" y="1358" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">point_transaction</text>
+<text x="520" y="1382" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">transaction_no</text><line x1="520" y1="1385" x2="612.1" y2="1385" stroke="#000" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="520" y="1398" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">points</text>
+<text x="520" y="1414" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">transaction_type</text>
+<text x="520" y="1430" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">transaction_time</text>
+<rect x="920" y="1340" width="200" height="84" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="920" y="1340" width="200" height="26" fill="#fde2b8" stroke="#000" stroke-width="1.2"/>
+<text x="1020.0" y="1358" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">membership</text>
+<text x="930" y="1382" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">membership_no</text><line x1="930" y1="1385" x2="1015.5" y2="1385" stroke="#000" stroke-width="1"/>
+<text x="930" y="1398" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">enrollment_date</text>
+<text x="930" y="1414" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">points_balance()</text>
+<rect x="1380" y="1340" width="210" height="84" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="1380" y="1340" width="210" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="1485.0" y="1358" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">route</text>
+<text x="1390" y="1382" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">route_id</text><line x1="1390" y1="1385" x2="1442.6" y2="1385" stroke="#000" stroke-width="1"/>
+<text x="1390" y="1398" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">route_name</text>
+<text x="1390" y="1414" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">distance_km</text>
+<rect x="1760" y="1340" width="220" height="164" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="1760" y="1340" width="220" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="1870.0" y="1358" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">company</text>
+<text x="1770" y="1382" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">company_name</text>
+<text x="1770" y="1398" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">tax_number</text>
+<text x="1770" y="1414" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">address</text>
+<text x="1786" y="1430" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">street</text>
+<text x="1786" y="1446" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">city</text>
+<text x="1786" y="1462" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">country</text>
+<text x="1770" y="1478" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">website</text>
+<text x="1770" y="1494" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">approval_status</text>
+<rect x="2560" y="1340" width="200" height="116" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="2560" y="1340" width="200" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="2660.0" y="1358" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">vehicle</text>
+<text x="2570" y="1382" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">vehicle_id</text><line x1="2570" y1="1385" x2="2635.8" y2="1385" stroke="#000" stroke-width="1"/>
+<text x="2570" y="1398" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">model</text>
+<text x="2570" y="1414" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">manufacture_year</text>
+<text x="2570" y="1430" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">{amenity}</text>
+<text x="2570" y="1446" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">capacity()</text>
+<rect x="506" y="1666" width="218" height="108" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="510" y="1670" width="210" height="100" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="510" y="1670" width="210" height="26" fill="#fde2b8" stroke="#000" stroke-width="1.2"/>
+<text x="615.0" y="1688" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">loyalty_tier</text>
+<text x="520" y="1712" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">tier_name</text><line x1="520" y1="1715" x2="579.2" y2="1715" stroke="#000" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="520" y="1728" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">min_points</text>
+<text x="520" y="1744" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">bonus_multiplier</text>
+<text x="520" y="1760" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">{perk}</text>
+<rect x="920" y="1670" width="200" height="116" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="920" y="1670" width="200" height="26" fill="#fde2b8" stroke="#000" stroke-width="1.2"/>
+<text x="1020.0" y="1688" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">loyalty_program</text>
+<text x="930" y="1712" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">program_id</text><line x1="930" y1="1715" x2="995.8" y2="1715" stroke="#000" stroke-width="1"/>
+<text x="930" y="1728" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">program_name</text>
+<text x="930" y="1744" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">points_per_try</text>
+<text x="930" y="1760" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">point_value</text>
+<text x="930" y="1776" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">is_active</text>
+<rect x="1380" y="1650" width="210" height="148" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="1380" y="1650" width="210" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="1485.0" y="1668" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">station</text>
+<text x="1390" y="1692" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">station_id</text><line x1="1390" y1="1695" x2="1455.8" y2="1695" stroke="#000" stroke-width="1"/>
+<text x="1390" y="1708" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">station_name</text>
+<text x="1390" y="1724" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">station_code</text>
+<text x="1390" y="1740" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">station_type</text>
+<text x="1390" y="1756" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">location</text>
+<text x="1406" y="1772" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">city</text>
+<text x="1406" y="1788" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">country</text>
+<rect x="2380" y="1650" width="170" height="68" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="2380" y="1650" width="170" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="2465.0" y="1668" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">bus</text>
+<text x="2390" y="1692" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">plate_number</text>
+<text x="2390" y="1708" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">bus_class</text>
+<rect x="2580" y="1650" width="160" height="68" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="2580" y="1650" width="160" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="2660.0" y="1668" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">train</text>
+<text x="2590" y="1692" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">train_code</text>
+<text x="2590" y="1708" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">wagon_count</text>
+<rect x="2770" y="1650" width="170" height="68" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="2770" y="1650" width="170" height="26" fill="#cfe9f7" stroke="#000" stroke-width="1.2"/>
+<text x="2855.0" y="1668" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="15" font-style="italic">aircraft</text>
+<text x="2780" y="1692" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">tail_number</text>
+<text x="2780" y="1708" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">aircraft_type</text>
+<rect x="2260" y="1270" width="110" height="26" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text x="2268" y="1288" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">approval_date</text>
+<rect x="1620" y="1620" width="160" height="42" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text x="1628" y="1638" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">stop_order</text>
+<text x="1628" y="1654" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">minutes_from_origin</text>
+<rect x="2030" y="730" width="125" height="42" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text x="2038" y="748" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">action</text>
+<text x="2038" y="764" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">moderated_at</text>
+<rect x="2440" y="26" width="130" height="26" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text x="2448" y="44" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic">discount_amount</text>
+<rect x="2380" y="1770" width="560" height="88" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="2394" y="1847" font-family="Liberation Serif, Times New Roman, serif" font-size="14" font-style="italic" fill="#c0001a" font-weight="bold">attribute</text>
+<text x="2470" y="1847" font-family="Liberation Serif, Times New Roman, serif" font-size="14">Attribute added in the design stage (see Section 1)</text>
+<rect x="2392" y="1782" width="34" height="16" fill="#fde2b8" stroke="#000"/>
+<text x="2436" y="1795" font-family="Liberation Serif, Times New Roman, serif" font-size="14">Additional functionality (loyalty program, waitlist, price alert)</text>
+<rect x="2392" y="1808" width="34" height="16" fill="#cfe9f7" stroke="#000"/>
+<text x="2436" y="1821" font-family="Liberation Serif, Times New Roman, serif" font-size="14">Core entities from the project description</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmYzZiZGQ1Ni00ZmI5LTQ3YmEtYTVmMi02NzYzMDM3ZmFmNzAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIt0pEDKTWlgOewhY0Z7MsIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2ZDFhMTdhMC1hOWNkLTQ0ZmQtYTY1MS0wNDE2YmY1N2JhZGZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNolGZVDOmVwkJqpcL2nJgFwwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggXt7Tq6HZDztcFp6q+fruVv4tSTgr5BHVHe0GRj2SRcmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOX576YVwtk5PMQIBC/XbmYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRKAAAAAAAAAAAAAGRoYXNoWCBbYyPh0TGJzXgNy0WoPOs+pubzU/kB3Mp42kCHiTBfpmRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBoAAQA9Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmZjNmJkZDU2LTRmYjktNDdiYS1hNWYyLTY3NjMwMzdmYWY3MC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjYxMjg0ODc1LTlkOTYtNGQ4OS1iMjY1LTc4ZjQ4YjQ1MmU5MXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBe3tOrodkPO1wWnqr5+u5W/i1JOCvkEdUd7QZGPZJFyaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggTSK2NBRfBOujeV/Ww2OKVZc+tRH/PnZlKPmhj8hJQEmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggNETE3GL2IR660oP320CYB5r5Pv9CNr7oiDevdMqLkiN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQG65EZTdL6nGylbBoEZPW4i0BfwDi5iIQhuIRz3V83zLsdm2OD29eozo3kzN94W06L+6hN5t2xxBk3d9iGPKlps=</c2pa:manifest></metadata></svg>
