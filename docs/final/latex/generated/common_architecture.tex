@@ -1,0 +1,11 @@
+The system has three layers:
+
+\begin{lstlisting}
+React (Vite) single-page app  --REST/JSON-->  Flask API (Python 3.12)  --psycopg 3-->  PostgreSQL 16
+\end{lstlisting}
+
+The browser talks only to the Flask API under \texttt{/\allowbreak{}api}. The API is organised in one Flask blueprint per feature
+(\texttt{backend/\allowbreak{}app/\allowbreak{}routes/\allowbreak{}}), and every SQL statement lives in a named-query file per feature (\texttt{backend/\allowbreak{}app/\allowbreak{}sql/\allowbreak{}}).
+All business rules that must hold under concurrent use -- seat uniqueness, capacity, refund limits, loyalty balance,
+waiting-list offers -- are enforced in the database by constraints, views and triggers (\texttt{db/\allowbreak{}advanced.sql}); the
+Python code checks input, ownership and the order of the steps of a transaction.

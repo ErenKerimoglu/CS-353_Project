@@ -1,0 +1,13 @@
+# build output of scripts/build_report.py – regenerate instead of committing
+latex/generated/
+latex/*.aux
+latex/*.log
+latex/*.fls
+latex/*.fdb_latexmk
+latex/*.toc
+latex/*.out
+latex/main.pdf
+latex/er_diagram.pdf
+overleaf.zip
+# the submitted PDF is added on purpose at the end (git add -f)
+group_4_final_report.pdf

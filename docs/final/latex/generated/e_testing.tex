@@ -1,0 +1,44 @@
+\subsubsection{Approach}
+
+Testing has three levels. \textbf{API tests} (pytest) call every endpoint of a part through Flask's test client against a
+separate database \texttt{mttbms\_\allowbreak{}test}, which is re-created from the SQL scripts at the start of the run (and before tests
+that change shared data). They cover the successful cases and every documented failure: validation errors, wrong
+role, someone else's data, and each database rule (unique indexes, triggers, check constraints). \textbf{Concurrency
+tests} start the real Flask server and send simultaneous requests from several threads. \textbf{End-to-end tests}
+(Playwright) drive the browser through complete user scenarios and save the screenshots used in this manual.
+
+\subsubsection{API tests per part}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Part
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Test file(s)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tests
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A -- platform, authentication, administrator & \texttt{test\_\allowbreak{}a\_\allowbreak{}*.py} & 19 (skeleton; final number TBD) \\
+B -- search, trips, reviews, alerts & \texttt{test\_\allowbreak{}b\_\allowbreak{}*.py} & TBD \\
+C -- booking, waiting list, cancellation & \texttt{test\_\allowbreak{}c\_\allowbreak{}*.py} & TBD \\
+D -- company operations & \texttt{test\_\allowbreak{}d\_\allowbreak{}*.py} & TBD \\
+E -- loyalty program & \texttt{test\_\allowbreak{}e\_\allowbreak{}loyalty.py} & 39 \\
+\end{longtable}
+
+The loyalty tests check, among others: creating a three-tier program and joining it (starting tier, second join
+\texttt{409 ALREADY\_\allowbreak{}MEMBER}); eleven invalid programs (\texttt{400}); earning with the exact formula and the automatic tier upgrade;
+earning in several programs of one booking; redeeming above the balance (\texttt{409}, no payment written) and a valid
+redemption (payment with method \texttt{points}); redeeming with a program of another company (\texttt{400}); another customer's
+history (\texttt{404}); an inactive program (not listed, cannot be joined, earns nothing); and two simultaneous
+redemptions or earnings of the same customer (see \texttt{trg\_\allowbreak{}check\_\allowbreak{}redeem} above).
+
+\subsubsection{Concurrency}
+
+\subsubsection{End-to-end scenarios}

@@ -1,0 +1,14 @@
+The application uses no ORM. SQL statements are kept in \texttt{.sql} files as named blocks:
+
+\begin{lstlisting}[language=SQL]
+-- @loyalty_dashboard
+SELECT ms.membership_no, ms.program_name, ms.tier_name, ms.points_balance, ...
+FROM   v_membership_status ms ...
+WHERE  ms.customer_id = :customer_id;
+\end{lstlisting}
+
+At start-up a loader reads all files, checks that every id is unique and converts \texttt{:name} parameters to psycopg's
+bound parameters, so values are never concatenated into SQL (no SQL injection). Three helpers run them:
+\texttt{q(id, **params)} returns all rows as dictionaries, \texttt{q1(...)} the first row, and \texttt{with tx():} groups several
+statements into one transaction that is rolled back if any of them fails. A connection pool gives each request its
+own connection; outside \texttt{tx()} every statement commits on its own.

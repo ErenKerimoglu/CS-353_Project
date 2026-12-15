@@ -1,0 +1,115 @@
+% Final report – structure of docs/implementation/ROADMAP.md §4.
+% Do not write content here: write Markdown in docs/final/sections/ and run
+%     python docs/final/scripts/build_report.py
+% which converts it to generated/*.tex (pandoc), regenerates the table list and builds the PDF.
+\input{preamble}
+
+\begin{document}
+
+% ======================= cover page =======================
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\Large Bilkent University\par}
+{\large Department of Computer Engineering\par}
+\vspace{1.8cm}
+{\LARGE\bfseries CS 353 -- Database Systems\par}
+\vspace{0.3cm}
+{\large Fall 2026 -- Term Project\par}
+\vspace{1.6cm}
+{\Huge\bfseries Multi-modal Travel Ticket\\[0.2cm] Booking and Management System\par}
+\vspace{1.0cm}
+{\LARGE Final Report\par}
+\vspace{1.8cm}
+{\Large\bfseries Group 4\par}
+\vspace{0.6cm}
+\begin{tabular}{ll}
+\toprule
+\textbf{Name} & \textbf{Student ID} \\
+\midrule
+İsmet İnan               & 22302836 \\
+Eren Kerimoğlu           & 22302051 \\
+Ege Ural                 & 22302728 \\
+Volkan Toprak Yıldızeli  & 22303329 \\
+Ahmet Fatih Öztürk       & 22203816 \\
+\bottomrule
+\end{tabular}
+\vfill
+{\large Teaching Assistant: Mohammadshayan Shabani\par}
+\vspace{0.3cm}
+{\large \today\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% ======================= 1. System description =======================
+\section{System Description}
+\partfile{common}{system_description}
+
+% ======================= 2. Contributions =======================
+\section{Contribution of Each Member}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\partfile{contributions}{contributions}}
+\allparts{contributions}
+
+% ======================= 3. Final E/R diagram =======================
+\section{Final E/R Diagram}
+\begin{figure}[H]
+\centering
+\IfFileExists{er_diagram.pdf}{\includegraphics[width=\linewidth]{er_diagram.pdf}}{\fbox{er\_diagram.pdf missing}}
+\caption{Final E/R diagram of MTTBMS (\extra{} additional functionality).}
+\end{figure}
+\partfile{common}{er_changes}
+
+% ======================= 4. Final list of tables =======================
+\section{Final List of Tables}
+Primary-key attributes are underlined; a foreign key is shown as \textit{attribute} $\rightarrow$ \texttt{referenced table}.
+The list is generated from \texttt{db/schema.sql} of the submitted code.
+\input{generated/table_list.tex}
+\allparts{table_changes}
+
+% ======================= 5. Implementation details =======================
+\section{Implementation Details}
+\subsection{Architecture}
+\partfile{common}{architecture}
+\subsection{Database Access}
+\partfile{common}{database_access}
+\subsection{Enforcing Constraints and Reporting Errors}
+\partfile{common}{constraints_and_errors}
+\subsection{Authentication and Roles}
+\partfile{common}{authentication}
+\subsection{Building the User Interface}
+\partfile{common}{gui}
+% one subsection per feature, written by its owner
+\allparts{implementation}
+\subsection{Testing}
+\partfile{e}{testing}
+\subsection{Problems and Limitations}
+\partfile{common}{limitations}
+\allparts{limitations}
+
+% ======================= 6. Advanced components =======================
+\section{Advanced Database Components in Action}
+\partfile{common}{advanced_components}
+\allparts{advanced_components}
+
+% ======================= 7. User's manual =======================
+\section{User's Manual}
+\subsection{Installation and Maintenance}
+\partfile{common}{installation}
+\subsection{Customer Guide}
+\allparts{customer_guide}
+\subsection{Transportation Company Guide}
+\allparts{company_guide}
+\subsection{Administrator Guide}
+\allparts{administrator_guide}
+
+% ======================= 8. AI note =======================
+\section*{Note on the Use of AI Tools}
+\addcontentsline{toc}{section}{Note on the Use of AI Tools}
+\partfile{common}{ai_note}
+
+\end{document}

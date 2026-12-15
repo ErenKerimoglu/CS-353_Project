@@ -1,0 +1,5 @@
+The front end is a React 18 single-page application built with Vite. A shared layer provides the API client, the
+login state and a small set of components (\texttt{Page}, \texttt{DataTable}, \texttt{FormField}, \texttt{Button}, \texttt{ErrorBanner},
+\texttt{ConfirmDialog}, \texttt{Spinner}) and one style sheet, so all pages look alike. Each feature lives in its own folder and
+registers its pages and navigation entries; the navigation bar shows only the entries of the logged-in user's role.
+Every page handles three states -- loading, error and empty -- and formats money as \texttt{1.234,50 TRY}.

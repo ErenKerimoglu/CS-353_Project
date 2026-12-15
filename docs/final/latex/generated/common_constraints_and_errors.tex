@@ -1,0 +1,31 @@
+Rules are enforced in two places. The user interface prevents obvious mistakes (required fields, number ranges,
+disabled buttons), and the API validates every input again. The database is the final authority: when a constraint
+or trigger rejects a statement, a single error handler translates the PostgreSQL error into an HTTP status and a
+stable error code, for example
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Database error
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+HTTP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Code shown to the client
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+unique index \texttt{ux\_\allowbreak{}active\_\allowbreak{}seat\_\allowbreak{}per\_\allowbreak{}trip} & 409 & \texttt{SEAT\_\allowbreak{}TAKEN} \\
+trigger \texttt{trg\_\allowbreak{}check\_\allowbreak{}ticket} (fare full, hint \texttt{join\_\allowbreak{}waitlist}) & 409 & \texttt{FARE\_\allowbreak{}FULL} \\
+trigger \texttt{trg\_\allowbreak{}check\_\allowbreak{}redeem} & 409 & \texttt{INSUFFICIENT\_\allowbreak{}POINTS} \\
+unique \texttt{membership(customer\_\allowbreak{}id, program\_\allowbreak{}id)} & 409 & \texttt{ALREADY\_\allowbreak{}MEMBER} \\
+exclusion constraint \texttt{ex\_\allowbreak{}vehicle\_\allowbreak{}no\_\allowbreak{}overlap} & 409 & \texttt{VEHICLE\_\allowbreak{}BUSY} \\
+any other check constraint & 400 & \texttt{INVALID\_\allowbreak{}DATA} \\
+\end{longtable}
+
+Every error has the same JSON body \texttt{\{"error": \{"code", "message", "hint"\}\}}, and every page shows the message in a red
+banner, so the user always learns why an action failed.

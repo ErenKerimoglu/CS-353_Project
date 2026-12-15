@@ -1,0 +1,34 @@
+\textbf{Requirements:} Docker (or a local PostgreSQL 16), Python 3.12 or newer, Node.js 20 or newer.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Database.} \texttt{docker compose up -d} starts PostgreSQL and, on the first start, loads \texttt{db/\allowbreak{}schema.sql},
+  \texttt{db/\allowbreak{}advanced.sql}, \texttt{db/\allowbreak{}seed.sql} and every \texttt{db/\allowbreak{}seed\_\allowbreak{}*.sql}. Without Docker, create a user \texttt{mttbms} (password
+  \texttt{mttbms}, with \texttt{CREATEDB}) and run \texttt{python reset\_\allowbreak{}db.py} in \texttt{backend/\allowbreak{}}.
+\item
+  \textbf{Back end.} In \texttt{backend/\allowbreak{}}: \texttt{python -m venv .venv}, activate it, \texttt{pip install -r requirements.txt},
+  \texttt{cp .env.example .env}, then \texttt{python run.py} (\url{http://localhost:5000/api/health}).
+\item
+  \textbf{Front end.} In \texttt{frontend/\allowbreak{}}: \texttt{npm install}, then \texttt{npm run dev} (\url{http://localhost:5173}).
+\end{enumerate}
+
+\textbf{Resetting the data:} \texttt{docker compose down -v \&\& docker compose up -d}, or \texttt{python backend/\allowbreak{}reset\_\allowbreak{}db.py}.
+\textbf{Configuration:} \texttt{backend/\allowbreak{}.env} holds \texttt{DATABASE\_\allowbreak{}URL}, \texttt{TEST\_\allowbreak{}DATABASE\_\allowbreak{}URL} and \texttt{SECRET\_\allowbreak{}KEY}.
+\textbf{Tests:} \texttt{cd backend \&\& pytest} (uses a separate database \texttt{mttbms\_\allowbreak{}test} that is re-created for every run).
+
+\textbf{Demo accounts} (password \texttt{Demo1234!}):
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+E-mail & Role \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+admin@mttbms.com & Administrator \\
+ops@anadolubus.com & Company -- Anadolu Bus \\
+ops@skyline.com & Company -- Skyline Air \\
+jane@example.com, ali@example.com, zeynep@example.com & Customers \\
+\end{longtable}
