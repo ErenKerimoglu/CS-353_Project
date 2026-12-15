@@ -12,7 +12,7 @@ the order of work, the problems found in the spec, and the decisions taken.
 | 2 – SQL (`b_search.sql`) | done; `tests/test_b_queries.py`, 22 tests |
 | 3 – API | done; `tests/test_b_trips.py`, `test_b_search.py`, `test_b_reviews_alerts.py` |
 | 4 – Pages | done; checked by hand in the browser (desktop and phone width), no automated UI tests |
-| 5 – Report and manual | next |
+| 5 – Report and manual | done; `docs/final/sections/b.md`, 16 screenshots (pandoc conversion not tested) |
 
 Checked on 2026-12-15 against PostgreSQL 16: the whole suite (125 tests, Part A's included) passes.
 
