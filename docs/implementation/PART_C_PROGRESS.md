@@ -7,7 +7,7 @@ Branch: `part-c`. Spec: `PART_C_booking_reservations.md`. Shared rules: `00_CONT
 | Layer | File | Responsibility |
 |---|---|---|
 | SQL | `backend/app/sql/c_booking.sql` | every statement of Part C (design ids kept) |
-| Pure logic | `backend/app/services/c_booking_rules.py` | input validation, price/discount distribution, card (Luhn) check, PNR generation, seat-order helpers – no DB, no Flask |
+| Pure rules | `backend/app/services/c_booking_rules.py` | input validation, price/discount distribution, card (Luhn) check, PNR generation, seat-order helpers – no DB, no Flask |
 | Booking service | `backend/app/services/c_booking.py` | quote + booking transaction (uses `q/tx` and `services/loyalty.py`) |
 | HTTP | `backend/app/routes/bookings.py` | booking, quote, my reservations, detail, refund preview, cancel |
 | HTTP + job | `backend/app/routes/waitlist.py` | waiting list endpoints, `expire_offers` job |
@@ -22,7 +22,7 @@ Cross-part points (contract §4.7, §5.1) are used only through their fixed inte
 | # | Step | Status |
 |---|---|---|
 | 1 | SQL file `c_booking.sql` + check every statement against the seed DB | done |
-| 2 | Pure rules module + unit tests | – |
+| 2 | Pure rules module + unit tests | done |
 | 3 | Booking service: `POST /api/bookings/quote`, `POST /api/bookings` + tests | – |
 | 4 | Reservations: list, detail, refund preview, cancel + tests | – |
 | 5 | Waiting list: join, list, offers, leave, expire job + tests | – |
