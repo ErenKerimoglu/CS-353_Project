@@ -10,6 +10,7 @@ Branch: `part-c`. Spec: `PART_C_booking_reservations.md`. Shared rules: `00_CONT
 | Pure rules | `backend/app/services/c_booking_rules.py` | input validation, price/discount distribution, card (Luhn) check, PNR generation, seat-order helpers – no DB, no Flask |
 | Booking service | `backend/app/services/c_booking.py` | quote + booking transaction (uses `q/tx` and `services/loyalty.py`) |
 | Reservations service | `backend/app/services/c_reservations.py` | my reservations, detail, refund preview, cancellation |
+| Waiting-list service | `backend/app/services/c_waitlist.py` | join, my entries, offers, leave, expire-and-reoffer job body |
 | HTTP | `backend/app/routes/bookings.py` | booking, quote, my reservations, detail, refund preview, cancel |
 | HTTP + job | `backend/app/routes/waitlist.py` | waiting list endpoints, `expire_offers` job |
 | Tests | `backend/tests/test_c_rules.py`, `test_c_booking.py`, `test_c_reservations.py`, `test_c_waitlist.py` (helpers: `c_helpers.py`) | |
@@ -26,7 +27,7 @@ Cross-part points (contract §4.7, §5.1) are used only through their fixed inte
 | 2 | Pure rules module + unit tests | done |
 | 3 | Booking service: `POST /api/bookings/quote`, `POST /api/bookings` + tests | done |
 | 4 | Reservations: list, detail, refund preview, cancel + tests | done |
-| 5 | Waiting list: join, list, offers, leave, expire job + tests | – |
+| 5 | Waiting list: join, list, offers, leave, expire job + tests | done |
 | 6 | Front end base: `api.js`, fixtures, trip-data loader with fallback, routes/nav | – |
 | 7 | Pages: `/bookings`, `/bookings/:id`, cancel dialog | – |
 | 8 | Page: `/waitlist` | – |
@@ -45,6 +46,9 @@ Cross-part points (contract §4.7, §5.1) are used only through their fixed inte
   error.
 - **Both locks are verified by tests:** with the lock removed, `test_parallel_bookings_never_oversell` and
   `test_parallel_cancellations_refund_once` fail; with it they pass.
+- **Expiry job:** `expire_and_reoffer` (every minute) runs the design's `expire_offers` and then
+  `offer_next_after_expiry`, which offers the freed seats (free seats minus open offers) to the next waiting
+  customers – the same effect as the waiting-list part of `trg_after_cancellation`.
 - **Design-id changes:** `reservation_tickets` returns additional columns (`trip_id`, `arrival_time`,
   `passenger_type`) for the detail page; `my_reservations` additionally returns `last_arrival`. Statements are
   otherwise unchanged.
