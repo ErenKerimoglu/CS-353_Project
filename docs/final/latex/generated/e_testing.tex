@@ -1,0 +1,44 @@
+\subsubsection{Approach}
+
+Testing has three levels. \textbf{API tests} (pytest) call every endpoint of a part through Flask's test client against a
+separate database \passthrough{\lstinline!mttbms\_test!}, which is re-created from the SQL scripts at the start of the run (and before tests
+that change shared data). They cover the successful cases and every documented failure: validation errors, wrong
+role, someone else's data, and each database rule (unique indexes, triggers, check constraints). \textbf{Concurrency
+tests} start the real Flask server and send simultaneous requests from several threads. \textbf{End-to-end tests}
+(Playwright) drive the browser through complete user scenarios and save the screenshots used in this manual.
+
+\subsubsection{API tests per part}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Part
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Test file(s)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tests
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A -- platform, authentication, administrator & \passthrough{\lstinline!test\_a\_*.py!} & 19 (skeleton; final number TBD) \\
+B -- search, trips, reviews, alerts & \passthrough{\lstinline!test\_b\_*.py!} & TBD \\
+C -- booking, waiting list, cancellation & \passthrough{\lstinline!test\_c\_*.py!} & TBD \\
+D -- company operations & \passthrough{\lstinline!test\_d\_*.py!} & TBD \\
+E -- loyalty program & \passthrough{\lstinline!test\_e\_loyalty.py!} & 39 \\
+\end{longtable}
+
+The loyalty tests check, among others: creating a three-tier program and joining it (starting tier, second join
+\passthrough{\lstinline!409 ALREADY\_MEMBER!}); eleven invalid programs (\passthrough{\lstinline!400!}); earning with the exact formula and the automatic tier upgrade;
+earning in several programs of one booking; redeeming above the balance (\passthrough{\lstinline!409!}, no payment written) and a valid
+redemption (payment with method \passthrough{\lstinline!points!}); redeeming with a program of another company (\passthrough{\lstinline!400!}); another customer's
+history (\passthrough{\lstinline!404!}); an inactive program (not listed, cannot be joined, earns nothing); and two simultaneous
+redemptions or earnings of the same customer (see \passthrough{\lstinline!trg\_check\_redeem!} above).
+
+\subsubsection{Concurrency}
+
+\subsubsection{End-to-end scenarios}

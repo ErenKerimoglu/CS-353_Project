@@ -1,0 +1,5 @@
+The front end is a React 18 single-page application built with Vite. A shared layer provides the API client, the
+login state and a small set of components (\passthrough{\lstinline!Page!}, \passthrough{\lstinline!DataTable!}, \passthrough{\lstinline!FormField!}, \passthrough{\lstinline!Button!}, \passthrough{\lstinline!ErrorBanner!},
+\passthrough{\lstinline!ConfirmDialog!}, \passthrough{\lstinline!Spinner!}) and one style sheet, so all pages look alike. Each feature lives in its own folder and
+registers its pages and navigation entries; the navigation bar shows only the entries of the logged-in user's role.
+Every page handles three states -- loading, error and empty -- and formats money as \passthrough{\lstinline!1.234,50 TRY!}.

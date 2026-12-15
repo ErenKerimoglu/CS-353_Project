@@ -1,0 +1,74 @@
+\subsection{\texorpdfstring{View \texttt{v\_membership\_status}}{View v\_membership\_status}}
+
+The points balance and the lifetime points are never stored; they are derived from the point transactions by the
+view \passthrough{\lstinline!v\_membership\_status!} (sum of all points, and sum of the positive ones). Every loyalty page, the eligibility check
+of the payment step and the company report read this view, so the numbers are always consistent with the history.
+For the demo customer Jane the view returns:
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Program & Tier & Balance & Lifetime \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Anadolu Club & Silver & 670 & 1 170 \\
+SkyMiles & Bronze & 0 & 0 \\
+\end{longtable}
+
+which is exactly the sum of her history \passthrough{\lstinline!+650 (X7K2QA)!}, \passthrough{\lstinline!+300 (PAST01)!}, \passthrough{\lstinline!−500 (K4M9PZ)!}, \passthrough{\lstinline!+220 (K4M9PZ)!}.
+
+\subsection{\texorpdfstring{Trigger \texttt{trg\_check\_redeem}}{Trigger trg\_check\_redeem}}
+
+Fired by: a customer applies loyalty points in the payment step of a booking. Before the \emph{redeem} row is inserted,
+the trigger computes the current balance of the membership and raises an exception if the redemption would make it
+negative. The API turns the exception into \passthrough{\lstinline!409 INSUFFICIENT\_POINTS!}, and because the payment row is inserted in the
+same transaction after the point transaction, nothing is written:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Balance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Payments of the booking
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Before: redeem 671 points with a balance of 670 & 670 & -- \\
+After: \emph{``Insufficient points: balance 670, requested 671''} & 670 & none \\
+Redeem 500 points instead & 170 & \passthrough{\lstinline!points!}, 50.00 TRY \\
+\end{longtable}
+
+\textbf{Concurrency.} Under PostgreSQL's default isolation (\emph{read committed}) the trigger alone is not enough: two
+bookings that redeem at the same moment would both compute the balance from committed rows and both pass. The
+service therefore first locks the customer's membership rows (\passthrough{\lstinline!SELECT ... FOR UPDATE!}, always in \passthrough{\lstinline!membership\_no!}
+order so that redeem and earn cannot deadlock). The second booking waits for the first one to commit, and its
+trigger then sees the reduced balance. The test \passthrough{\lstinline!test\_simultaneous\_redeems\_cannot\_spend\_the\_same\_points!} runs two
+redemptions of 400 points from a balance of 670 in parallel threads: exactly one succeeds and the other receives
+\passthrough{\lstinline!INSUFFICIENT\_POINTS!}. Without the lock the same test shows the second redemption failing with a primary-key
+collision instead, and two simultaneous \emph{earn} transactions losing one booking.
+
+\subsection{\texorpdfstring{Trigger \texttt{trg\_update\_tier}}{Trigger trg\_update\_tier}}
+
+Fired by: every point transaction, i.e.~when a booking is confirmed and points are earned. After the insert, the
+trigger moves the membership to the highest tier whose minimum is not above the lifetime points. The Python code never
+changes a tier. Example from the tests (program with Bronze 0, Silver 500 ×1.5, Gold 1 500 ×2.0, 1 point per TRY):
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Booking & Points earned & Lifetime & Tier after the trigger \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 × 400 TRY at Bronze (×1.0) & 800 & 800 & Silver \\
+650.33 TRY at Silver (×1.5) & 975 & 1 775 & Gold \\
+\end{longtable}
+
+Since only lifetime points count, redeeming points never moves a member down.

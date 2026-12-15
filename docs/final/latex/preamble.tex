@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------- packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{mathptmx}                 % Times New Roman (required: Arial / Times)
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{pdflscape}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{core}{HTML}{CFE9F7}
+\definecolor{extra}{HTML}{FDE2B8}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}
+\setlist{itemsep=0.15em, topsep=0.3em}
+\captionsetup{font=small, labelfont=bf}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small CS 353 -- Database Systems}
+\fancyhead[R]{\small Group 4 -- Final Report}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\ent}[1]{\textit{#1}}          % entity / relationship names as in the diagram
+\newcommand{\attr}[1]{\textit{#1}}
+\newcommand{\pk}[1]{\underline{\textit{#1}}}
+\newcommand{\disc}[1]{\tikz[baseline=(t.base)]{\node[inner sep=0pt,outer sep=0pt](t){\textit{#1}};\draw[line width=0.4pt,dash pattern=on 1.6pt off 1.1pt]([yshift=-2pt]t.base west)--([yshift=-2pt]t.base east);}}
+\newcommand{\extra}{\textsuperscript{$\bigstar$}}
+
+% ---------------------------------------------------------------- document
+\usepackage{listings}
+\usepackage{float}
+\definecolor{sqlkw}{HTML}{1F4E79}
+\definecolor{sqlcm}{HTML}{6A737D}
+\definecolor{sqlbg}{HTML}{F7F8FA}
+\lstset{language=SQL, basicstyle=\ttfamily\scriptsize, keywordstyle=\color{sqlkw}\bfseries,
+  commentstyle=\color{sqlcm}\itshape, stringstyle=\color{black}, breaklines=true, breakatwhitespace=false,
+  columns=fullflexible, keepspaces=true, backgroundcolor=\color{sqlbg}, frame=single, rulecolor=\color{black!25},
+  framesep=3pt, xleftmargin=3pt, xrightmargin=3pt, aboveskip=6pt, belowskip=6pt, showstringspaces=false,
+  morekeywords={RETURNING,REFERENCES,SERIAL,BOOLEAN,TIMESTAMP,INTERVAL,EXISTS,COALESCE,LATERAL,FILTER,OVER,
+  EXCLUDE,USING,EXTENSION,FUNCTION,TRIGGER,RETURNS,LANGUAGE,DECLARE,BEGIN,RAISE,EXCEPTION,LOOP,PERFORM,
+  REPLACE,IF,ELSIF,THEN,END,FOUND,RECORD,SKIP,LOCKED,LIMIT,CAST,GREATEST,LEAST,ROUND,FLOOR,STRING_AGG,
+  CASCADE,CONFLICT,EACH,ROW,EXECUTE,BEFORE,AFTER,NEW,OLD,COMMIT,WITH,UNION,ALL,DISTINCT,ILIKE,MIN,MAX,SUM,COUNT}}
+\newcommand{\sql}[1]{\input{snip/#1.tex}}
+\newcommand{\ui}[2][0.92]{\begin{center}\includegraphics[width=#1\linewidth]{ui/#2.png}\end{center}}
+
+% ---------------------------------------------------------------- final report additions
+% macros used by the LaTeX that pandoc generates from docs/final/sections/*.md (pandoc --listings)
+\usepackage{calc}        % column widths of pandoc tables
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\lstdefinestyle{plain}{language={}, basicstyle=\ttfamily\scriptsize}
+% screenshots are referenced from the Markdown as screenshots/<part>/<nn>_<page>.png
+\graphicspath{{../}{./}}
+\makeatletter   % pandoc images: never wider than the text
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,keepaspectratio}
+% \partfile{<part>}{<block>} inputs generated/<part>_<block>.tex if that part wrote the block
+\newcommand{\partfile}[2]{\IfFileExists{generated/#1_#2.tex}{\input{generated/#1_#2.tex}}{}}
+\newcommand{\allparts}[1]{\partfile{a}{#1}\partfile{b}{#1}\partfile{c}{#1}\partfile{d}{#1}\partfile{e}{#1}}

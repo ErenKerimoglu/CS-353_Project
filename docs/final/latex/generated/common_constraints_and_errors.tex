@@ -1,0 +1,31 @@
+Rules are enforced in two places. The user interface prevents obvious mistakes (required fields, number ranges,
+disabled buttons), and the API validates every input again. The database is the final authority: when a constraint
+or trigger rejects a statement, a single error handler translates the PostgreSQL error into an HTTP status and a
+stable error code, for example
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Database error
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+HTTP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Code shown to the client
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+unique index \passthrough{\lstinline!ux\_active\_seat\_per\_trip!} & 409 & \passthrough{\lstinline!SEAT\_TAKEN!} \\
+trigger \passthrough{\lstinline!trg\_check\_ticket!} (fare full, hint \passthrough{\lstinline!join\_waitlist!}) & 409 & \passthrough{\lstinline!FARE\_FULL!} \\
+trigger \passthrough{\lstinline!trg\_check\_redeem!} & 409 & \passthrough{\lstinline!INSUFFICIENT\_POINTS!} \\
+unique \passthrough{\lstinline!membership(customer\_id, program\_id)!} & 409 & \passthrough{\lstinline!ALREADY\_MEMBER!} \\
+exclusion constraint \passthrough{\lstinline!ex\_vehicle\_no\_overlap!} & 409 & \passthrough{\lstinline!VEHICLE\_BUSY!} \\
+any other check constraint & 400 & \passthrough{\lstinline!INVALID\_DATA!} \\
+\end{longtable}
+
+Every error has the same JSON body \passthrough{\lstinline!\{"error": \{"code", "message", "hint"\}\}!}, and every page shows the message in a red
+banner, so the user always learns why an action failed.
