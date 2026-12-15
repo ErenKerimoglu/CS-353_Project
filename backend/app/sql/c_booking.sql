@@ -220,7 +220,11 @@ SELECT w.entry_id, w.trip_id, t.trip_code, os.city AS origin_city, ds.city AS de
                AND x.entry_status = 'waiting' AND x.joined_at <= w.joined_at) END AS queue_position,
        CASE WHEN w.entry_status = 'offered' THEN
             (SELECT MAX(wn.response_deadline) FROM waitlist_notification wn
-             WHERE wn.entry_id = w.entry_id) END AS response_deadline
+             WHERE wn.entry_id = w.entry_id) END AS response_deadline,
+       -- seconds until the offer deadline, computed by the database so the UI does not depend on time zones
+       CASE WHEN w.entry_status = 'offered' THEN
+            (SELECT GREATEST(CAST(EXTRACT(EPOCH FROM MAX(wn.response_deadline) - LOCALTIMESTAMP) AS INT), 0)
+             FROM waitlist_notification wn WHERE wn.entry_id = w.entry_id) END AS offer_seconds_left
 FROM   waitlist_entry w
 JOIN   trip t     ON t.trip_id      = w.trip_id
 JOIN   route r    ON r.route_id     = t.route_id

@@ -41,6 +41,7 @@ def test_join_positions_and_duplicates(full_trip_1, as_customer, as_customer2):
     mine = as_customer.get("/api/waitlist").get_json()["items"]
     assert len(mine) == 1 and mine[0]["queue_position"] == 2 and mine[0]["entry_status"] == "waiting"
     assert mine[0]["trip_code"] == "AB-101" and mine[0]["response_deadline"] is None
+    assert mine[0]["offer_seconds_left"] is None
 
 
 def test_join_rejected_cases(reset_db, as_customer, as_company):
@@ -72,6 +73,7 @@ def test_cancellation_offers_seat_and_offer_can_be_booked(full_trip_1, as_custom
     assert as_customer.get("/api/waitlist/offers").get_json()["items"] == []        # Jane is second
     ali_list = as_customer2.get("/api/waitlist").get_json()["items"]
     assert ali_list[0]["entry_status"] == "offered" and ali_list[0]["response_deadline"]
+    assert 7100 <= ali_list[0]["offer_seconds_left"] <= 7200                      # 2 h, computed by the DB
     assert as_customer.get("/api/waitlist").get_json()["items"][0]["queue_position"] == 1   # Jane moved up
 
     r = as_customer2.post("/api/bookings", json=booking(passengers=[passenger("Ali", "Demir")],

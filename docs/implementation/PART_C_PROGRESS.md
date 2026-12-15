@@ -31,7 +31,7 @@ Cross-part points (contract §4.7, §5.1) are used only through their fixed inte
 | 5 | Waiting list: join, list, offers, leave, expire job + tests | done |
 | 6 | Front end base: `api.js`, fixtures, trip-data loader with fallback, helpers, styles | done |
 | 7 | Pages: `/bookings`, `/bookings/:id`, cancel dialog (+ routes/nav) | done |
-| 8 | Page: `/waitlist` | – |
+| 8 | Page: `/waitlist` (+ reusable `JoinWaitlistPanel`, `Countdown`) | done |
 | 9 | Page: `/book` (4 steps, error handling) | – |
 | 10 | Report & manual section `docs/final/sections/c.md` | – |
 
@@ -54,8 +54,11 @@ Cross-part points (contract §4.7, §5.1) are used only through their fixed inte
   the answer is 404 and the trip is one of the seed trips 1–4, so nothing has to be switched when B merges.
   No new npm dependency; Part C's CSS is its own file (`c.css`) instead of edits to the shared `styles.css`.
 - **Design-id changes:** `reservation_tickets` returns additional columns (`trip_id`, `arrival_time`,
-  `passenger_type`) for the detail page; `my_reservations` additionally returns `last_arrival`. Statements are
+  `passenger_type`) for the detail page; `my_reservations` additionally returns `last_arrival`;
+  `my_waitlist` (new id) returns `offer_seconds_left`. Statements are
   otherwise unchanged.
+- **Offer countdown independent of time zones:** `my_waitlist` returns `offer_seconds_left`, computed by the
+  database; the browser counts down from it instead of parsing `response_deadline`, which carries no time zone.
 - **Cancellation is whole-booking only** (spec): the wireframe's "Cancel selected tickets only" button is not
   implemented; listed under limitations in the report.
 
