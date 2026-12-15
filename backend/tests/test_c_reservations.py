@@ -23,7 +23,8 @@ def test_list_active_and_past(reset_db, as_customer):
     assert [x["pnr_code"] for x in active] == [b["pnr_code"]]
     assert active[0]["active_tickets"] == 1 and active[0]["total_price"] == 650
     past = as_customer.get("/api/bookings?period=past").get_json()["items"]
-    assert [x["pnr_code"] for x in past] == ["PAST01"]
+    past_codes = [x["pnr_code"] for x in past]                 # other seeds may add more past bookings
+    assert "PAST01" in past_codes and b["pnr_code"] not in past_codes
     assert as_customer.get("/api/bookings").get_json()["items"][0]["pnr_code"] == b["pnr_code"]   # default active
     assert err(as_customer.get("/api/bookings?period=all")) == (400, "VALIDATION")
 

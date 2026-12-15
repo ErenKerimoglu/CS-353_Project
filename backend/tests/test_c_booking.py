@@ -120,11 +120,11 @@ def test_only_customers_can_book(client, as_company):
 def test_taken_seat_rolls_back(reset_db, as_customer, as_customer2, sql):
     assert as_customer2.post("/api/bookings", json=booking(
         passengers=[passenger("Ali", "Demir", seats={"1": "1A"})])).status_code == 201
-    before = count(sql, "booking")
+    before, payments_before = count(sql, "booking"), count(sql, "payment")
     r = as_customer.post("/api/bookings", json=booking(
         passengers=[passenger(seats={"1": "2A"}), passenger("Ali", seats={"1": "1A"})]))
     assert err(r) == (409, "SEAT_TAKEN")
-    assert count(sql, "booking") == before and count(sql, "payment") == 1 + 1   # seed charge + Ali's
+    assert count(sql, "booking") == before and count(sql, "payment") == payments_before   # nothing written
 
 
 def test_full_fare_suggests_waiting_list(reset_db, as_customer, as_customer2):
@@ -140,10 +140,28 @@ def test_seat_of_wrong_class_is_rejected(reset_db, as_customer):
     assert err(r) == (409, "RULE_VIOLATION")                                      # 1A is a business seat
 
 
-def test_points_unavailable_until_part_e(reset_db, as_customer, sql):
+def _anadolu_membership(sql):
+    """Jane's membership in Anadolu Club (the program of the company running trip 1), from Part E's seed."""
+    return sql("""SELECT m.membership_no FROM membership m JOIN loyalty_program lp ON lp.program_id = m.program_id
+                  JOIN company c ON c.user_id = lp.company_id
+                  WHERE m.customer_id = 4 AND c.company_name = 'Anadolu Bus'""")[0]["membership_no"]
+
+
+def test_points_pay_part_of_the_booking(reset_db, as_customer, sql):
+    no = _anadolu_membership(sql)
+    r = as_customer.post("/api/bookings", json=booking(payment={**CARD, "redeem": {"membership_no": no, "points": 100}}))
+    assert r.status_code == 201, r.get_json()
+    body = r.get_json()
+    assert body["points_value"] > 0 and body["charged_amount"] == round(body["total_price"] - body["points_value"], 2)
+    methods = sql("SELECT payment_method FROM payment WHERE booking_id = %s ORDER BY payment_id", [body["booking_id"]])
+    assert [m["payment_method"] for m in methods] == ["points", "credit_card"]
+
+
+def test_too_many_points_roll_back_the_booking(reset_db, as_customer, sql):
     before = count(sql, "booking")
-    r = as_customer.post("/api/bookings", json=booking(payment={**CARD, "redeem": {"membership_no": 1, "points": 100}}))
-    assert r.status_code == 400 and count(sql, "booking") == before
+    r = as_customer.post("/api/bookings", json=booking(
+        payment={**CARD, "redeem": {"membership_no": _anadolu_membership(sql), "points": 1_000_000}}))
+    assert r.status_code in (400, 409) and count(sql, "booking") == before
 
 
 def test_invalid_waitlist_offer(reset_db, as_customer):
