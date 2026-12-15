@@ -9,9 +9,10 @@ Branch: `part-c`. Spec: `PART_C_booking_reservations.md`. Shared rules: `00_CONT
 | SQL | `backend/app/sql/c_booking.sql` | every statement of Part C (design ids kept) |
 | Pure rules | `backend/app/services/c_booking_rules.py` | input validation, price/discount distribution, card (Luhn) check, PNR generation, seat-order helpers – no DB, no Flask |
 | Booking service | `backend/app/services/c_booking.py` | quote + booking transaction (uses `q/tx` and `services/loyalty.py`) |
+| Reservations service | `backend/app/services/c_reservations.py` | my reservations, detail, refund preview, cancellation |
 | HTTP | `backend/app/routes/bookings.py` | booking, quote, my reservations, detail, refund preview, cancel |
 | HTTP + job | `backend/app/routes/waitlist.py` | waiting list endpoints, `expire_offers` job |
-| Tests | `backend/tests/test_c_rules.py`, `test_c_booking.py`, `test_c_cancel_waitlist.py` | |
+| Tests | `backend/tests/test_c_rules.py`, `test_c_booking.py`, `test_c_reservations.py`, `test_c_waitlist.py` (helpers: `c_helpers.py`) | |
 | Front end | `frontend/src/parts/c/` | `api.js`, `fixtures.js`, `tripData.js`, pages and booking-step components |
 
 Cross-part points (contract §4.7, §5.1) are used only through their fixed interfaces:
@@ -24,7 +25,7 @@ Cross-part points (contract §4.7, §5.1) are used only through their fixed inte
 | 1 | SQL file `c_booking.sql` + check every statement against the seed DB | done |
 | 2 | Pure rules module + unit tests | done |
 | 3 | Booking service: `POST /api/bookings/quote`, `POST /api/bookings` + tests | done |
-| 4 | Reservations: list, detail, refund preview, cancel + tests | – |
+| 4 | Reservations: list, detail, refund preview, cancel + tests | done |
 | 5 | Waiting list: join, list, offers, leave, expire job + tests | – |
 | 6 | Front end base: `api.js`, fixtures, trip-data loader with fallback, routes/nav | – |
 | 7 | Pages: `/bookings`, `/bookings/:id`, cancel dialog | – |
@@ -38,8 +39,12 @@ Cross-part points (contract §4.7, §5.1) are used only through their fixed inte
   trip/class to avoid deadlocks) before choosing seats. Parallel bookings of the same fare are serialised, so
   automatic seat assignment never collides and the capacity check of `trg_check_ticket` sees committed data.
   No change to `advanced.sql` is needed.
-- **Booking lock on cancel:** the cancellation locks the booking row first, so two simultaneous cancellations
-  refund once; the second gets `409 NOTHING_TO_CANCEL`.
+- **Booking lock on cancel:** a double refund is already impossible in the database (`UNIQUE (booking_id,
+  ticket_no)` on `cancellation`). The cancellation additionally locks the booking row first, so a parallel second
+  request waits, sees nothing left to cancel and gets the clear `409 NOTHING_TO_CANCEL` instead of a duplicate-key
+  error.
+- **Both locks are verified by tests:** with the lock removed, `test_parallel_bookings_never_oversell` and
+  `test_parallel_cancellations_refund_once` fail; with it they pass.
 - **Design-id changes:** `reservation_tickets` returns additional columns (`trip_id`, `arrival_time`,
   `passenger_type`) for the detail page; `my_reservations` additionally returns `last_arrival`. Statements are
   otherwise unchanged.
