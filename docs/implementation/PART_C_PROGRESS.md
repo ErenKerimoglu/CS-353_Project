@@ -30,7 +30,7 @@ Cross-part points (contract §4.7, §5.1) are used only through their fixed inte
 | 4 | Reservations: list, detail, refund preview, cancel + tests | done |
 | 5 | Waiting list: join, list, offers, leave, expire job + tests | done |
 | 6 | Front end base: `api.js`, fixtures, trip-data loader with fallback, helpers, styles | done |
-| 7 | Pages: `/bookings`, `/bookings/:id`, cancel dialog (+ routes/nav) | – |
+| 7 | Pages: `/bookings`, `/bookings/:id`, cancel dialog (+ routes/nav) | done |
 | 8 | Page: `/waitlist` | – |
 | 9 | Page: `/book` (4 steps, error handling) | – |
 | 10 | Report & manual section `docs/final/sections/c.md` | – |
@@ -56,3 +56,13 @@ Cross-part points (contract §4.7, §5.1) are used only through their fixed inte
 - **Design-id changes:** `reservation_tickets` returns additional columns (`trip_id`, `arrival_time`,
   `passenger_type`) for the detail page; `my_reservations` additionally returns `last_arrival`. Statements are
   otherwise unchanged.
+- **Cancellation is whole-booking only** (spec): the wireframe's "Cancel selected tickets only" button is not
+  implemented; listed under limitations in the report.
+
+## Notes for other parts (found while testing Part C)
+
+| For | Issue | Suggested fix |
+|---|---|---|
+| A | `db/init.sh` is committed without the executable bit; on macOS Docker the container stops with `bad interpreter: Permission denied` and loads nothing. | `git update-index --chmod=+x db/init.sh` |
+| A | The database runs in UTC, while trip times are stored as local time (`TIMESTAMP` without zone). Every comparison with `CURRENT_TIMESTAMP` (refund rule hours, "departed", booking/payment times) is 3 hours off in Turkey. | add `TZ: Europe/Istanbul` (and `PGTZ: Europe/Istanbul`) to the `db` service in `docker-compose.yml` |
+| A (README) | On macOS the AirPlay Receiver also listens on port 5000; `curl localhost:5000` reaches AirPlay (403). The Vite proxy uses `127.0.0.1` and is fine. | mention in troubleshooting, or use `127.0.0.1:5000` in examples |

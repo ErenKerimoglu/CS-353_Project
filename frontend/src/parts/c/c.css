@@ -39,3 +39,7 @@
 /* countdown of a waiting-list offer */
 .c-countdown { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--success); }
 .c-countdown.urgent { color: var(--danger); }
+
+/* refund table in the cancel dialog: numbers stay on one line, only the ticket column wraps */
+.c-refund th, .c-refund td { white-space: nowrap; padding: 0.5rem 0.55rem; }
+.c-refund .c-wrap { white-space: normal; }

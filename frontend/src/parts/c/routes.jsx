@@ -1,13 +1,15 @@
-// Part C – booking, waiting list, reservations, cancellation.
-// Add your pages here; protected pages are wrapped in <RequireRole>. Example:
-//
-//   import { RequireRole } from "../../auth/AuthContext";
-//   import MyPage from "./MyPage";
-//   export const routes = [
-//     { path: "/my-page", element: <RequireRole role="customer"><MyPage /></RequireRole> },
-//   ];
-//   export const navItems = [{ role: "customer", label: "My page", to: "/my-page" }];
+// Part C – booking, waiting list, reservations, cancellation. All pages are for customers only.
+import { RequireRole } from "../../auth/AuthContext";
+import BookingDetailPage from "./BookingDetailPage";
+import BookingsPage from "./BookingsPage";
 
-export const routes = [];
+const customer = (page) => <RequireRole role="customer">{page}</RequireRole>;
 
-export const navItems = [];
+export const routes = [
+  { path: "/bookings", element: customer(<BookingsPage />) },
+  { path: "/bookings/:id", element: customer(<BookingDetailPage />) },
+];
+
+export const navItems = [
+  { role: "customer", label: "My reservations", to: "/bookings" },
+];
