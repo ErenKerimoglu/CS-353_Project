@@ -14,7 +14,8 @@ Branch: `part-c`. Spec: `PART_C_booking_reservations.md`. Shared rules: `00_CONT
 | HTTP | `backend/app/routes/bookings.py` | booking, quote, my reservations, detail, refund preview, cancel |
 | HTTP + job | `backend/app/routes/waitlist.py` | waiting list endpoints, `expire_offers` job |
 | Tests | `backend/tests/test_c_rules.py`, `test_c_booking.py`, `test_c_reservations.py`, `test_c_waitlist.py` (helpers: `c_helpers.py`) | |
-| Front end | `frontend/src/parts/c/` | `api.js`, `fixtures.js`, `tripData.js`, pages and booking-step components |
+| Front end base | `frontend/src/parts/c/` | `api.js` (all calls; Part B trip data with fixture fallback on 404), `fixtures.js` (seed trips 1–4 in Part B's shapes), `bookUrl.js` (/book URL parse/build), `labels.js`, `useLoad.js`, `ui.jsx` (StatusBadge, Tabs), `c.css` (classes prefixed `c-`) |
+| Front end pages | `frontend/src/parts/c/` | pages and booking-step components, registered in `routes.jsx` |
 
 Cross-part points (contract §4.7, §5.1) are used only through their fixed interfaces:
 `services/loyalty.py` (E), `SeatMap.jsx` (B), `RedeemPoints.jsx` (E), `GET /api/trips/:id[/fares|/seats]` (B).
@@ -28,8 +29,8 @@ Cross-part points (contract §4.7, §5.1) are used only through their fixed inte
 | 3 | Booking service: `POST /api/bookings/quote`, `POST /api/bookings` + tests | done |
 | 4 | Reservations: list, detail, refund preview, cancel + tests | done |
 | 5 | Waiting list: join, list, offers, leave, expire job + tests | done |
-| 6 | Front end base: `api.js`, fixtures, trip-data loader with fallback, routes/nav | – |
-| 7 | Pages: `/bookings`, `/bookings/:id`, cancel dialog | – |
+| 6 | Front end base: `api.js`, fixtures, trip-data loader with fallback, helpers, styles | done |
+| 7 | Pages: `/bookings`, `/bookings/:id`, cancel dialog (+ routes/nav) | – |
 | 8 | Page: `/waitlist` | – |
 | 9 | Page: `/book` (4 steps, error handling) | – |
 | 10 | Report & manual section `docs/final/sections/c.md` | – |
@@ -49,6 +50,9 @@ Cross-part points (contract §4.7, §5.1) are used only through their fixed inte
 - **Expiry job:** `expire_and_reoffer` (every minute) runs the design's `expire_offers` and then
   `offer_next_after_expiry`, which offers the freed seats (free seats minus open offers) to the next waiting
   customers – the same effect as the waiting-list part of `trg_after_cancellation`.
+- **Front end without Part B:** `api.js` asks Part B's endpoints first and falls back to `fixtures.js` only when
+  the answer is 404 and the trip is one of the seed trips 1–4, so nothing has to be switched when B merges.
+  No new npm dependency; Part C's CSS is its own file (`c.css`) instead of edits to the shared `styles.css`.
 - **Design-id changes:** `reservation_tickets` returns additional columns (`trip_id`, `arrival_time`,
   `passenger_type`) for the detail page; `my_reservations` additionally returns `last_arrival`. Statements are
   otherwise unchanged.
