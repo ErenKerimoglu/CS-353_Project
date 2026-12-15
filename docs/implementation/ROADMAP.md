@@ -65,17 +65,23 @@ top of it, testing the whole system, and writing the final report.
 
 ---
 
-## 3. Work Split (suggestion)
+## 3. Work Split
 
-| Member | Responsibility |
-|---|---|
-| A | Back-end core: auth, query loader, error handling, test setup |
-| B | Booking back end: search, booking, waiting list, cancellation |
-| C | Company & admin: API and pages |
-| D | Customer front end: search, booking and reservation pages |
-| E | Loyalty program (full stack), Playwright tests, manual screenshots |
+The work is split into five **independent vertical slices** (each member writes SQL, API, pages, tests and report
+sections of one feature area). Details per member:
 
-Everyone writes the report sections for their own part.
+| Part | Scope | Detail |
+|---|---|---|
+| – | Shared rules, interfaces, file ownership – **everyone reads this first** | [`00_CONTRACT.md`](00_CONTRACT.md) |
+| A | Platform skeleton (Phase 0, merged first), authentication, account, notifications, administrator | [`PART_A_platform_auth_admin.md`](PART_A_platform_auth_admin.md) |
+| B | Trip search (one-way, round-trip, two-leg), trip details, seat map, reviews, price alerts | [`PART_B_search_trips_reviews.md`](PART_B_search_trips_reviews.md) |
+| C | Booking & payment, waiting list, reservations, cancellation & refund | [`PART_C_booking_reservations.md`](PART_C_booking_reservations.md) |
+| D | Company operations: routes, vehicles, policies, trips, fares, discounts, trip cancellation | [`PART_D_company_operations.md`](PART_D_company_operations.md) |
+| E | Loyalty program, concurrency & end-to-end tests, final-report assembly | [`PART_E_loyalty_testing.md`](PART_E_loyalty_testing.md) |
+
+Order: A finishes **A0** (skeleton) first; meanwhile B–E write their SQL and logic against the fixed interfaces
+in the contract. After A0 is merged all five parts run in parallel (Phases 1–5 happen inside each slice).
+Everyone writes the report and user-manual sections of their own part.
 
 ---
 
