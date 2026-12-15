@@ -25,11 +25,15 @@ Keep the top-level headings of the template – each one is placed in a differen
 | `# Advanced database components` | 6 Advanced components in action (one `## name` per view / trigger / constraint) |
 | `# Limitations` | 5 Problems and limitations |
 | `# Customer guide`, `# Company guide`, `# Administrator guide` | 7 User's manual |
+| `# Contributions` (optional, free text) | 2 Contributions, below the table |
+| `# Table changes` (optional) | 4 Final list of tables |
 
-Delete headings you do not need. Inside a block, use `##` and `###` for your own headings – the build shifts them
-to the right level. HTML comments `<!-- … -->` are removed.
+Descriptive headings also work as long as they contain the key words, e.g. `# Implementation details: search` or
+`# User's manual: customer guide` (see `ALIASES` in `scripts/build_report.py`). Delete headings you do not need.
+Inside a block, use `##` and `###` for your own headings – the build shifts them to the right level. HTML comments `<!-- … -->` are removed.
 
-- Screenshots: `![Search results](screenshots/b/02_search.png)` (path relative to `docs/final/`).
+- Screenshots: `![Search results](../screenshots/b/02_search.png)` (relative to your `.md` file, so it also
+  shows in GitHub's preview).
 - SQL: fenced code blocks with a language: ```` ```sql ````.
 - Tables: normal Markdown pipe tables.
 - Inline code: `` `trg_check_ticket` ``.

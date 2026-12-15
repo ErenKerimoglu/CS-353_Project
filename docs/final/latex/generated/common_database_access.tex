@@ -1,4 +1,4 @@
-The application uses no ORM. SQL statements are kept in \passthrough{\lstinline!.sql!} files as named blocks:
+The application uses no ORM. SQL statements are kept in \texttt{.sql} files as named blocks:
 
 \begin{lstlisting}[language=SQL]
 -- @loyalty_dashboard
@@ -7,8 +7,8 @@ FROM   v_membership_status ms ...
 WHERE  ms.customer_id = :customer_id;
 \end{lstlisting}
 
-At start-up a loader reads all files, checks that every id is unique and converts \passthrough{\lstinline!:name!} parameters to psycopg's
+At start-up a loader reads all files, checks that every id is unique and converts \texttt{:name} parameters to psycopg's
 bound parameters, so values are never concatenated into SQL (no SQL injection). Three helpers run them:
-\passthrough{\lstinline!q(id, **params)!} returns all rows as dictionaries, \passthrough{\lstinline!q1(...)!} the first row, and \passthrough{\lstinline!with tx():!} groups several
+\texttt{q(id, **params)} returns all rows as dictionaries, \texttt{q1(...)} the first row, and \texttt{with tx():} groups several
 statements into one transaction that is rolled back if any of them fails. A connection pool gives each request its
-own connection; outside \passthrough{\lstinline!tx()!} every statement commits on its own.
+own connection; outside \texttt{tx()} every statement commits on its own.

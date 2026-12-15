@@ -4,7 +4,8 @@
     python docs/final/scripts/build_report.py --check    # only check the Markdown files (headings, image paths)
 
 Every sections/<name>.md is split at its top-level "# Heading" lines. Each heading must be one of BLOCKS
-below; the text under it becomes latex/generated/<name>_<block>.tex, which main.tex inputs at the right place.
+below (or contain its key words, see ALIASES); the text under it becomes latex/generated/<name>_<block>.tex,
+which main.tex inputs at the right place.
 Inside a block, use "##" for your own headings – the script shifts them to the right LaTeX level.
 
 Needs pandoc (brew install pandoc / apt install pandoc). The PDF needs latexmk + a TeX distribution;
@@ -34,6 +35,7 @@ BLOCKS = {
     "System description": ("system_description", 0),
     "Contributions": ("contributions", 0),
     "E/R changes": ("er_changes", 0),
+    "Table changes": ("table_changes", 0),
     "Architecture": ("architecture", 1),
     "Database access": ("database_access", 1),
     "Constraints and errors": ("constraints_and_errors", 1),
@@ -49,6 +51,33 @@ BLOCKS = {
     "Administrator guide": ("administrator_guide", 1),
     "AI note": ("ai_note", 0),
 }
+
+# Descriptive headings are accepted too: the first rule whose words occur in the heading decides
+# (e.g. "# Implementation details: search and reviews" -> Implementation, "# User's manual: customer guide").
+ALIASES = [
+    ("contribution", "Contributions"),
+    ("list of tables", "Table changes"),
+    ("e/r", "E/R changes"),
+    ("advanced", "Advanced database components"),
+    ("customer guide", "Customer guide"),
+    ("company guide", "Company guide"),
+    ("admin", "Administrator guide"),
+    ("limitation", "Limitations"),
+    ("testing", "Testing"),
+    ("implementation", "Implementation"),
+    ("installation", "Installation and maintenance"),
+]
+
+
+def canonical(title: str) -> str | None:
+    if title in BLOCKS:
+        return title
+    low = title.lower()
+    for words, name in ALIASES:
+        if words in low:
+            return name
+    return None
+
 
 _HEADING = re.compile(r"^# (.+?)\s*$", re.M)
 _FENCE = re.compile(r"^```.*?^```", re.M | re.S)
@@ -69,10 +98,11 @@ def split_blocks(md_path: Path) -> tuple[dict[str, tuple[str, int]], list[str]]:
     for i, h in enumerate(heads):
         title = h.group(1).strip()
         body = text[h.end(): heads[i + 1].start() if i + 1 < len(heads) else len(text)]
-        if title not in BLOCKS:
+        name = canonical(title)
+        if name is None:
             problems.append(f"{md_path.name}: unknown heading '# {title}' – use one of: {', '.join(BLOCKS)}")
             continue
-        block_id, shift = BLOCKS[title]
+        block_id, shift = BLOCKS[name]
         if block_id in blocks:
             problems.append(f"{md_path.name}: '# {title}' appears twice")
             continue
@@ -80,13 +110,18 @@ def split_blocks(md_path: Path) -> tuple[dict[str, tuple[str, int]], list[str]]:
         if body:
             blocks[block_id] = (body, shift)
             for img in _IMAGE.findall(body):
-                if not (FINAL / img).exists():
-                    problems.append(f"{md_path.name}: image '{img}' not found (paths are relative to docs/final/)")
+                if not (md_path.parent / img).exists() and not (FINAL / img).exists():
+                    problems.append(f"{md_path.name}: image '{img}' not found "
+                                    f"(write it relative to the .md file, e.g. ../screenshots/b/01_search.png)")
     return blocks, problems
 
 
 def pandoc(markdown: str, shift: int) -> str:
-    cmd = ["pandoc", "-f", "markdown-auto_identifiers", "-t", "latex", "--listings", "--wrap=preserve"]
+    # images are written relative to sections/*.md ("../screenshots/..."); LaTeX finds "screenshots/..." through
+    # \graphicspath both locally (latex/../) and in overleaf.zip (./)
+    markdown = markdown.replace("](../screenshots/", "](screenshots/")
+    cmd = ["pandoc", "-f", "markdown-auto_identifiers", "-t", "latex", "--listings", "--wrap=preserve",
+           f"--lua-filter={HERE / 'inline_code.lua'}"]
     if shift:
         cmd.append(f"--shift-heading-level-by={shift}")
     return subprocess.run(cmd, input=markdown, capture_output=True, text=True, check=True).stdout

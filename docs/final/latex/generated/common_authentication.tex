@@ -1,5 +1,5 @@
 Passwords are stored only as bcrypt hashes. After login the server keeps the user's id and role in a signed,
-HTTP-only session cookie. Each endpoint is protected by a decorator (\passthrough{\lstinline!@role("customer")!}, \passthrough{\lstinline!@role("company")!},
-\passthrough{\lstinline!@role("admin")!}) and re-checks that the account is still active, so a suspended user is logged out at the next
+HTTP-only session cookie. Each endpoint is protected by a decorator (\texttt{@role("customer")}, \texttt{@role("company")},
+\texttt{@role("admin")}) and re-checks that the account is still active, so a suspended user is logged out at the next
 request. Ownership is always checked in SQL with the user id taken from the session (for example
-\passthrough{\lstinline!WHERE m.membership\_no = :membership\_no AND m.customer\_id = :customer\_id!}), never from the request.
+\texttt{WHERE m.membership\_\allowbreak{}no = :membership\_\allowbreak{}no AND m.customer\_\allowbreak{}id = :customer\_\allowbreak{}id}), never from the request.

@@ -4,21 +4,21 @@
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Database.} \passthrough{\lstinline!docker compose up -d!} starts PostgreSQL and, on the first start, loads \passthrough{\lstinline!db/schema.sql!},
-  \passthrough{\lstinline!db/advanced.sql!}, \passthrough{\lstinline!db/seed.sql!} and every \passthrough{\lstinline!db/seed\_*.sql!}. Without Docker, create a user \passthrough{\lstinline!mttbms!} (password
-  \passthrough{\lstinline!mttbms!}, with \passthrough{\lstinline!CREATEDB!}) and run \passthrough{\lstinline!python reset\_db.py!} in \passthrough{\lstinline!backend/!}.
+  \textbf{Database.} \texttt{docker compose up -d} starts PostgreSQL and, on the first start, loads \texttt{db/\allowbreak{}schema.sql},
+  \texttt{db/\allowbreak{}advanced.sql}, \texttt{db/\allowbreak{}seed.sql} and every \texttt{db/\allowbreak{}seed\_\allowbreak{}*.sql}. Without Docker, create a user \texttt{mttbms} (password
+  \texttt{mttbms}, with \texttt{CREATEDB}) and run \texttt{python reset\_\allowbreak{}db.py} in \texttt{backend/\allowbreak{}}.
 \item
-  \textbf{Back end.} In \passthrough{\lstinline!backend/!}: \passthrough{\lstinline!python -m venv .venv!}, activate it, \passthrough{\lstinline!pip install -r requirements.txt!},
-  \passthrough{\lstinline!cp .env.example .env!}, then \passthrough{\lstinline!python run.py!} (\url{http://localhost:5000/api/health}).
+  \textbf{Back end.} In \texttt{backend/\allowbreak{}}: \texttt{python -m venv .venv}, activate it, \texttt{pip install -r requirements.txt},
+  \texttt{cp .env.example .env}, then \texttt{python run.py} (\url{http://localhost:5000/api/health}).
 \item
-  \textbf{Front end.} In \passthrough{\lstinline!frontend/!}: \passthrough{\lstinline!npm install!}, then \passthrough{\lstinline!npm run dev!} (\url{http://localhost:5173}).
+  \textbf{Front end.} In \texttt{frontend/\allowbreak{}}: \texttt{npm install}, then \texttt{npm run dev} (\url{http://localhost:5173}).
 \end{enumerate}
 
-\textbf{Resetting the data:} \passthrough{\lstinline!docker compose down -v \&\& docker compose up -d!}, or \passthrough{\lstinline!python backend/reset\_db.py!}.
-\textbf{Configuration:} \passthrough{\lstinline!backend/.env!} holds \passthrough{\lstinline!DATABASE\_URL!}, \passthrough{\lstinline!TEST\_DATABASE\_URL!} and \passthrough{\lstinline!SECRET\_KEY!}.
-\textbf{Tests:} \passthrough{\lstinline!cd backend \&\& pytest!} (uses a separate database \passthrough{\lstinline!mttbms\_test!} that is re-created for every run).
+\textbf{Resetting the data:} \texttt{docker compose down -v \&\& docker compose up -d}, or \texttt{python backend/\allowbreak{}reset\_\allowbreak{}db.py}.
+\textbf{Configuration:} \texttt{backend/\allowbreak{}.env} holds \texttt{DATABASE\_\allowbreak{}URL}, \texttt{TEST\_\allowbreak{}DATABASE\_\allowbreak{}URL} and \texttt{SECRET\_\allowbreak{}KEY}.
+\textbf{Tests:} \texttt{cd backend \&\& pytest} (uses a separate database \texttt{mttbms\_\allowbreak{}test} that is re-created for every run).
 
-\textbf{Demo accounts} (password \passthrough{\lstinline"Demo1234!"}):
+\textbf{Demo accounts} (password \texttt{Demo1234!}):
 
 \begin{longtable}[]{@{}ll@{}}
 \toprule\noalign{}

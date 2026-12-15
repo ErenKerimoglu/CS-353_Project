@@ -19,13 +19,13 @@ Code shown to the client
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-unique index \passthrough{\lstinline!ux\_active\_seat\_per\_trip!} & 409 & \passthrough{\lstinline!SEAT\_TAKEN!} \\
-trigger \passthrough{\lstinline!trg\_check\_ticket!} (fare full, hint \passthrough{\lstinline!join\_waitlist!}) & 409 & \passthrough{\lstinline!FARE\_FULL!} \\
-trigger \passthrough{\lstinline!trg\_check\_redeem!} & 409 & \passthrough{\lstinline!INSUFFICIENT\_POINTS!} \\
-unique \passthrough{\lstinline!membership(customer\_id, program\_id)!} & 409 & \passthrough{\lstinline!ALREADY\_MEMBER!} \\
-exclusion constraint \passthrough{\lstinline!ex\_vehicle\_no\_overlap!} & 409 & \passthrough{\lstinline!VEHICLE\_BUSY!} \\
-any other check constraint & 400 & \passthrough{\lstinline!INVALID\_DATA!} \\
+unique index \texttt{ux\_\allowbreak{}active\_\allowbreak{}seat\_\allowbreak{}per\_\allowbreak{}trip} & 409 & \texttt{SEAT\_\allowbreak{}TAKEN} \\
+trigger \texttt{trg\_\allowbreak{}check\_\allowbreak{}ticket} (fare full, hint \texttt{join\_\allowbreak{}waitlist}) & 409 & \texttt{FARE\_\allowbreak{}FULL} \\
+trigger \texttt{trg\_\allowbreak{}check\_\allowbreak{}redeem} & 409 & \texttt{INSUFFICIENT\_\allowbreak{}POINTS} \\
+unique \texttt{membership(customer\_\allowbreak{}id, program\_\allowbreak{}id)} & 409 & \texttt{ALREADY\_\allowbreak{}MEMBER} \\
+exclusion constraint \texttt{ex\_\allowbreak{}vehicle\_\allowbreak{}no\_\allowbreak{}overlap} & 409 & \texttt{VEHICLE\_\allowbreak{}BUSY} \\
+any other check constraint & 400 & \texttt{INVALID\_\allowbreak{}DATA} \\
 \end{longtable}
 
-Every error has the same JSON body \passthrough{\lstinline!\{"error": \{"code", "message", "hint"\}\}!}, and every page shows the message in a red
+Every error has the same JSON body \texttt{\{"error": \{"code", "message", "hint"\}\}}, and every page shows the message in a red
 banner, so the user always learns why an action failed.

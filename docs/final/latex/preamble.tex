@@ -60,6 +60,22 @@
 \newcommand{\ui}[2][0.92]{\begin{center}\includegraphics[width=#1\linewidth]{ui/#2.png}\end{center}}
 
 % ---------------------------------------------------------------- final report additions
+% listings reads bytes, not UTF-8: map the non-ASCII characters likely to appear in code (symbols, Turkish letters)
+\lstset{literate={−}{{$-$}}1 {×}{{$\times$}}1 {→}{{$\rightarrow$}}1 {←}{{$\leftarrow$}}1 {≤}{{$\le$}}1
+  {≥}{{$\ge$}}1 {–}{{--}}1 {—}{{---}}1 {…}{{\ldots}}1 {⌊}{{$\lfloor$}}1 {⌋}{{$\rfloor$}}1 {·}{{$\cdot$}}1
+  {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1 {ğ}{{\u{g}}}1 {Ğ}{{\u{G}}}1 {ı}{{\i}}1 {İ}{{\.I}}1 {ö}{{\"o}}1 {Ö}{{\"O}}1
+  {ş}{{\c{s}}}1 {Ş}{{\c{S}}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1 {é}{{\'e}}1 {₺}{{TL}}2}
+% symbols that pdflatex's utf8 input does not know (used in normal text of the Markdown)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}       % minus sign
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{230A}{\ensuremath{\lfloor}}
+\DeclareUnicodeCharacter{230B}{\ensuremath{\rfloor}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{2009}{\,}                   % thin space
+\DeclareUnicodeCharacter{20BA}{TL}                   % Turkish lira sign
 % macros used by the LaTeX that pandoc generates from docs/final/sections/*.md (pandoc --listings)
 \usepackage{calc}        % column widths of pandoc tables
 \providecommand{\pandocbounded}[1]{#1}

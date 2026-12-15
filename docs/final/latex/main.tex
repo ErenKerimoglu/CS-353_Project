@@ -51,7 +51,9 @@ Ahmet Fatih Öztürk       & 22203816 \\
 
 % ======================= 2. Contributions =======================
 \section{Contribution of Each Member}
-\partfile{contributions}{contributions}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\partfile{contributions}{contributions}}
+\allparts{contributions}
 
 % ======================= 3. Final E/R diagram =======================
 \section{Final E/R Diagram}
@@ -67,6 +69,7 @@ Ahmet Fatih Öztürk       & 22203816 \\
 Primary-key attributes are underlined; a foreign key is shown as \textit{attribute} $\rightarrow$ \texttt{referenced table}.
 The list is generated from \texttt{db/schema.sql} of the submitted code.
 \input{generated/table_list.tex}
+\allparts{table_changes}
 
 % ======================= 5. Implementation details =======================
 \section{Implementation Details}

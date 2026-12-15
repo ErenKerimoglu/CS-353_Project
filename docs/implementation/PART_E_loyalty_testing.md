@@ -12,11 +12,11 @@ scenarios from the routes in the part files before the pages exist.
 ---
 
 ## E1. Sample data (`db/seed_e.sql`)
-- [ ] Jane is a member of **Anadolu Club** (Silver) and **SkyMiles** (Bronze).
-- [ ] Point history for Jane in Anadolu Club that gives lifetime 1170 / balance 670 (as in the wireframe
+- [x] Jane is a member of **Anadolu Club** (Silver) and **SkyMiles** (Bronze).
+- [x] Point history for Jane in Anadolu Club that gives lifetime 1170 / balance 670 (as in the wireframe
       `loyalty_dashboard.png`): earn transactions linked to her bookings (add past bookings if needed, same pattern as
       `seed.sql`) and one redeem of 500.
-- [ ] Ali has no membership (to demonstrate joining).
+- [x] Ali has no membership (to demonstrate joining).
 
 ## E2. SQL (`app/sql/e_loyalty.sql`)
 Design ids (unchanged): `list_programs`, `enroll`, `loyalty_dashboard`, `tier_perks`, `point_history`, `earn_points`,
@@ -119,11 +119,11 @@ if the 20-booking test ever oversells, tell C and A — the fix is `SELECT ... F
 ---
 
 ## E8. Final-report assembly (`docs/final/`)
-- [ ] `docs/final/latex/` – copy the design report's preamble (cover, TOC, page numbers, Times) and create
+- [x] `docs/final/latex/` – copy the design report's preamble (cover, TOC, page numbers, Times) and create
       `main.tex` with the final structure (`docs/implementation/ROADMAP.md` §4).
-- [ ] `docs/final/sections/` – one Markdown file per part (`a.md` … `e.md`); you convert them with pandoc
+- [x] `docs/final/sections/` – one Markdown file per part (`a.md` … `e.md`); you convert them with pandoc
       (`pandoc a.md -o a.tex`) and `\input` them, so the others only write Markdown.
-- [ ] `scripts/table_list.py` – generates the **final list of tables** automatically from `db/schema.sql`
+- [x] `scripts/table_list.py` (in `docs/final/scripts/`) – generates the **final list of tables** automatically from `db/schema.sql`
       (table name, columns, PK underlined, FKs as `→ table`) as a LaTeX longtable, so it always matches the code.
 - [ ] Contribution table – each member fills their own row (features, files, endpoints, pages, tests, sections).
 - [ ] Final E/R: re-export from `docs/design/er_diagram.drawio`; ask every part whether they changed a table;

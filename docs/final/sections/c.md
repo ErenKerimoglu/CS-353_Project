@@ -3,7 +3,7 @@ Part C – booking and payment, waiting list, reservations, cancellation
 Write Markdown only; the build converts it to LaTeX (see docs/final/README.md).
 Keep the top-level "# ..." headings exactly as they are – each one goes to a different chapter.
 Delete a heading if your part has nothing for it. Inside a block use "##" / "###" for your own headings.
-Screenshots: ![Caption](screenshots/c/01_page.png)  (paths relative to docs/final/, produced by the E2E tests)
+Screenshots: ![Caption](../screenshots/c/01_page.png)  (relative to this file; produced by the E2E tests)
 SQL: fenced blocks with the language, e.g. ```sql ... ```
 -->
 

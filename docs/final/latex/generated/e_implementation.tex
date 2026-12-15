@@ -1,12 +1,12 @@
 \subsection{Loyalty Program (Additional Functionality)}
 
 A transportation company can run one or more loyalty programs. A program defines how many points a customer earns per
-TRY paid (\passthrough{\lstinline!points\_per\_try!}), what one point is worth when it is redeemed (\passthrough{\lstinline!point\_value!}), and a ladder of tiers. Each
+TRY paid (\texttt{points\_\allowbreak{}per\_\allowbreak{}try}), what one point is worth when it is redeemed (\texttt{point\_\allowbreak{}value}), and a ladder of tiers. Each
 tier has a minimum number of \emph{lifetime} points, a bonus multiplier and a list of perks. Customers join a program,
 start at the entry tier, earn points on every confirmed booking with the company and can pay part of a later booking
 with their points.
 
-\textbf{Company endpoints} (role \emph{company}; every query is restricted to \passthrough{\lstinline!company\_id!} from the session):
+\textbf{Company endpoints} (role \emph{company}; every query is restricted to \texttt{company\_\allowbreak{}id} from the session):
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
@@ -24,13 +24,13 @@ SQL
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\passthrough{\lstinline!GET /api/company/loyalty!} & programs with tiers, perks and member count & \passthrough{\lstinline!company\_programs!} \\
-\passthrough{\lstinline!POST /api/company/loyalty/programs!} & create a program with its tiers and perks in one transaction & \passthrough{\lstinline!insert\_program!}, \passthrough{\lstinline!insert\_tier!}, \passthrough{\lstinline!insert\_perk!} \\
-\passthrough{\lstinline!POST .../programs/:id/tiers!} & add a tier later; members who already qualify move up & \passthrough{\lstinline!insert\_tier!}, \passthrough{\lstinline!retier\_members!} \\
-\passthrough{\lstinline!POST!} / \passthrough{\lstinline!DELETE .../programs/:id/perks!} & add or remove a perk of a tier & \passthrough{\lstinline!insert\_perk!}, \passthrough{\lstinline!delete\_perk!} \\
-\passthrough{\lstinline!PATCH .../programs/:id!} & activate / deactivate a program & \passthrough{\lstinline!set\_program\_active!} \\
-\passthrough{\lstinline!GET .../programs/:id/members!} & members with tier, balance and lifetime points & \passthrough{\lstinline!program\_members!} \\
-\passthrough{\lstinline!GET /api/company/loyalty/report!} & members and outstanding points per tier & \passthrough{\lstinline!program\_report!} \\
+\texttt{GET /\allowbreak{}api/\allowbreak{}company/\allowbreak{}loyalty} & programs with tiers, perks and member count & \texttt{company\_\allowbreak{}programs} \\
+\texttt{POST /\allowbreak{}api/\allowbreak{}company/\allowbreak{}loyalty/\allowbreak{}programs} & create a program with its tiers and perks in one transaction & \texttt{insert\_\allowbreak{}program}, \texttt{insert\_\allowbreak{}tier}, \texttt{insert\_\allowbreak{}perk} \\
+\texttt{POST .../\allowbreak{}programs/\allowbreak{}:id/\allowbreak{}tiers} & add a tier later; members who already qualify move up & \texttt{insert\_\allowbreak{}tier}, \texttt{retier\_\allowbreak{}members} \\
+\texttt{POST} / \texttt{DELETE .../\allowbreak{}programs/\allowbreak{}:id/\allowbreak{}perks} & add or remove a perk of a tier & \texttt{insert\_\allowbreak{}perk}, \texttt{delete\_\allowbreak{}perk} \\
+\texttt{PATCH .../\allowbreak{}programs/\allowbreak{}:id} & activate / deactivate a program & \texttt{set\_\allowbreak{}program\_\allowbreak{}active} \\
+\texttt{GET .../\allowbreak{}programs/\allowbreak{}:id/\allowbreak{}members} & members with tier, balance and lifetime points & \texttt{program\_\allowbreak{}members} \\
+\texttt{GET /\allowbreak{}api/\allowbreak{}company/\allowbreak{}loyalty/\allowbreak{}report} & members and outstanding points per tier & \texttt{program\_\allowbreak{}report} \\
 \end{longtable}
 
 \textbf{Customer endpoints} (role \emph{customer}):
@@ -51,17 +51,17 @@ SQL
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\passthrough{\lstinline!GET /api/loyalty/programs!} & active programs the customer has not joined & \passthrough{\lstinline!list\_programs!} \\
-\passthrough{\lstinline!POST /api/loyalty/memberships!} & join a program at its entry tier & \passthrough{\lstinline!enroll!} \\
-\passthrough{\lstinline!GET /api/loyalty/memberships!} & dashboard cards & \passthrough{\lstinline!loyalty\_dashboard!}, \passthrough{\lstinline!tier\_perks!} \\
-\passthrough{\lstinline!GET /api/loyalty/memberships/:no/history!} & point history of one membership & \passthrough{\lstinline!membership\_owner!}, \passthrough{\lstinline!point\_history!} \\
-\passthrough{\lstinline!GET /api/loyalty/eligible?trip\_ids=1,2!} & memberships usable for a booking & \passthrough{\lstinline!eligible\_memberships!} \\
+\texttt{GET /\allowbreak{}api/\allowbreak{}loyalty/\allowbreak{}programs} & active programs the customer has not joined & \texttt{list\_\allowbreak{}programs} \\
+\texttt{POST /\allowbreak{}api/\allowbreak{}loyalty/\allowbreak{}memberships} & join a program at its entry tier & \texttt{enroll} \\
+\texttt{GET /\allowbreak{}api/\allowbreak{}loyalty/\allowbreak{}memberships} & dashboard cards & \texttt{loyalty\_\allowbreak{}dashboard}, \texttt{tier\_\allowbreak{}perks} \\
+\texttt{GET /\allowbreak{}api/\allowbreak{}loyalty/\allowbreak{}memberships/\allowbreak{}:no/\allowbreak{}history} & point history of one membership & \texttt{membership\_\allowbreak{}owner}, \texttt{point\_\allowbreak{}history} \\
+\texttt{GET /\allowbreak{}api/\allowbreak{}loyalty/\allowbreak{}eligible?trip\_\allowbreak{}ids=1,2} & memberships usable for a booking & \texttt{eligible\_\allowbreak{}memberships} \\
 \end{longtable}
 
 When a program is created, the API checks the tier set before anything is written: there must be at least one tier,
 exactly one tier must start at 0 points, minimum points and names must be distinct, and the multiplier may not
 decrease when the minimum grows. A duplicate program name of the same company is rejected by the unique constraint
-\passthrough{\lstinline!(company\_id, program\_name)!} and reported as \passthrough{\lstinline!409 DUPLICATE!}.
+\texttt{(company\_\allowbreak{}id, program\_\allowbreak{}name)} and reported as \texttt{409 DUPLICATE}.
 
 \textbf{Booking integration.} The booking code (Part C) calls three service functions inside its own booking transaction,
 so a failure anywhere rolls back the whole booking:
@@ -72,15 +72,15 @@ redeem(membership_no, customer_id, booking_id, points)    # -> TRY value of the 
 earn_for_booking(booking_id)                              # -> points earned
 \end{lstlisting}
 
-\passthrough{\lstinline!redeem!} checks that the membership belongs to the customer and that its company operates a trip of the booking
-(\passthrough{\lstinline!membership\_booking\_match!}), then inserts a negative \emph{redeem} point transaction and a payment with method \passthrough{\lstinline!points!}
-of \passthrough{\lstinline!points × point\_value!} TRY. It does not check the balance itself: that is the job of the trigger
-\passthrough{\lstinline!trg\_check\_redeem!}, which sees the committed balance inside the same transaction. \passthrough{\lstinline!earn\_for\_booking!} runs the design
-query \passthrough{\lstinline!earn\_points!}, which gives every matching membership
-\passthrough{\lstinline!floor(Σ price\_paid × points\_per\_try × tier multiplier)!} points; the tier upgrade is left to \passthrough{\lstinline!trg\_update\_tier!}.
+\texttt{redeem} checks that the membership belongs to the customer and that its company operates a trip of the booking
+(\texttt{membership\_\allowbreak{}booking\_\allowbreak{}match}), then inserts a negative \emph{redeem} point transaction and a payment with method \texttt{points}
+of \texttt{points × point\_\allowbreak{}value} TRY. It does not check the balance itself: that is the job of the trigger
+\texttt{trg\_\allowbreak{}check\_\allowbreak{}redeem}, which sees the committed balance inside the same transaction. \texttt{earn\_\allowbreak{}for\_\allowbreak{}booking} runs the design
+query \texttt{earn\_\allowbreak{}points}, which gives every matching membership
+\texttt{floor(Σ price\_\allowbreak{}paid × points\_\allowbreak{}per\_\allowbreak{}try × tier multiplier)} points; the tier upgrade is left to \texttt{trg\_\allowbreak{}update\_\allowbreak{}tier}.
 
-\textbf{Pages.} \passthrough{\lstinline!/loyalty!} shows a card per membership (tier, balance and its TRY value, a progress bar to the next tier,
-perks) and the programs the customer can still join. \passthrough{\lstinline!/loyalty/:no!} shows the point history. \passthrough{\lstinline!/company/loyalty!}
+\textbf{Pages.} \texttt{/\allowbreak{}loyalty} shows a card per membership (tier, balance and its TRY value, a progress bar to the next tier,
+perks) and the programs the customer can still join. \texttt{/\allowbreak{}loyalty/\allowbreak{}:no} shows the point history. \texttt{/\allowbreak{}company/\allowbreak{}loyalty}
 lets a company manage its programs, tiers and perks, see its members and the members-per-tier report and create a new
-program with a tier editor. The component \passthrough{\lstinline!RedeemPoints!} is embedded in the payment step of the booking page; it
-limits the points to \passthrough{\lstinline!min(balance, ⌊total / point\_value⌋)!} and shows their value before the customer applies them.
+program with a tier editor. The component \texttt{RedeemPoints} is embedded in the payment step of the booking page; it
+limits the points to \texttt{min(balance, ⌊total /\allowbreak{} point\_\allowbreak{}value⌋)} and shows their value before the customer applies them.
