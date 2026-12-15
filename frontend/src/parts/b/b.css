@@ -1,0 +1,76 @@
+/* Part B – search, trip page, reviews, price alerts. Every class starts with "b-". Colours come from src/styles.css. */
+.b-cap::first-letter { text-transform: uppercase; }
+.b-cap { display: inline-block; }
+.b-btn-small { display: inline-block; padding: 0.3rem 0.7rem; font-size: 0.875rem; text-decoration: none; white-space: nowrap; }
+.b-actions { display: flex; gap: 0.4rem; justify-content: flex-end; }
+.b-nowrap { white-space: nowrap; }
+.b-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin: 0 0 0.6rem; }
+.b-chip { font-size: 0.8rem; padding: 0.1rem 0.6rem; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); }
+.b-chip-warning { color: var(--warning); border-color: currentColor; background: none; }
+.b-chip-success { color: var(--success); border-color: currentColor; background: none; }
+.b-inline-field { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; font-size: 0.85rem; font-weight: 600; }
+.b-inline-field select { font: inherit; padding: 0.3rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+
+/* stars */
+.b-stars { color: var(--warning); letter-spacing: 0.05em; }
+.b-stars-empty { color: var(--border); }
+.b-star-input { display: flex; gap: 0.25rem; border: 0; margin: 0; padding: 0; }
+.b-star-input legend { font-size: 0.85rem; font-weight: 600; padding: 0; margin-bottom: 0.3rem; }
+.b-star-input label { position: relative; font-size: 2rem; line-height: 1; color: var(--border); cursor: pointer; }
+.b-star-input label.is-on { color: var(--warning); }
+.b-star-input input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.b-star-input label:focus-within { outline: 2px solid #9db8dc; border-radius: 4px; }
+
+/* tabs and search form */
+.b-tabs { display: flex; gap: 0.4rem; }
+.b-tab { font: inherit; padding: 0.55rem 1.1rem; cursor: pointer; color: var(--text); background: #eef2f6;
+  border: 1px solid var(--border); border-bottom: none; border-radius: var(--radius) var(--radius) 0 0; }
+.b-tab.is-active { background: var(--surface); color: var(--primary); font-weight: 600; box-shadow: inset 0 2px 0 var(--primary); }
+.b-tabs + .card { border-top-left-radius: 0; }
+.b-submit { display: flex; justify-content: flex-end; }
+
+/* two-leg results */
+.b-journey { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.b-journey .b-facts strong { font-size: 1.1rem; }
+.b-legs { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; }
+.b-connection { padding-left: 0.8rem; border-left: 3px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+
+/* trip page */
+.b-columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; align-items: start; }
+.b-columns h3 { font-size: 1rem; margin: 1rem 0 0.25rem; }
+.b-timeline { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.b-timeline li { position: relative; display: flex; gap: 1rem; padding: 0.35rem 0 0.35rem 1.4rem; }
+.b-timeline li::before { content: ""; position: absolute; left: 0; top: 0.75rem; width: 9px; height: 9px; border-radius: 50%;
+  border: 2px solid var(--primary); background: var(--surface); z-index: 1; }
+.b-timeline li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 1rem; bottom: -0.75rem; width: 1px; background: var(--border); }
+.b-timeline time { min-width: 4rem; font-variant-numeric: tabular-nums; }
+.b-reviews { list-style: none; margin: 0; padding: 0; }
+.b-reviews li + li { border-top: 1px solid var(--border); padding-top: 0.75rem; margin-top: 0.75rem; }
+.b-reviews .b-facts, .b-reviews p { margin: 0; }
+.b-reviews p { margin-top: 0.25rem; overflow-wrap: anywhere; }
+
+/* seat map */
+.b-seatmap { overflow-x: auto; }
+.b-seat-class { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin: 0.75rem 0 0.4rem; text-transform: capitalize; }
+.b-seatmap section:first-child .b-seat-class { margin-top: 0; }
+.b-seat-row { display: flex; gap: 6px; margin-bottom: 6px; }
+.b-seat-cell { flex: none; width: 44px; }
+.b-seat-cell.b-corridor { margin-left: 22px; }
+.b-seat { display: grid; place-items: center; width: 44px; height: 36px; padding: 0; font: inherit; font-size: 0.8rem;
+  color: var(--text); background: #fff; border: 1px solid #8a96a3; border-radius: 6px; }
+button.b-seat { cursor: pointer; }
+button.b-seat:hover:not(:disabled) { border-color: var(--primary); background: #e8f0fa; }
+button.b-seat:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.b-seat-business, .b-seat-first { border: 2px solid var(--warning); }
+.b-seat.is-taken { background: #d5dbe2; color: #5b6673; text-decoration: line-through; cursor: not-allowed; }
+.b-seat.is-selected, button.b-seat.is-selected:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+.b-seat.is-blocked { opacity: 0.4; cursor: not-allowed; }
+.b-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 0.9rem; }
+.b-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.b-legend .b-seat { width: 20px; height: 16px; border-radius: 4px; }
+
+@media (max-width: 800px) {
+  .b-columns { grid-template-columns: minmax(0, 1fr); }
+  .b-journey { flex-direction: column; }
+  .b-tab { padding: 0.5rem 0.7rem; font-size: 0.9rem; }
+}
