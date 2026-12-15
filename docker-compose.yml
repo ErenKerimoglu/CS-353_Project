@@ -1,0 +1,23 @@
+# Starts the MTTBMS database. The scripts in db/ are loaded automatically the first time
+# (schema.sql -> advanced.sql -> seed.sql -> seed_*.sql). Reset: docker compose down -v && docker compose up -d
+services:
+  db:
+    image: postgres:16
+    container_name: mttbms-db
+    environment:
+      POSTGRES_DB: mttbms
+      POSTGRES_USER: mttbms
+      POSTGRES_PASSWORD: mttbms
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db:/db:ro
+      - ./db/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mttbms -d mttbms"]
+      interval: 3s
+      retries: 20
+
+volumes:
+  pgdata:

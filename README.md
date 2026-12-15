@@ -1,72 +1,83 @@
-# CS-353 Database Systems — Project
+# MTTBMS – Multi-modal Travel Ticket Booking and Management System
 
-## Multi-modal Travel Ticket Booking and Management System (MTTBMS)
+CS 353 Database Systems – Fall 2026 – Group 4
+İsmet İnan · Eren Kerimoğlu · Ege Ural · Volkan Toprak Yıldızeli · Ahmet Fatih Öztürk
 
-**Course:** CS-353 Database Systems — Fall 2026  
-**Team:** Eren Kerimoğlu
+One web application to search, compare, book and manage **bus, train and flight** tickets.
+Customers book and manage trips, transportation companies publish routes, trips and prices, administrators
+approve companies and oversee the platform. Additional functionality: a company **loyalty program**.
 
----
-
-## Overview
-
-MTTBMS is a unified web-based platform that lets customers search, compare, book, and manage tickets across **bus, train, and airplane** services from a single interface. Transportation companies publish and manage their offerings; platform administrators oversee the ecosystem and generate analytical reports.
-
----
-
-## Key Features
-
-| Role | Capabilities |
+| Layer | Technology |
 |---|---|
-| **Customer** | Register, search trips, book & cancel tickets, seat selection, reviews, loyalty rewards |
-| **Transportation Company** | Manage fleet/routes/schedules, set pricing & discounts, define cancellation policies |
-| **Platform Admin** | Manage accounts, moderate content, generate platform-wide analytics |
-
-**Additional Functionality:** Company Loyalty Program with tiered rewards (Bronze/Silver/Gold), point earning/redemption, and full transaction ledger.
+| Database | PostgreSQL 16 (views, triggers, constraints in `db/`) |
+| Back end | Python 3.12 · Flask · psycopg 3 (raw parameterized SQL, no ORM) |
+| Front end | React 18 · Vite |
 
 ---
 
-## Repository Structure
+## Quick start
+
+Requirements: Docker (or a local PostgreSQL 16), Python 3.12+, Node.js 20+.
+
+```bash
+# 1) database  (loads db/schema.sql, advanced.sql, seed.sql, seed_*.sql on the first start)
+docker compose up -d
+
+# 2) back end   -> http://localhost:5000/api/health
+cd backend
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env                                     # Windows: copy .env.example .env
+python run.py
+
+# 3) front end  -> http://localhost:5173
+cd frontend
+npm install
+npm run dev
+```
+
+**Without Docker:** create a user `mttbms` (password `mttbms`, with CREATEDB) in your PostgreSQL and run
+`python reset_db.py` in `backend/` – it creates the database and loads all scripts.
+
+### Demo accounts (password `Demo1234!`)
+
+| E-mail | Role |
+|---|---|
+| admin@mttbms.com | Administrator |
+| ops@anadolubus.com | Company – Anadolu Bus |
+| ops@skyline.com | Company – Skyline Air |
+| jane@example.com · ali@example.com · zeynep@example.com | Customers |
+
+### Reset the data
+```bash
+docker compose down -v && docker compose up -d     # Docker
+python backend/reset_db.py                          # local PostgreSQL
+```
+
+### Tests
+```bash
+cd backend && pytest        # uses a separate database mttbms_test (dropped and re-created on every run)
+```
+
+---
+
+## Repository layout
 
 ```
-CS-353_Project/
-├── docs/                   # Design documents and ER diagrams
-│   ├── proposal.md         # Full project proposal
-│   └── er_diagram/         # E/R diagram source and exports
-├── db/                     # SQL scripts
-│   ├── schema.sql          # DDL — table definitions
-│   ├── triggers.sql        # Trigger definitions
-│   └── seed.sql            # Sample data
-├── backend/                # Application server (to be added)
-├── frontend/               # Web UI (to be added)
-└── README.md
+db/                  schema.sql · advanced.sql (views, triggers, constraints) · seed.sql · seed_<part>.sql · init.sh
+backend/
+  app/               Flask app: db.py (q, q1, tx) · auth.py · errors.py · validation.py · jobs.py
+  app/sql/           named SQL queries, one file per part
+  app/routes/        API endpoints (blueprints)
+  app/services/      loyalty service
+  tests/             pytest
+frontend/src/
+  api/ auth/ components/    shared code (Part A)
+  parts/a … parts/e/        pages of each part
+docs/
+  proposal_v2/ design/      earlier reports
+  implementation/           roadmap, contract, per-part task lists, INTERFACES.md
 ```
 
----
-
-## E/R Design Summary
-
-- **23 entities** — 5 weak entities, 2 ISA hierarchies (USER → CUSTOMER/ADMIN; VEHICLE → AIRCRAFT/TRAIN/BUS)
-- **1 ternary relationship** — WRITES (CUSTOMER, TRIP, REVIEW)
-- **1 aggregation** — ENROLLS (CUSTOMER ↔ LOYALTY_PROGRAM) as parent of POINT_TRANSACTION
-- **M:N relationships with attributes** — APPLIED_TO (discount + booking), ENROLLS
-
-See [`docs/proposal.md`](docs/proposal.md) for the full entity/relationship specification.
-
----
-
-## Tech Stack (planned)
-
-- **Database:** PostgreSQL
-- **Backend:** Python / Flask or Node.js / Express
-- **Frontend:** React or plain HTML/CSS/JS
-
----
-
-## Deliverables
-
-| Phase | Description | Status |
-|---|---|---|
-| Phase 1 | Project Proposal + E/R Diagram | ✅ Done |
-| Phase 2 | Relational Schema + Normalization | 🔲 Upcoming |
-| Phase 3 | Implementation + Queries/Triggers | 🔲 Upcoming |
-| Phase 4 | Final Report + Demo | 🔲 Upcoming |
+Team workflow: read `docs/implementation/00_CONTRACT.md` and `docs/implementation/INTERFACES.md`,
+then your own `PART_<X>_*.md`.

@@ -1,0 +1,4 @@
+-- =====================================================================
+-- Part B – named queries. One statement per "-- @id" block, parameters as :name.
+-- Ids must be unique across all files (the app refuses to start otherwise).
+-- =====================================================================

@@ -1,0 +1,94 @@
+/* Shared styles (Part A). Use these class names instead of inline colours so all pages look alike. */
+:root {
+  --bg: #f5f7fa; --surface: #ffffff; --text: #1f2933; --muted: #6b7785; --border: #dde3ea;
+  --primary: #1d4e89; --primary-hover: #163d6c; --danger: #b42318; --success: #16794a; --warning: #b26b00;
+  --radius: 8px; --shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text); background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--primary); }
+h1 { font-size: 1.5rem; margin: 0; }
+h2 { font-size: 1.15rem; margin: 0 0 0.75rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+
+/* layout */
+.topbar { display: flex; align-items: center; gap: 1.5rem; padding: 0 1.5rem; height: 56px;
+  background: var(--primary); color: #fff; }
+.topbar a { color: #fff; text-decoration: none; }
+.brand { font-weight: 700; letter-spacing: 0.04em; }
+.nav { display: flex; gap: 1rem; flex: 1; overflow-x: auto; }
+.nav a { opacity: 0.85; padding: 0.25rem 0; white-space: nowrap; }
+.nav a.active { opacity: 1; border-bottom: 2px solid #fff; }
+.userbox { display: flex; align-items: center; gap: 0.75rem; white-space: nowrap; }
+.userbox .btn-link { color: #fff; }
+.role-badge { font-size: 0.75rem; background: rgba(255,255,255,0.18); padding: 0.1rem 0.5rem; border-radius: 999px; }
+.content { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.page-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.page-actions { display: flex; gap: 0.5rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 1rem 1.25rem; margin-bottom: 1rem; }
+
+/* forms */
+.form { display: grid; gap: 0.9rem; }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.9rem; }
+.field { display: grid; gap: 0.3rem; }
+.field-label { font-size: 0.85rem; font-weight: 600; }
+.field input, .field select, .field textarea { font: inherit; padding: 0.5rem 0.6rem; border: 1px solid var(--border);
+  border-radius: 6px; background: #fff; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid #9db8dc; border-color: var(--primary); }
+.field-error input, .field-error select, .field-error textarea { border-color: var(--danger); }
+.field-msg { font-size: 0.8rem; color: var(--muted); }
+.field-msg.error { color: var(--danger); }
+
+/* buttons */
+.btn { font: inherit; border: 1px solid transparent; border-radius: 6px; padding: 0.5rem 1rem; cursor: pointer; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-secondary { background: #fff; color: var(--text); border-color: var(--border); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-link { background: none; color: var(--primary); padding: 0; }
+
+/* tables */
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.table { width: 100%; border-collapse: collapse; font-size: 0.925rem; }
+.table th { background: #eef2f6; font-weight: 600; }
+.table th, .table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); }
+.table tr:last-child td { border-bottom: none; }
+.table tr.clickable { cursor: pointer; }
+.table tr.clickable:hover { background: #f2f6fb; }
+.empty { padding: 2rem; text-align: center; color: var(--muted); background: var(--surface);
+  border: 1px dashed var(--border); border-radius: var(--radius); }
+
+/* banners */
+.banner { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+.banner-error { background: #fdecea; color: var(--danger); border: 1px solid #f5c2bd; }
+.banner-success { background: #e7f5ee; color: var(--success); border: 1px solid #b8e0cb; }
+.banner-info { background: #e8f0fa; color: var(--primary); border: 1px solid #c3d6ee; }
+.banner-warning { background: #fff4e0; color: var(--warning); border: 1px solid #f3d6a4; }
+.banner-close { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: inherit; }
+
+/* dialog */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(16, 24, 40, 0.45); display: grid; place-items: center; z-index: 50; }
+.modal { background: #fff; border-radius: 10px; padding: 1.25rem 1.5rem; width: min(560px, 92vw); max-height: 90vh; overflow: auto; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.25rem; }
+
+/* spinner */
+.spinner-wrap { display: flex; align-items: center; gap: 0.6rem; padding: 1.5rem; color: var(--muted); }
+.spinner { width: 18px; height: 18px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%;
+  animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* auth pages */
+.auth-card { max-width: 420px; margin: 3rem auto; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 2rem; box-shadow: var(--shadow); }
+.auth-card h1 { margin-bottom: 0.25rem; }
+
+/* seat map placeholder (Part B replaces the component) */
+.seatmap-placeholder { display: grid; grid-template-columns: repeat(4, 48px); gap: 6px; }
+.seat { height: 40px; border: 1px solid var(--border); border-radius: 6px; background: #fff; cursor: pointer; font-size: 0.8rem; }
+.seat.taken { background: #d5dbe2; color: #8a96a3; }
+.seat.selected { background: var(--primary); color: #fff; }

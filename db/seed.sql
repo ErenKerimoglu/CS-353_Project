@@ -1,13 +1,13 @@
 -- Small sample data used to test every query of the design report.
--- Passwords are bcrypt hashes in the real system; here a placeholder is used.
+-- All demo accounts use the password  Demo1234!  (bcrypt hash below).
 
 INSERT INTO app_user (email, password_hash, account_status) VALUES
- ('admin@mttbms.com',     '$2b$12$hashA', 'active'),   -- 1 admin
- ('ops@anadolubus.com',   '$2b$12$hashB', 'active'),   -- 2 company (bus)
- ('ops@skyline.com',      '$2b$12$hashC', 'active'),   -- 3 company (airline)
- ('jane@example.com',     '$2b$12$hashD', 'active'),   -- 4 customer
- ('ali@example.com',      '$2b$12$hashE', 'active'),   -- 5 customer
- ('zeynep@example.com',   '$2b$12$hashF', 'active');   -- 6 customer
+ ('admin@mttbms.com',     '$2b$12$8uYnZQSWLZuf/fZW2EtcX.Nbyd3C49Ggltcm8UkrpK8elcBQd9aLG', 'active'),   -- 1 admin
+ ('ops@anadolubus.com',   '$2b$12$8uYnZQSWLZuf/fZW2EtcX.Nbyd3C49Ggltcm8UkrpK8elcBQd9aLG', 'active'),   -- 2 company (bus)
+ ('ops@skyline.com',      '$2b$12$8uYnZQSWLZuf/fZW2EtcX.Nbyd3C49Ggltcm8UkrpK8elcBQd9aLG', 'active'),   -- 3 company (airline)
+ ('jane@example.com',     '$2b$12$8uYnZQSWLZuf/fZW2EtcX.Nbyd3C49Ggltcm8UkrpK8elcBQd9aLG', 'active'),   -- 4 customer
+ ('ali@example.com',      '$2b$12$8uYnZQSWLZuf/fZW2EtcX.Nbyd3C49Ggltcm8UkrpK8elcBQd9aLG', 'active'),   -- 5 customer
+ ('zeynep@example.com',   '$2b$12$8uYnZQSWLZuf/fZW2EtcX.Nbyd3C49Ggltcm8UkrpK8elcBQd9aLG', 'active');   -- 6 customer
 
 INSERT INTO admin VALUES (1, 'Ayse', 'Kaya', 3);
 INSERT INTO company (user_id, company_name, tax_number, street, city, country, website,
