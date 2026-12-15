@@ -23,7 +23,7 @@ Cross-part points (contract §4.7, §5.1) are used only through their fixed inte
 |---|---|---|
 | 1 | SQL file `c_booking.sql` + check every statement against the seed DB | done |
 | 2 | Pure rules module + unit tests | done |
-| 3 | Booking service: `POST /api/bookings/quote`, `POST /api/bookings` + tests | – |
+| 3 | Booking service: `POST /api/bookings/quote`, `POST /api/bookings` + tests | done |
 | 4 | Reservations: list, detail, refund preview, cancel + tests | – |
 | 5 | Waiting list: join, list, offers, leave, expire job + tests | – |
 | 6 | Front end base: `api.js`, fixtures, trip-data loader with fallback, routes/nav | – |
