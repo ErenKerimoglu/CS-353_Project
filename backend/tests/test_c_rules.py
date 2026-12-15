@@ -191,3 +191,6 @@ def test_assign_seats_not_enough_seats():
     with pytest.raises(ApiError) as e:
         assign_seats([None, None], ["1A"])
     assert code_of(e) == (409, "FARE_FULL") and e.value.hint == "join_waitlist"
+    with pytest.raises(ApiError) as e:
+        assign_seats([None], [], 1, "economy")
+    assert e.value.message == "Fare class economy of trip 1 is fully booked"      # same text as the trigger

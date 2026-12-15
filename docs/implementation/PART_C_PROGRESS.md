@@ -32,7 +32,7 @@ Cross-part points (contract §4.7, §5.1) are used only through their fixed inte
 | 6 | Front end base: `api.js`, fixtures, trip-data loader with fallback, helpers, styles | done |
 | 7 | Pages: `/bookings`, `/bookings/:id`, cancel dialog (+ routes/nav) | done |
 | 8 | Page: `/waitlist` (+ reusable `JoinWaitlistPanel`, `Countdown`) | done |
-| 9 | Page: `/book` (4 steps, error handling) | – |
+| 9 | Page: `/book` (4 steps, error handling; logic in `bookingState.js`) | done |
 | 10 | Report & manual section `docs/final/sections/c.md` | – |
 
 ## Design decisions (also for the report)
@@ -59,6 +59,13 @@ Cross-part points (contract §4.7, §5.1) are used only through their fixed inte
   otherwise unchanged.
 - **Offer countdown independent of time zones:** `my_waitlist` returns `offer_seconds_left`, computed by the
   database; the browser counts down from it instead of parsing `response_deadline`, which carries no time zone.
+- **`/book` keeps its logic outside React:** validation, seat toggling and the request body live in
+  `bookingState.js` (plain functions); every step is its own component (`BookTripStep`, `BookPassengersStep`,
+  `BookSeatsStep`, `BookPaymentStep`) and `BookPage` only holds the state and maps server errors to steps:
+  `SEAT_TAKEN` → seats step with fresh seat data, `FARE_FULL` → trip step with the waiting-list panel,
+  `INVALID_DISCOUNT` → code field, `INSUFFICIENT_POINTS` → under `<RedeemPoints/>`.
+- **`FARE_FULL` message equals the trigger's** ("Fare class economy of trip 1 is fully booked"), whether the
+  service or `trg_check_ticket` detects it.
 - **Cancellation is whole-booking only** (spec): the wireframe's "Cancel selected tickets only" button is not
   implemented; listed under limitations in the report.
 

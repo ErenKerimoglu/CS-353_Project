@@ -132,6 +132,7 @@ def test_full_fare_suggests_waiting_list(reset_db, as_customer, as_customer2):
     assert as_customer2.post("/api/bookings", json=booking(passengers=four)).status_code == 201
     r = as_customer.post("/api/bookings", json=booking())
     assert err(r) == (409, "FARE_FULL") and r.get_json()["error"]["hint"] == "join_waitlist"
+    assert r.get_json()["error"]["message"] == "Fare class economy of trip 1 is fully booked"
 
 
 def test_seat_of_wrong_class_is_rejected(reset_db, as_customer):

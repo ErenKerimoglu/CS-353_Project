@@ -298,10 +298,12 @@ def ticket_no(segment_no: int, passenger_index: int, passenger_count: int) -> in
     return (segment_no - 1) * passenger_count + passenger_index
 
 
-def assign_seats(requested: list[str | None], free: list[str]) -> list[str]:
+def assign_seats(requested: list[str | None], free: list[str], trip_id: int | None = None,
+                 fare_class: str | None = None) -> list[str]:
     """Give every passenger a seat: requested seats are kept (the database rejects taken ones),
     the others get the first free seats not requested by anyone in this booking.
-    Raises 409 FARE_FULL (hint join_waitlist) when there are not enough free seats."""
+    Raises 409 FARE_FULL (hint join_waitlist) when there are not enough free seats – with the same
+    message as trg_check_ticket ("Fare class economy of trip 1 is fully booked")."""
     wanted = {s for s in requested if s}
     pool = iter([s for s in free if s not in wanted])
     result = []
@@ -311,7 +313,8 @@ def assign_seats(requested: list[str | None], free: list[str]) -> list[str]:
             continue
         nxt = next(pool, None)
         if nxt is None:
-            raise ApiError(409, "FARE_FULL", "There are not enough free seats in this fare class.",
-                           "join_waitlist")
+            message = (f"Fare class {fare_class} of trip {trip_id} is fully booked" if trip_id and fare_class
+                       else "There are not enough free seats in this fare class")
+            raise ApiError(409, "FARE_FULL", message, "join_waitlist")
         result.append(nxt)
     return result

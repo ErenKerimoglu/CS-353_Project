@@ -34,6 +34,12 @@
 .c-book { display: grid; grid-template-columns: 1fr 300px; gap: 1rem; align-items: start; }
 @media (max-width: 860px) { .c-book { grid-template-columns: 1fr; } }
 .c-summary { position: sticky; top: 1rem; }
+.c-summary .c-kv { grid-template-columns: 1fr max-content; }
+.c-summary .c-kv dd { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* discount code: input grows, button keeps its size */
+.c-code { display: flex; gap: 0.75rem; align-items: start; }
+.c-code .field { flex: 1; }
+.c-code > button { margin-top: 1.55rem; }
 .c-actions { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 1rem; }
 
 /* countdown of a waiting-list offer */

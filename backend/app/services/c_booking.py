@@ -129,7 +129,7 @@ def _book(req: BookingRequest, customer_id: int, pnr: str) -> dict:
     seat_of = {}
     for s, info in zip(req.segments, infos):
         free = [r["seat_no"] for r in q("free_seats", trip_id=s.trip_id, fare_class=s.fare_class)]
-        chosen = assign_seats([p.seats[s.segment_no] for p in req.passengers], free)
+        chosen = assign_seats([p.seats[s.segment_no] for p in req.passengers], free, s.trip_id, s.fare_class)
         for i, seat in enumerate(chosen):
             seat_of[(s.segment_no, i)] = (info["vehicle_id"], seat)
     for ln in priced["lines"]:
