@@ -1,0 +1,51 @@
+/* Part C styles. Builds on the shared variables of src/styles.css; every class starts with "c-". */
+
+/* status badges */
+.c-badge { display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 0.1rem 0.55rem; border-radius: 999px; }
+.c-badge-success { background: #e7f5ee; color: var(--success); }
+.c-badge-info { background: #e8f0fa; color: var(--primary); }
+.c-badge-danger { background: #fdecea; color: var(--danger); }
+.c-badge-warning { background: #fff4e0; color: var(--warning); }
+.c-badge-muted { background: #eef2f6; color: var(--muted); }
+
+/* tabs */
+.c-tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; }
+.c-tab { font: inherit; background: none; border: none; padding: 0.55rem 0.9rem; cursor: pointer; color: var(--muted);
+  border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.c-tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+
+/* key–value summary lines */
+.c-kv { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.25rem; margin: 0; }
+.c-kv dt { color: var(--muted); }
+.c-kv dd { margin: 0; }
+.c-total { font-weight: 700; }
+
+/* section heading inside a card */
+.c-section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.5rem; }
+.c-section-head h2 { margin: 0; }
+
+/* booking stepper */
+.c-steps { display: flex; gap: 0.5rem; list-style: none; padding: 0; margin: 0 0 1rem; flex-wrap: wrap; }
+.c-steps li { padding: 0.35rem 0.8rem; border-radius: 999px; background: #eef2f6; color: var(--muted); font-size: 0.875rem; }
+.c-steps li.active { background: var(--primary); color: #fff; }
+.c-steps li.done { background: #e7f5ee; color: var(--success); }
+
+/* booking page layout: steps on the left, price summary on the right */
+.c-book { display: grid; grid-template-columns: 1fr 300px; gap: 1rem; align-items: start; }
+@media (max-width: 860px) { .c-book { grid-template-columns: 1fr; } }
+.c-summary { position: sticky; top: 1rem; }
+.c-summary .c-kv { grid-template-columns: 1fr max-content; }
+.c-summary .c-kv dd { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* discount code: input grows, button keeps its size */
+.c-code { display: flex; gap: 0.75rem; align-items: start; }
+.c-code .field { flex: 1; }
+.c-code > button { margin-top: 1.55rem; }
+.c-actions { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 1rem; }
+
+/* countdown of a waiting-list offer */
+.c-countdown { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--success); }
+.c-countdown.urgent { color: var(--danger); }
+
+/* refund table in the cancel dialog: numbers stay on one line, only the ticket column wraps */
+.c-refund th, .c-refund td { white-space: nowrap; padding: 0.5rem 0.55rem; }
+.c-refund .c-wrap { white-space: normal; }
