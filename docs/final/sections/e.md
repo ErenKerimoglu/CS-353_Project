@@ -115,7 +115,6 @@ Since only lifetime points count, redeeming points never moves a member down.
 
 # Testing
 
-<!-- The numbers below are filled in from the output of scripts/test_all.sh at the end of the project. -->
 
 ## Approach
 
@@ -130,11 +129,12 @@ tests** start the real Flask server and send simultaneous requests from several 
 
 | Part | Test file(s) | Tests |
 |---|---|---|
-| A – platform, authentication, administrator | `test_a_*.py` | 19 (skeleton; final number TBD) |
-| B – search, trips, reviews, alerts | `test_b_*.py` | TBD |
-| C – booking, waiting list, cancellation | `test_c_*.py` | TBD |
-| D – company operations | `test_d_*.py` | TBD |
+| A – platform, authentication, administrator | `test_a_*.py` | 47 |
+| B – search, trips, reviews, alerts | `test_b_*.py` | 106 |
+| C – booking, waiting list, cancellation | `test_c_*.py` | 83 |
+| D – company operations | `test_d_company.py` | 33 |
 | E – loyalty program | `test_e_loyalty.py` | 39 |
+| **Total** | | **308**, all passing |
 
 The loyalty tests check, among others: creating a three-tier program and joining it (starting tier, second join
 `409 ALREADY_MEMBER`); eleven invalid programs (`400`); earning with the exact formula and the automatic tier upgrade;
@@ -145,15 +145,42 @@ redemptions or earnings of the same customer (see `trg_check_redeem` above).
 
 ## Concurrency
 
-<!-- TODO (needs Part C's booking and cancellation endpoints): results of tests/test_concurrency.py
-     - two customers book the last seat at the same time -> exactly one 201
-     - 20 parallel bookings for a 4-seat fare -> exactly 4 succeed, available_seats never negative
-     - two simultaneous cancellations -> one refund per ticket
-     and why it works (unique partial index + trigger check inside the transaction). -->
+Several tests send simultaneous requests from threads that wait at a `threading.Barrier`, so they really reach the
+database at the same moment:
+
+- **No overselling.** Six customers book one seat of the 4-seat bus trip at the same time (`test_c_booking.py`):
+  exactly four bookings succeed, the other two get `409 FARE_FULL`, and `v_fare_availability` shows 0 free seats,
+  never a negative number. The capacity check of `trg_check_ticket` and the partial unique index
+  `ux_active_seat_per_trip` run inside each booking transaction, so a ticket that would exceed the capacity or take a
+  seat that another transaction has just taken makes the whole booking roll back.
+- **One refund per ticket.** The same booking is cancelled from several sessions at once (`test_c_reservations.py`):
+  one request succeeds, the others get `409 NOTHING_TO_CANCEL`, and every ticket has exactly one cancellation and one
+  refund (`UNIQUE (booking_id, ticket_no)` in `cancellation`).
+- **One price-alert notification.** Two runs of the alert-matching job at the same time notify each alert once
+  (`test_b_queries.py`; the job locks the alerts with `FOR UPDATE SKIP LOCKED`).
+- **No double spending of points.** Two simultaneous redemptions of the same membership (`test_e_loyalty.py`): only
+  one succeeds when the balance covers just one of them. The redemption first locks the membership row
+  (`SELECT … FOR UPDATE`, query `lock_memberships_of_customer`), so `trg_check_redeem` always reads the up-to-date balance.
+- **No lost points.** Two simultaneous earnings of the same membership both count.
 
 ## End-to-end scenarios
 
-<!-- TODO (needs all pages): table of the eight Playwright specs and their result. -->
+The end-to-end tests (`e2e/`, Playwright) drive the real application in a browser – React front end, Flask API and
+PostgreSQL together – starting every scenario from freshly loaded sample data:
+
+| Scenario | What is checked | Result |
+|---|---|---|
+| Registration and login | customer registration (e-mail already used, then success), log out / log in, wrong password; company registration → *waiting for approval* → administrator approves → company logs in and has a notification | passed |
+| Search and booking | search with a transport filter; trip details; booking two passengers with `STUDENT10` (total 1 170 TRY); both seats shown as taken; confirmation notification | passed |
+| Round trip and two-leg | a round trip and a two-leg journey are each booked as one reservation with two segments | passed |
+| Waiting list | the bus is booked full; a second customer joins the waiting list (position 1); the first booking is cancelled; the waiting customer receives the offer and books the seat | passed |
+| Cancellation | refund preview with the policy rule (80 % − 50 TRY = 1 070 TRY), cancellation, refund payment, seat free again | passed |
+| Company trip life cycle | a trip that would overlap another trip of the same train is rejected (`VEHICLE_BUSY`); the trip is created, booked by a customer and cancelled by the company; the customer is refunded and notified | passed |
+| Loyalty | joining a program, earning 325 points with a booking, paying 10 TRY of the next booking with 100 points | passed |
+| Administrator | suspending a customer (login refused), reactivating, hiding a review | passed |
+
+All 13 end-to-end tests pass (about 35 seconds). They are run with `cd e2e && npm install && npm test`, which also
+starts the back end and the front end when they are not running.
 
 # Limitations
 

@@ -1,5 +1,5 @@
 <!--
-Part D – transportation company operations (written by İsmet İnan)
+Part D – transportation company operations (Volkan Toprak Yıldızeli)
 Write Markdown only; the build converts it to LaTeX (see docs/final/README.md).
 -->
 

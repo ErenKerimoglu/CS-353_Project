@@ -16,4 +16,4 @@ if __name__ == "__main__":
     key = "TEST_DATABASE_URL" if "--test" in sys.argv else "DATABASE_URL"
     url = os.environ.get(key, "postgresql://mttbms:mttbms@localhost:5432/mttbms")
     recreate_database(url)
-    print(f"database re-created: {url.rsplit('/', 1)[-1]}")
+    print(f"database reset: {url.rsplit('/', 1)[-1]}")

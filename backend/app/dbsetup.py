@@ -1,4 +1,5 @@
-"""Create a database (time zone Europe/Istanbul) and load db/schema.sql, advanced.sql, seed.sql and seed_*.sql (same order as db/init.sh)."""
+"""Create the database if needed and (re)load db/schema.sql, advanced.sql, seed.sql and seed_*.sql
+(same order as db/init.sh). The database time zone is Europe/Istanbul."""
 from pathlib import Path
 
 import psycopg
@@ -14,20 +15,24 @@ def script_files():
 
 
 def recreate_database(url: str):
-    """Drop the database of `url` (if it exists), create it again and load all scripts."""
+    """Reset the database of `url` to the sample data.
+
+    An existing database is not dropped: its schema `public` is dropped and created again. This keeps the
+    connections of a running server alive (the next request simply sees the new data), which matters for the
+    end-to-end tests that reset the data while Flask is running.
+    """
     info = psycopg.conninfo.conninfo_to_dict(url)
     dbname = info["dbname"]
     admin_url = psycopg.conninfo.make_conninfo(url, dbname="postgres")
     with psycopg.connect(admin_url, autocommit=True) as conn:
-        # close other client sessions (e.g. a running dev server); autovacuum workers are left alone –
-        # DROP DATABASE stops them itself, and a non-superuser may not terminate them
-        conn.execute("SELECT pg_terminate_backend(pid) FROM pg_stat_activity "
-                     "WHERE datname = %s AND pid <> pg_backend_pid() AND backend_type = 'client backend'", [dbname])
-        conn.execute(sql.SQL("DROP DATABASE IF EXISTS {}").format(sql.Identifier(dbname)))
-        conn.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(dbname)))
+        exists = conn.execute("SELECT 1 FROM pg_database WHERE datname = %s", [dbname]).fetchone()
+        if not exists:
+            conn.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(dbname)))
         # trip times are Turkish local time: CURRENT_DATE / CURRENT_TIMESTAMP must use the same zone
         conn.execute(sql.SQL("ALTER DATABASE {} SET timezone TO 'Europe/Istanbul'").format(sql.Identifier(dbname)))
     with psycopg.connect(url, autocommit=True) as conn:
+        conn.execute("SET timezone TO 'Europe/Istanbul'")
+        conn.execute("DROP SCHEMA IF EXISTS public CASCADE; CREATE SCHEMA public;")
         for f in script_files():
             # no parameters -> sent with the simple query protocol, so a file may contain many statements
             conn.execute(f.read_text(encoding="utf-8"))
