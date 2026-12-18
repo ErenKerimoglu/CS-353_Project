@@ -31,13 +31,21 @@ h2 { font-size: 1.15rem; margin: 0 0 0.75rem; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   box-shadow: var(--shadow); padding: 1rem 1.25rem; margin-bottom: 1rem; }
 
+/* notification bell (nav bar) */
+.bell { position: relative; color: #fff; text-decoration: none; font-size: 1.1rem; line-height: 1; }
+.bell .count { position: absolute; top: -7px; right: -10px; background: #e5484d; color: #fff; border-radius: 999px;
+  font-size: 0.7rem; padding: 0.05rem 0.35rem; font-weight: 700; }
+.username-link { color: #fff; text-decoration: none; }
+.username-link:hover { text-decoration: underline; }
+
 /* forms */
 .form { display: grid; gap: 0.9rem; }
 .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.9rem; }
-.field { display: grid; gap: 0.3rem; }
+.field { display: grid; gap: 0.3rem; min-width: 0; }
 .field-label { font-size: 0.85rem; font-weight: 600; }
 .field input, .field select, .field textarea { font: inherit; padding: 0.5rem 0.6rem; border: 1px solid var(--border);
-  border-radius: 6px; background: #fff; }
+  border-radius: 6px; background: #fff; width: 100%; min-width: 0; }
+.field input:disabled { background: #f2f4f7; color: var(--muted); }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid #9db8dc; border-color: var(--primary); }
 .field-error input, .field-error select, .field-error textarea { border-color: var(--danger); }
 .field-msg { font-size: 0.8rem; color: var(--muted); }

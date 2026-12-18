@@ -49,7 +49,7 @@ def test_logout(as_customer):
     assert as_customer.get("/api/auth/me").status_code == 401
 
 
-def test_suspended_user_is_logged_out(reset_db, as_customer2, client, sql):
+def test_suspended_user_is_logged_out(isolated_db, as_customer2, client, sql):
     sql("UPDATE app_user SET account_status = 'suspended' WHERE email = 'ali@example.com'")
     assert as_customer2.get("/api/auth/me").status_code == 401
     r = client.post("/api/auth/login", json={"email": "ali@example.com", "password": "Demo1234!"})
@@ -107,7 +107,7 @@ def test_error_vehicle_busy(app):
     assert r[:2] == (409, "VEHICLE_BUSY")
 
 
-def test_error_fare_full_has_hint(reset_db, app, sql):
+def test_error_fare_full_has_hint(isolated_db, app, sql):
     # bus trip 1 has 4 economy seats -> fill them, the 5th ticket is rejected by trg_check_ticket
     sql("INSERT INTO booking (customer_id, pnr_code, booking_status) VALUES (6, 'TFULL1', 'confirmed')")
     sql("""INSERT INTO ticket (booking_id, ticket_no, trip_id, fare_class, seat_vehicle_id, seat_no,
@@ -121,7 +121,7 @@ def test_error_fare_full_has_hint(reset_db, app, sql):
     assert r == (409, "FARE_FULL", r[2], "join_waitlist")
 
 
-def test_error_seat_taken(reset_db, app, sql):
+def test_error_seat_taken(isolated_db, app, sql):
     sql("INSERT INTO booking (customer_id, pnr_code, booking_status) VALUES (6, 'TSEAT1', 'confirmed')")
     sql("""INSERT INTO ticket (booking_id, ticket_no, trip_id, fare_class, seat_vehicle_id, seat_no,
                                passenger_first_name, passenger_last_name, passenger_birth_date, price_paid)

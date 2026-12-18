@@ -1,0 +1,33 @@
+/* Part A pages */
+.a-wide { max-width: 640px; }
+.a-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+.a-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.a-tabs { display: flex; gap: 0.25rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.a-tabs button { font: inherit; background: none; border: none; padding: 0.55rem 0.9rem; cursor: pointer;
+  color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.a-tabs button.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+.a-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
+.a-stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem; }
+.a-stat .v { font-size: 1.5rem; font-weight: 700; }
+.a-stat .l { color: var(--muted); font-size: 0.85rem; }
+.a-stat.warn .v { color: var(--warning); }
+.a-chip { display: inline-block; font-size: 0.78rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: #eef2f6; }
+.a-chip.active, .a-chip.approved { background: #e7f5ee; color: var(--success); }
+.a-chip.pending { background: #fff4e0; color: var(--warning); }
+.a-chip.suspended, .a-chip.rejected, .a-chip.hidden { background: #fdecea; color: var(--danger); }
+.a-phones { list-style: none; padding: 0; margin: 0 0 0.75rem; display: grid; gap: 0.4rem; }
+.a-phones li { display: flex; justify-content: space-between; align-items: center; padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border); border-radius: 6px; }
+.a-inline { display: flex; gap: 0.5rem; align-items: flex-end; }
+.a-inline .field { flex: 1; }
+.a-notif { display: flex; gap: 0.75rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+.a-notif:last-child { border-bottom: none; }
+.a-notif.unread { background: #f2f6fb; }
+.a-notif.unread .t { font-weight: 700; }
+.a-notif .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 0.45rem; flex: none; background: transparent; }
+.a-notif.unread .dot { background: var(--primary); }
+.a-notif .body { flex: 1; }
+.a-notif .meta { color: var(--muted); font-size: 0.8rem; margin-top: 0.2rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.a-list { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.a-review { display: grid; gap: 0.35rem; }
+.a-stars { color: #d49b00; letter-spacing: 1px; }

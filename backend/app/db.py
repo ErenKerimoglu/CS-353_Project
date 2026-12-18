@@ -25,7 +25,9 @@ def init_pool(url: str):
     global _pool
     if _pool is not None:
         _pool.close()
-    _pool = ConnectionPool(url, min_size=1, max_size=10, open=True,
+    # check=: a connection that died (e.g. the database was reset while the server runs) is replaced
+    # before it is handed to a request instead of failing that request
+    _pool = ConnectionPool(url, min_size=1, max_size=10, open=True, check=ConnectionPool.check_connection,
                            kwargs={"autocommit": True, "row_factory": dict_row})
 
 

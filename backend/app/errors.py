@@ -32,6 +32,9 @@ CONSTRAINT_ERRORS = {
     "membership_customer_id_program_id_key": (409, "ALREADY_MEMBER", "You are already a member of this program."),
     "review_customer_id_trip_id_key": (409, "ALREADY_REVIEWED", "You have already reviewed this trip."),
     "ex_vehicle_no_overlap": (409, "VEHICLE_BUSY", "This vehicle already operates another trip at that time."),
+    "company_company_name_key": (409, "DUPLICATE", "A company with this name is already registered."),
+    "company_tax_number_key": (409, "DUPLICATE", "A company with this tax number is already registered."),
+    "user_phone_pkey": (409, "DUPLICATE", "This phone number is already on your account."),
 }
 
 

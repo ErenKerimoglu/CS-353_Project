@@ -13,6 +13,7 @@ Fixtures
     as_company2    client logged in as ops@skyline.com     (user_id 3, Skyline Air)
     as_admin       client logged in as admin@mttbms.com    (user_id 1)
     reset_db       re-create the test database before this test
+    isolated_db    re-create it before AND after this test (use when your test leaves data others could trip on)
     sql(text, params=None) -> list[dict]   run raw SQL on the test database (for setup and checks)
 """
 import os
@@ -45,6 +46,14 @@ def app():
 
 @pytest.fixture
 def reset_db(app):
+    appdb.close_pool()
+    recreate_database(TEST_DB_URL)
+    appdb.init_pool(TEST_DB_URL)
+
+
+@pytest.fixture
+def isolated_db(reset_db):
+    yield
     appdb.close_pool()
     recreate_database(TEST_DB_URL)
     appdb.init_pool(TEST_DB_URL)

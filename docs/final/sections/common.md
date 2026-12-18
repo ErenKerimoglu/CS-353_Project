@@ -118,6 +118,8 @@ fires it and what it changes, with the state before and after.
 3. **Front end.** In `frontend/`: `npm install`, then `npm run dev` (<http://localhost:5173>).
 
 **Resetting the data:** `docker compose down -v && docker compose up -d`, or `python backend/reset_db.py`.
+**Time zone:** the database runs in `Europe/Istanbul` (set by `db/init.sh` and `reset_db.py`), because trip times are
+Turkish local time.
 **Configuration:** `backend/.env` holds `DATABASE_URL`, `TEST_DATABASE_URL` and `SECRET_KEY`.
 **Tests:** `cd backend && pytest` (uses a separate database `mttbms_test` that is re-created for every run).
 

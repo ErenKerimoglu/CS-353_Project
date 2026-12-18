@@ -10,54 +10,54 @@ Your first task (A0) unblocks the others, so do it first and merge it within **1
 ## A0. Skeleton (merge first)
 
 ### A0.1 Docker & database
-- [ ] `docker-compose.yml`: service `db` = `postgres:16`, env `POSTGRES_DB=mttbms`, `POSTGRES_USER=mttbms`,
+- [x] `docker-compose.yml`: service `db` = `postgres:16`, env `POSTGRES_DB=mttbms`, `POSTGRES_USER=mttbms`,
       `POSTGRES_PASSWORD=mttbms`, port `5432:5432`, volume `pgdata`, mounts `./db:/db:ro` and
       `./db/init.sh:/docker-entrypoint-initdb.d/init.sh`.
-- [ ] `db/init.sh`: `psql -v ON_ERROR_STOP=1` on `/db/schema.sql`, `/db/advanced.sql`, `/db/seed.sql`, then every
+- [x] `db/init.sh`: `psql -v ON_ERROR_STOP=1` on `/db/schema.sql`, `/db/advanced.sql`, `/db/seed.sql`, then every
       `/db/seed_*.sql` in alphabetical order.
-- [ ] `seed.sql`: replace the six placeholder hashes `$2b$12$hashA…F` with one real bcrypt hash of `Demo1234!`
+- [x] `seed.sql`: replace the six placeholder hashes `$2b$12$hashA…F` with one real bcrypt hash of `Demo1234!`
       (generate once with `python -c "import bcrypt;print(bcrypt.hashpw(b'Demo1234!',bcrypt.gensalt(12)).decode())"`).
-- [ ] Check `docker compose up -d` builds the database without errors.
+- [x] Check `docker compose up -d` builds the database without errors.
 
 ### A0.2 Back-end skeleton (`backend/`)
-- [ ] `requirements.txt`: `flask>=3`, `psycopg[binary,pool]>=3.1`, `bcrypt`, `python-dotenv`, `pytest`, `requests`.
-- [ ] `.env.example`: `DATABASE_URL=postgresql://mttbms:mttbms@localhost:5432/mttbms`, `SECRET_KEY=change-me`.
-- [ ] `run.py`: `create_app().run(port=5000, debug=True)`.
-- [ ] `app/queries.py`: at start-up read every `app/sql/*.sql`, split on `^-- @(\w+)`, drop comment-only lines,
+- [x] `requirements.txt`: `flask>=3`, `psycopg[binary,pool]>=3.1`, `bcrypt`, `python-dotenv`, `pytest`, `requests`.
+- [x] `.env.example`: `DATABASE_URL=postgresql://mttbms:mttbms@localhost:5432/mttbms`, `SECRET_KEY=change-me`.
+- [x] `run.py`: `create_app().run(port=5000, debug=True)`.
+- [x] `app/queries.py`: at start-up read every `app/sql/*.sql`, split on `^-- @(\w+)`, drop comment-only lines,
       convert `:name` → `%(name)s` with regex `(?<![:\w]):(\w+)` (so `::date` is untouched), store in a dict;
       **fail at start-up** if an id appears twice.
-- [ ] `app/db.py`: `ConnectionPool(DATABASE_URL)`; `q(id, **params)` → list of dicts (`row_factory=dict_row`),
+- [x] `app/db.py`: `ConnectionPool(DATABASE_URL)`; `q(id, **params)` → list of dicts (`row_factory=dict_row`),
       `q1()` → first row or `None`, `tx()` context manager (nested `tx()` inside `tx()` just joins).
       Connection is taken per request (`flask.g`) and returned in `teardown_appcontext`.
-- [ ] `app/jsonutil.py`: Flask JSON provider: `Decimal`→float, `date/datetime`→ISO, `timedelta`→int minutes.
-- [ ] `app/errors.py`: `class ApiError(Exception)(status, code, message, hint=None)` + error handlers implementing
+- [x] `app/jsonutil.py`: Flask JSON provider: `Decimal`→float, `date/datetime`→ISO, `timedelta`→int minutes.
+- [x] `app/errors.py`: `class ApiError(Exception)(status, code, message, hint=None)` + error handlers implementing
       **every row** of contract §4.5 (use `e.diag.constraint_name`, `e.diag.message_hint`, `e.diag.message_primary`
       of `psycopg.errors.UniqueViolation`, `ExclusionViolation`, `CheckViolation`, `ForeignKeyViolation`,
       `RaiseException`). Unknown errors → 500 `INTERNAL` (log the traceback, never send it).
-- [ ] `app/auth.py`: `login_required`, `role(*roles)`, `current_user()` as in contract §4.3.
-- [ ] `app/jobs.py`: `register_job(fn, every_minutes=1)`; started in `create_app()` unless `app.testing`.
-- [ ] `app/services/loyalty.py`: the three **stub** functions with the exact signatures of contract §4.7.
-- [ ] `app/__init__.py`: `create_app()` loads config, queries, JSON provider, errors; registers blueprints
+- [x] `app/auth.py`: `login_required`, `role(*roles)`, `current_user()` as in contract §4.3.
+- [x] `app/jobs.py`: `register_job(fn, every_minutes=1)`; started in `create_app()` unless `app.testing`.
+- [x] `app/services/loyalty.py`: the three **stub** functions with the exact signatures of contract §4.7.
+- [x] `app/__init__.py`: `create_app()` loads config, queries, JSON provider, errors; registers blueprints
       `auth, account, notifications, admin, search, trips, reviews, alerts, bookings, waitlist, company, loyalty`
       (create each `app/routes/<name>.py` as an empty `Blueprint` with `url_prefix="/api"` for the other parts).
-- [ ] Empty files `app/sql/b_search.sql`, `c_booking.sql`, `d_company.sql`, `e_loyalty.sql`.
-- [ ] `GET /api/health` → `{"status":"ok","db":true}` (runs `SELECT 1`).
-- [ ] `tests/conftest.py`: before the test session, drop & recreate a database `mttbms_test` and run the same
+- [x] Empty files `app/sql/b_search.sql`, `c_booking.sql`, `d_company.sql`, `e_loyalty.sql`.
+- [x] `GET /api/health` → `{"status":"ok","db":true}` (runs `SELECT 1`).
+- [x] `tests/conftest.py`: before the test session, drop & recreate a database `mttbms_test` and run the same
       scripts as `init.sh`; fixtures `client` (Flask test client), `login(client, email)` helper (password
       `Demo1234!`), `as_customer`, `as_company`, `as_admin` (logged-in clients for jane / Anadolu Bus / admin),
       and `reset_db` fixture (function-scoped, recreate the DB) for tests that need a clean state.
 
 ### A0.3 Front-end skeleton (`frontend/`)
-- [ ] Vite React app; `vite.config.js` proxy `/api` → `http://localhost:5000`.
-- [ ] `src/api/client.js`, `src/api/format.js` (`formatTRY`, `formatDateTime`, `formatDate`, `formatMinutes`).
-- [ ] `src/auth/AuthContext.jsx`: on load calls `GET /api/auth/me`; `useAuth()`; `RequireRole`.
-- [ ] `src/components/`: `Layout` (nav bar with items from all parts' `navItems` filtered by role, user name,
+- [x] Vite React app; `vite.config.js` proxy `/api` → `http://localhost:5000`.
+- [x] `src/api/client.js`, `src/api/format.js` (`formatTRY`, `formatDateTime`, `formatDate`, `formatMinutes`).
+- [x] `src/auth/AuthContext.jsx`: on load calls `GET /api/auth/me`; `useAuth()`; `RequireRole`.
+- [x] `src/components/`: `Layout` (nav bar with items from all parts' `navItems` filtered by role, user name,
       notification bell with unread count, logout), `Page`, `FormField`, `Button`, `DataTable`, `ErrorBanner`,
       `ConfirmDialog`, `Spinner`.
-- [ ] `src/App.jsx`: router combining `routes` of `src/parts/a…e/routes.jsx`; `/` redirects by role
+- [x] `src/App.jsx`: router combining `routes` of `src/parts/a…e/routes.jsx`; `/` redirects by role
       (customer → `/search`, company → `/company`, admin → `/admin`, guest → `/login`).
-- [ ] Stub `routes.jsx` (empty arrays) in `src/parts/b…e/`, stub `src/parts/e/RedeemPoints.jsx` (returns `null`), stub `src/parts/b/SeatMap.jsx` (simple grid of buttons with the props of Part B §4).
-- [ ] `README.md` (root): how to run – `docker compose up -d`, `cd backend && pip install -r requirements.txt && python run.py`,
+- [x] Stub `routes.jsx` (empty arrays) in `src/parts/b…e/`, stub `src/parts/e/RedeemPoints.jsx` (returns `null`), stub `src/parts/b/SeatMap.jsx` (simple grid of buttons with the props of Part B §4).
+- [x] `README.md` (root): how to run – `docker compose up -d`, `cd backend && pip install -r requirements.txt && python run.py`,
       `cd frontend && npm i && npm run dev`, demo accounts, how to run tests.
 
 **A0 done when:** a fresh clone runs with the README commands, `/api/health` is ok, the empty app opens.

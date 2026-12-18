@@ -8,6 +8,8 @@ services:
       POSTGRES_DB: mttbms
       POSTGRES_USER: mttbms
       POSTGRES_PASSWORD: mttbms
+      TZ: Europe/Istanbul
+      PGTZ: Europe/Istanbul
     ports:
       - "5432:5432"
     volumes:

@@ -76,6 +76,17 @@ Database errors are converted automatically (`SEAT_TAKEN`, `EMAIL_TAKEN`, `ALREA
 Return `jsonify(...)`. Lists as `{"items": rows}`, created → `jsonify({...}), 201`.
 `Decimal` → number, dates → ISO strings, `INTERVAL` → **integer minutes** (name such keys `..._min`).
 
+### Notifications (Part A)
+Plain notification for any user: `q1("insert_notification", user_id=..., title="...", message="...")` → `{notification_id}`.
+They appear on `/notifications` and in the bell. Notifications created by triggers (booking, cancellation, alert,
+waiting list) are shown with a link to the related page automatically. After marking notifications read in your own
+page, call `notifyUnreadChanged()` from `src/components/NotificationBell.jsx` to refresh the bell.
+
+### Account (Part A)
+`GET /api/account` → profile of the logged-in user: `role, email, first_name, last_name, date_of_birth, gender,
+nationality` (customer) / `company_name, tax_number, street, city, country, website, approval_status` (company) /
+`admin_level` (admin), plus `phones: [...]`.
+
 ### `app.jobs`
 `register_job(fn, every_minutes=1)` – call at module level in your routes file. The function runs inside app
 context and its own `tx()`. Not started in tests (call the function directly there).
@@ -97,6 +108,7 @@ Name your file `tests/test_<part letter>_<topic>.py` (e.g. `test_c_booking.py`).
 | `as_admin` | admin (id 1) |
 | `login(email)` | new client logged in as any user |
 | `reset_db` | re-creates the test DB before the test (use when your test changes data others rely on) |
+| `isolated_db` | re-creates it before **and after** the test – use it when your test leaves rows behind that could break later test files |
 | `sql(text, params=None)` | raw SQL on the test DB for setup / assertions → `list[dict]` |
 
 ```python
@@ -124,6 +136,8 @@ export const navItems = [
 ];
 ```
 Roles in `navItems`: `"guest"` (not logged in), `"customer"`, `"company"`, `"admin"` or an array.
+Add `end: true` to an item that should only be highlighted on exactly its path (e.g. `/company` when
+`/company/trips` has its own item).
 `/` already redirects: customer → `/search`, company → `/company`, admin → `/admin`, guest → `/login`.
 
 ### `src/api/client.js`
