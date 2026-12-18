@@ -1,0 +1,43 @@
+/* Part D – company pages */
+.d-tabs { display: flex; gap: 0.25rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.d-tabs button { font: inherit; background: none; border: none; padding: 0.55rem 0.9rem; cursor: pointer;
+  color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.d-tabs button.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+.d-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
+.d-stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem; }
+.d-stat .v { font-size: 1.45rem; font-weight: 700; }
+.d-stat .l { color: var(--muted); font-size: 0.85rem; }
+.d-occ { display: flex; align-items: center; gap: 0.5rem; min-width: 120px; }
+.d-occ-bar { flex: 1; height: 8px; background: #e6ebf1; border-radius: 99px; overflow: hidden; }
+.d-occ-bar span { display: block; height: 100%; background: var(--primary); }
+.d-chip { display: inline-block; font-size: 0.78rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: #eef2f6; }
+.d-chip.scheduled, .d-chip.active { background: #e7f5ee; color: var(--success); }
+.d-chip.delayed, .d-chip.upcoming { background: #fff4e0; color: var(--warning); }
+.d-chip.cancelled, .d-chip.expired { background: #fdecea; color: var(--danger); }
+.d-row { display: flex; gap: 0.5rem; align-items: flex-end; flex-wrap: wrap; }
+.d-row > .field { flex: 1; min-width: 120px; }
+.d-list { display: grid; gap: 0.5rem; margin-bottom: 0.75rem; }
+.d-item { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; align-items: end; padding: 0.6rem;
+  border: 1px solid var(--border); border-radius: 6px; background: #fafbfd; }
+.d-item .d-row { margin: 0; }
+.d-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.d-tag { background: #e8f0fa; color: var(--primary); border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.82rem; }
+.d-tag button { background: none; border: none; color: inherit; cursor: pointer; padding: 0 0 0 0.3rem; }
+.d-seatgrid { display: grid; gap: 4px; padding: 0.75rem; background: #fafbfd; border: 1px solid var(--border);
+  border-radius: 8px; width: max-content; max-width: 100%; overflow: auto; }
+.d-seatrow { display: flex; gap: 4px; align-items: center; }
+.d-seatrow .rowno { width: 24px; font-size: 0.75rem; color: var(--muted); text-align: right; margin-right: 4px; }
+.d-seat { width: 30px; height: 26px; border-radius: 5px; font-size: 0.68rem; display: grid; place-items: center;
+  background: #fff; border: 1px solid var(--border); }
+.d-seat.business { background: #e8f0fa; border-color: #9db8dc; }
+.d-seat.first { background: #fff4e0; border-color: #f3d6a4; }
+.d-aisle { width: 14px; }
+.d-legend { display: flex; gap: 1rem; font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
+.d-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1rem; }
+@media (max-width: 860px) { .d-split { grid-template-columns: 1fr; } }
+.d-kv { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; margin: 0; }
+.d-kv dt { color: var(--muted); }
+.d-kv dd { margin: 0; }
+.d-inline-price { display: flex; gap: 0.4rem; align-items: center; }
+.d-inline-price input { width: 110px; font: inherit; padding: 0.3rem 0.45rem; border: 1px solid var(--border); border-radius: 6px; }
+.d-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }

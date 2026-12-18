@@ -43,7 +43,7 @@ def test_company_registration_and_approval_flow(isolated_db, client, as_admin, s
     assert err(client.post("/api/auth/login", json=login)) == (403, "ACCOUNT_PENDING")
 
     pending = as_admin.get("/api/admin/companies?status=pending").get_json()["items"]
-    assert [c["company_name"] for c in pending] == ["Ege Express Test"]
+    assert "Ege Express Test" in [c["company_name"] for c in pending]       # seeds may add other pending ones
     assert as_admin.post(f"/api/admin/companies/{cid}/approve").status_code == 200
     assert as_admin.post(f"/api/admin/companies/{cid}/approve").status_code == 404   # no longer pending
 

@@ -130,6 +130,8 @@ Turkish local time.
 | admin@mttbms.com | Administrator |
 | ops@anadolubus.com | Company – Anadolu Bus |
 | ops@skyline.com | Company – Skyline Air |
+| ops@railexpress.com | Company – Rail Express (train) |
+| info@egeexpress.com | Company – Ege Express, waiting for approval |
 | jane@example.com, ali@example.com, zeynep@example.com | Customers |
 
 # AI note

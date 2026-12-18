@@ -16,12 +16,12 @@ them carefully and keep them in your SQL file with clear ids.
 ---
 
 ## D1. Sample data (`db/seed_d.sql`)
-- [ ] A third approved company **Rail Express** (`ops@railexpress.com`, password hash = the demo hash from A0, approved by the admin).
-- [ ] Stations: `Ankara YHT Gari` (train_station, Ankara), `Eskisehir Gari` (train_station), `Istanbul Sogutlucesme` (train_station).
-- [ ] A train (`train_code` YHT-01, 8 wagons) with 40 seats: business rows 1–2 `ABC`, economy rows 3–12 `ABCD`.
-- [ ] Route Ankara YHT → Istanbul Sogutlucesme with stop Eskisehir Gari (90 min); 3 trips on days +10, +11, +12 with economy & business fares.
-- [ ] A cancellation policy with 2 rules for Rail Express.
-- [ ] A **pending** company `Ege Express` (`info@egeexpress.com`) so the admin approval can be demonstrated.
+- [x] A third approved company **Rail Express** (`ops@railexpress.com`, password hash = the demo hash from A0, approved by the admin).
+- [x] Stations: `Ankara YHT Gari` (train_station, Ankara), `Eskisehir Gari` (train_station), `Istanbul Sogutlucesme` (train_station).
+- [x] A train (`train_code` YHT-01, 8 wagons) with 40 seats: business rows 1–2 `ABC`, economy rows 3–12 `ABCD`.
+- [x] Route Ankara YHT → Istanbul Sogutlucesme with stop Eskisehir Gari (90 min); 3 trips on days +10, +11, +12 with economy & business fares.
+- [x] A cancellation policy with 2 rules for Rail Express.
+- [x] A **pending** company `Ege Express` (`info@egeexpress.com`) so the admin approval can be demonstrated.
 
 ## D2. SQL & endpoints
 
