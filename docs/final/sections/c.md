@@ -1,8 +1,9 @@
-# Part C: Booking, Reservations and Waiting List
+<!-- Part C – booking, reservations and waiting list (Ahmet Fatih Öztürk) -->
 
-Author: Ahmet Fatih Öztürk. Branch `part-c`.
+# Implementation
 
-## C.1 Scope
+
+## Scope of the booking part
 
 Part C covers everything a customer does from choosing a trip to managing the booking:
 
@@ -38,9 +39,8 @@ Part C covers everything a customer does from choosing a trip to managing the bo
 A background job (`expire_and_reoffer`, every minute) expires unanswered offers and offers the seat to the
 next customer in the queue.
 
-## C.2 Implementation
 
-### The booking transaction
+## The booking transaction
 
 `POST /api/bookings` runs in one database transaction (`tx()`), in this order:
 
@@ -77,7 +77,7 @@ next customer in the queue.
 
 Any error in any step rolls the whole booking back: no half-written booking, ticket or payment is ever left.
 
-### From a database error to the right place on the screen
+## From a database error to the right place on the screen
 
 Triggers and constraints raise ordinary PostgreSQL errors. The shared error handler (`app/errors.py`, Part A)
 turns them into the API error format `{"error": {"code", "message", "hint"}}`, and the `/book` page sends
@@ -95,17 +95,17 @@ The service raises `FARE_FULL` itself when it cannot find enough free seats, wit
 message ("Fare class economy of trip 1 is fully booked"), so the customer sees the same text whichever of the
 two detected it.
 
-### Cancellation and refund
+## Cancellation and refund
 
 The refund preview (`refund_preview`) finds, for every ticket that has not departed, the rule of the
 company's cancellation policy with the largest `min_hours_before` that still fits the time left, and
 computes `price_paid · refund_percentage / 100 − cancellation_fee` (never below 0).
 `POST /api/bookings/:id/cancel` first locks the booking row, then writes the refund payments and the
-`cancellation` rows in one statement (`cancel_booking`). The triggers do the rest (see C.3). Because of the
+`cancellation` rows in one statement (`cancel_booking`). The triggers do the rest (see the advanced database components chapter). Because of the
 lock, a second cancel request sent at the same moment waits and then receives `409 NOTHING_TO_CANCEL`; a
 double refund is impossible anyway because of `UNIQUE (booking_id, ticket_no)` on `cancellation`.
 
-### Waiting list
+## Waiting list
 
 `POST /api/waitlist` is accepted only when the fare really has fewer free seats than requested; the partial
 unique index `ux_active_waitlist_entry` stops a customer from waiting twice for the same fare
@@ -116,7 +116,7 @@ is released, `trg_after_cancellation` offers it to the first waiting customer fo
 customers in the queue. The `/waitlist` page counts down from `offer_seconds_left`, a value the database
 computes, so the countdown is right whatever the time zones of the browser and the server are.
 
-### Front end
+## Front end of the booking part
 
 The four booking steps are separate components (`BookTripStep`, `BookPassengersStep`, `BookSeatsStep`,
 `BookPaymentStep`). The validation, seat selection and request body live in plain functions
@@ -125,9 +125,9 @@ seat map is Part B's `SeatMap` component and the points box is Part E's `RedeemP
 only through their agreed props. Until Part B's trip endpoints are merged, the pages fall back to sample data
 for the seed trips 1 to 4 (shown with a small note), only when the trip endpoint answers `404`.
 
-### Tests
+## Tests of the booking part
 
-82 automated tests (`pytest tests/test_c_*.py`, all passing on a freshly reset database):
+83 automated tests (`pytest tests/test_c_*.py`, all passing on a freshly reset database):
 
 | File | Tests | Covers |
 |---|---|---|
@@ -138,12 +138,12 @@ for the seed trips 1 to 4 (shown with a small note), only when the trip endpoint
 
 The two parallel tests were checked to fail when the fare lock or the booking lock is removed.
 
-## C.3 Advanced database components in action
+# Advanced database components
 
 The outputs below come from running the API against a freshly reset database (seed data; trip 1 is the
 bus AB-101 Ankara → Istanbul with 4 economy seats, Jane, Ali and Zeynep are customers).
 
-### `ux_active_seat_per_trip`: a seat is sold only once
+## `ux_active_seat_per_trip`: a seat is sold only once
 
 Jane books seat 1A on trip 1. Ali then asks for the same seat:
 
@@ -162,9 +162,9 @@ Inserting the ticket directly in SQL is refused by the index itself:
 UniqueViolation: duplicate key value violates unique constraint "ux_active_seat_per_trip"
 ```
 
-On the page, the customer is taken back to the seat step (screenshot 10 in C.4).
+On the page, the customer is taken back to the seat step (see the customer guide).
 
-### `trg_check_ticket`: a full fare leads to the waiting list
+## `trg_check_ticket`: a full fare leads to the waiting list
 
 ```
 Before (v_fare_availability):  trip 1 economy  total_seats 4  available_seats 3
@@ -180,7 +180,7 @@ Direct INSERT INTO ticket  ->  RaiseException: Fare class economy of trip 1 is f
 POST /api/waitlist  (Ali)  ->  HTTP 201  {"entry_id": 1, "queue_position": 1}
 ```
 
-### `trg_after_cancellation` and `trg_check_refund`: seat released, refund, offer, notifications
+## `trg_after_cancellation` and `trg_check_refund`: seat released, refund, offer, notifications
 
 Zeynep cancels her 3 tickets 232 hours before departure (policy "Flexible bus": full refund until 24 h):
 
@@ -215,7 +215,7 @@ INSERT INTO cancellation (…, refund_amount = price_paid + 1)
   ->  RaiseException: Refund 601.00 exceeds the price paid 600.00
 ```
 
-### View `v_booking_overview`
+## View `v_booking_overview`
 
 "My reservations" reads this view; it adds the first departure, the number of active tickets and the period
 (active or past) to every booking:
@@ -227,11 +227,11 @@ pnr_code | booking_status | trip_type | total_price | first_departure     | acti
 
 A cancelled booking moves to the "Past" tab even though its trip is still in the future.
 
-## C.4 User manual (customer)
+# Customer guide
 
 All screenshots are in `docs/final/screenshots/c/`.
 
-### Booking a trip
+## Booking a trip
 
 A booking starts from a trip found in the search (Part B), which opens
 `/book?type=one_way|round_trip|two_leg&trips=…&class=…&passengers=…`. Booking needs a customer account; a
@@ -274,7 +274,7 @@ After the payment the booking page opens with its PNR code, the tickets with the
 
 ![Booking confirmed](../screenshots/c/08_booking_confirmed.png)
 
-### When something goes wrong while booking
+## When something goes wrong while booking
 
 | Message | Meaning and what to do |
 |---|---|
@@ -291,7 +291,7 @@ After the payment the booking page opens with its PNR code, the tickets with the
 
 ![Invalid booking link](../screenshots/c/22_book_invalid_link.png)
 
-### My reservations
+## My reservations
 
 **My reservations** in the menu lists your bookings in two tabs: **Active** (trips still to come) and **Past**
 (completed or cancelled). **Details** opens a booking; **Cancel** opens the cancellation directly.
@@ -305,7 +305,7 @@ cancellations. For a completed trip, **Rate this trip** opens the review form (P
 
 ![Past booking with "Rate this trip"](../screenshots/c/17_booking_past_detail.png)
 
-### Cancelling a reservation
+## Cancelling a reservation
 
 Click **Cancel reservation**. The dialog shows, for every ticket, the hours left before departure, the rule of
 the company's cancellation policy and the refund. Enter a reason if you like and click **Cancel all tickets**.
@@ -316,7 +316,7 @@ The refund goes back to the card used for the booking, and the page then shows t
 
 ![Cancelled booking](../screenshots/c/19_booking_cancelled.png)
 
-### Waiting list
+## Waiting list
 
 When a fare is fully booked, the trip step shows **Join the waiting list**. Choose how many seats you need and
 join; the page tells you your place in the queue.
@@ -339,22 +339,19 @@ is offered to the next customer.
 
 ![Booking an offered seat](../screenshots/c/21_book_from_offer.png)
 
-## C.5 Changes after the design report
+# Table changes
 
 * `reservation_tickets` also returns `trip_id`, `arrival_time` and `passenger_type`, `my_reservations` also
   returns `last_arrival`, and `my_waitlist` also returns `offer_seconds_left`, for the pages. The statements
   are otherwise unchanged.
-* New query ids: `lock_fare_for_booking` and `lock_customer_booking` (the two row locks described in C.2) and
+* New query ids: `lock_fare_for_booking` and `lock_customer_booking` (the two row locks described in the implementation section) and
   `fare_seat_status` (free seats of a fare when joining the waiting list). No change to `schema.sql` or
   `advanced.sql` was needed.
 
-## C.6 Limitations
+# Limitations
 
 * **Payments are simulated.** The card is checked (Luhn, expiry, CVC) but no payment provider is called; card
   data is never stored, only a reference `TX-<PNR>`.
 * **Whole-booking cancellation only.** The cancellation always cancels all remaining tickets of a booking; the
   wireframe's "Cancel selected tickets only" is not implemented.
 * **Earned loyalty points are not reversed** when a booking is cancelled.
-* **Time zone.** Trip times are stored without a time zone and compared with the database clock. If the
-  database container does not run in the local time zone (Europe/Istanbul), the hours left before departure
-  and the booking times are off by the difference (reported to Part A: set `TZ` in `docker-compose.yml`).
