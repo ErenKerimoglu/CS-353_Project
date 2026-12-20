@@ -125,10 +125,10 @@ if the 20-booking test ever oversells, tell C and A — the fix is `SELECT ... F
       (`pandoc a.md -o a.tex`) and `\input` them, so the others only write Markdown.
 - [x] `scripts/table_list.py` (in `docs/final/scripts/`) – generates the **final list of tables** automatically from `db/schema.sql`
       (table name, columns, PK underlined, FKs as `→ table`) as a LaTeX longtable, so it always matches the code.
-- [ ] Contribution table – each member fills their own row (features, files, endpoints, pages, tests, sections).
-- [ ] Final E/R: re-export from `docs/design/er_diagram.drawio`; ask every part whether they changed a table;
+- [x] Contribution table – each member fills their own row (features, files, endpoints, pages, tests, sections).
+- [x] Final E/R: re-export from `docs/design/er_diagram.drawio`; ask every part whether they changed a table;
       if nothing changed write "No changes after the design report".
-- [ ] Your own sections (`e.md`): loyalty implementation, `trg_check_redeem` / `trg_update_tier` /
+- [x] Your own sections (`e.md`): loyalty implementation, `trg_check_redeem` / `trg_update_tier` /
       `v_membership_status` in action, testing chapter (approach, number of tests per part, concurrency results,
       E2E scenarios), loyalty user manual (customer + company).
 - [ ] Final check against the course checklist: description, contributions, final E/R, final tables (PK/FK),
