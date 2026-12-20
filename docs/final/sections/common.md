@@ -122,6 +122,7 @@ fires it and what it changes, with the state before and after.
 Turkish local time.
 **Configuration:** `backend/.env` holds `DATABASE_URL`, `TEST_DATABASE_URL` and `SECRET_KEY`.
 **Tests:** `cd backend && pytest` (uses a separate database `mttbms_test` that is re-created for every run).
+`scripts/test_all.sh` also runs the end-to-end tests and prints a summary; it resets the development database.
 
 **Demo accounts** (password `Demo1234!`):
 

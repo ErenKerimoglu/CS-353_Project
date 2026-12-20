@@ -88,6 +88,7 @@
 \def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
 \makeatother
 \setkeys{Gin}{width=\maxwidth,keepaspectratio}
+\floatplacement{figure}{H}   % screenshots stay with their text instead of drifting into the next guide
 % \partfile{<part>}{<block>} inputs generated/<part>_<block>.tex if that part wrote the block
 \newcommand{\partfile}[2]{\IfFileExists{generated/#1_#2.tex}{\input{generated/#1_#2.tex}}{}}
 \newcommand{\allparts}[1]{\partfile{a}{#1}\partfile{b}{#1}\partfile{c}{#1}\partfile{d}{#1}\partfile{e}{#1}}

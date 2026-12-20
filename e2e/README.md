@@ -14,6 +14,7 @@ Every spec file first re-creates the database from `db/*.sql` (`backend/reset_db
 | `06_company` | company creates a trip (vehicle-overlap error first), customer books, company cancels → refund + notification |
 | `07_loyalty` | join a program, earn points, redeem points on the next booking |
 | `08_admin` | dashboard, suspend / reactivate a customer, hide a review |
+| `09_loyalty_pages` | loyalty pages of the customer (join, history, too many points, redeem) and the company (create a program, perks, tiers, deactivate) |
 
 ## Run
 
@@ -28,3 +29,13 @@ npm run report                       # HTML report with screenshots / traces of 
 ```
 
 `PYTHON=python3 npm test` if your Python command is not `python` (Windows) / `python3` (macOS, Linux).
+
+**macOS:** the AirPlay Receiver also listens on port 5000. Playwright takes its reply for a running back end, does not
+start Flask, and every login fails. Start the back end yourself first (`cd backend && python run.py`), or use
+`scripts/test_all.sh`, which does this for you.
+
+## All tests of the project
+
+`scripts/test_all.sh` (in the repository root; macOS / Linux) resets the database, runs pytest, starts both servers, runs these
+tests and prints a summary. With `--screenshots` it also saves the loyalty images of the user manual to
+`docs/final/screenshots/e/`.
